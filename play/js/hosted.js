@@ -181,6 +181,23 @@
 
     H.dailySeed = function (day) { return dailySeeds[day]; };
 
+    /**
+     * The board as the server has it now (GET /api/scores: the same document it publishes as
+     * scores.json, at most a minute old in the browser's cache). Only while Ranked is on: a
+     * player who switched it off never calls the server, and reads the published file. Any
+     * failure rejects, and the caller reads the published file instead.
+     */
+    H.liveBoard = function () {
+        if (!active()) return Promise.reject(new Error('not ranked'));
+        return fetchT(api + '/scores', { credentials: 'same-origin' }, 4000).then(function (r) {
+            if (!r.ok) throw new Error(r.status);
+            return r.json();
+        }).then(function (data) {
+            if (!data || !data.top || typeof data.top != 'object') throw new Error('not a board');
+            return data;
+        });
+    };
+
     /** The published board: daily seeds, the server's switches and notice. */
     H.noteBoard = function (data) {
         if (!data || typeof data != 'object') return;

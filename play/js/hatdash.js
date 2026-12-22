@@ -2067,10 +2067,16 @@
     function renderLeaderboard() {
         var box = $('#leaderboard');
         if (!box) return;
-        fetch(cfg.leaderboardUrl, { cache: 'no-cache' }).then(function (r) {
-            if (!r.ok) throw new Error(r.status);
-            return r.json();
-        }).then(function (data) {
+        var published = function () {
+            return fetch(cfg.leaderboardUrl, { cache: 'no-cache' }).then(function (r) {
+                if (!r.ok) throw new Error(r.status);
+                return r.json();
+            });
+        };
+        // hosted: the list straight from the server (a minute old at most); the published
+        // file, some ten minutes behind, when the server does not answer or Ranked is off
+        var live = hosted() && HatDash.hosted.liveBoard;
+        (live ? live().catch(published) : published()).then(function (data) {
             boardData = data;
             if (hosted()) HatDash.hosted.noteBoard(data);
             paintLeaderboard(data);

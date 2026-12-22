@@ -8,6 +8,8 @@
  * The hosted leaderboard (deploy/README.md, step 5) needs:
  *   api             the hosted server, https only, ending in /api
  *   leaderboardUrl  scores.json in the scores repository's GitHub Pages site
+ *                   (the play page asks the server first, GET api/scores, and reads
+ *                   this file when that fails or Ranked is off; the home page reads this)
  *
  * and add both origins to connect-src in the Content-Security-Policy line at
  * the top of play/index.html (the page may talk to no other host):
