@@ -1,0 +1,711 @@
+/* Hat Dash - 2026 page styles. The palette is lifted from the sprite sheet. */
+:root {
+    --bg: #ffffff;
+    --fg: #2b2b2b;
+    --muted: #6a737c;
+    --line: #e3e6e8;
+    --panel: #f8f9f9;
+    --orange: #f48024;   /* the brand: borders, highlights, decoration */
+    --link: #b84f00;     /* orange text on a light page: #f48024 is only 2.6:1 against white */
+    --accent: #b84f00;   /* behind white text (5:1 in both themes) */
+    --plum: #8a2456;
+    --sky: #5bb5e0;
+    --sand: #f3c07b;
+    --good: #2f6f44;
+    --bad: #b3261e;
+    --font: Inconsolata, Consolas, Menlo, "DejaVu Sans Mono", monospace;
+}
+:root:not([data-theme="light"]) { color-scheme: light dark; }
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --bg: #17181a;
+        --fg: #e7e8ea;
+        --muted: #9aa3ab;
+        --line: #33373b;
+        --panel: #1f2123;
+        --link: #f48024; /* 6.7:1 on the dark background */
+    }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.5;
+}
+a { color: var(--link); }
+h1 { font-size: 24px; line-height: 1.1; margin: 0; }
+h2 { font-size: 18px; margin: 0 0 8px; }
+h3 { font-size: 15px; margin: 14px 0 4px; }
+.fw-bold { font-weight: bold; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.ta-center { text-align: center; }
+[hidden] { display: none !important; }
+kbd {
+    border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px;
+    padding: 0 5px; font-family: inherit; font-size: 13px; background: var(--panel);
+}
+
+header.site, footer.site, main { max-width: 840px; margin: 0 auto; padding: 12px 16px; }
+/* the header, the same on every page: the name on the left, the links on the right, each with room around it
+   (History opens the four pages about the past: site/nav.js; without script they sit in the row) */
+header.site { display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; border-bottom: 1px solid var(--line); }
+header.site .brand { font-weight: bold; font-size: 20px; color: var(--fg); text-decoration: none; }
+header.site nav { display: flex; flex-wrap: wrap; gap: 2px 4px; align-items: center; margin-left: auto; }
+header.site nav a, header.site .nav-group-btn { font: inherit; font-size: 16px; color: var(--link); background: none; border: 0; cursor: pointer;
+    padding: 6px 10px; border-radius: 6px; text-decoration: none; min-height: 36px; display: inline-flex; align-items: center; gap: 4px; }
+header.site nav a:hover, header.site .nav-group-btn:hover, header.site .nav-group.open .nav-group-btn { background: var(--panel); }
+header.site nav a.current, header.site .nav-group-btn.current { color: var(--fg); border-bottom: 2px solid var(--orange); border-radius: 6px 6px 0 0; }
+header.site nav a:focus-visible, header.site .nav-group-btn:focus-visible { outline: 2px solid var(--orange); outline-offset: 1px; }
+header.site .nav-group { position: relative; display: flex; align-items: center; }
+header.site .nav-group ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 4px; }
+header.site .nav-group li { margin: 0; }
+header.site .nav-group-label { display: none; }
+header.site .nav-group-btn .caret { font-size: 15px; line-height: 1; }
+.js-nav header.site .nav-group ul { display: none; position: absolute; right: 0; top: calc(100% + 4px); min-width: 210px; flex-direction: column; flex-wrap: nowrap; gap: 0;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 6px; z-index: 20; box-shadow: 0 6px 18px rgba(0, 0, 0, .16); }
+.js-nav header.site .nav-group.open ul { display: flex; }
+.js-nav header.site .nav-group ul a { display: flex; min-height: 40px; border-radius: 6px; }
+.js-nav header.site .nav-group ul a.current { border-bottom: 0; font-weight: bold; }
+footer.site { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); margin-top: 32px; }
+
+/* ---- the game ---- */
+#hd { padding: 16px 0 0; }
+#messageBox { min-height: 30px; }
+.js-paused { display: none; }
+body.paused .js-paused { display: block; }
+.interstitial-wrapper {
+    position: relative;
+    margin: 0 auto;
+    max-width: 600px;
+    width: 100%;
+    border-bottom: 1px solid var(--sand);
+    padding-bottom: 6px;
+}
+.scores { display: flex; justify-content: space-between; font-size: 16px; }
+/* hidden until the first game starts (hatdash.js sets visibility on the element; no inline styles: the CSP allows none) */
+.scores, .js-high-score-container { visibility: hidden; }
+.icon { user-select: none; display: inline-block; }
+.icon-offline { content: url(../img/hat-error-offline.png); position: absolute; }
+#offline-resources { display: none; }
+.runner-container {
+    height: 150px;
+    max-width: 100%;
+    overflow: hidden;
+    position: relative;
+    touch-action: manipulation;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+/* no double-tap zoom around the game (pinch zoom still works) */
+#hd { touch-action: manipulation; }
+/* touch devices: a big pad under the game, for one-thumb play (hatdash.js adds it) */
+.jump-pad {
+    display: flex; align-items: center; justify-content: center;
+    height: max(96px, 22vh); max-width: 600px; margin: 6px auto 0;
+    border: 1px dashed var(--line); border-radius: 8px;
+    color: var(--muted); font-size: 13px;
+    touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+}
+.jump-pad.door { border: 2px solid var(--orange); color: #fff; background: var(--plum); font-weight: bold; font-size: 16px; }
+/* copy that depends on keyboard vs touch (hatdash.js sets body.touch) */
+.touch-only { display: none; }
+body.touch .touch-only { display: inline; }
+body.touch .kbd-only { display: none; }
+.runner-canvas {
+    display: block;
+    width: 600px !important;
+    max-width: none;
+    height: 150px !important;
+    image-rendering: pixelated;
+}
+/* on screens narrower than the 600px world, scale the whole thing down */
+@media (max-width: 632px) {
+    /* (scale(calc(<length> / 600)) is not a valid transform, so the canvas used to
+       stay 600x150 and be clipped: on a phone only the sky was visible) */
+    .runner-container { height: auto; }
+    .runner-canvas { width: 100% !important; height: auto !important; }
+}
+/* the sprite sheet is drawn for a light page: give it one, even in the dark */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .runner-container { background: #f7f7f7; border-radius: 4px; }
+}
+/* night mode: every 700 points, for a while. (The 2020 page forgot this rule.) */
+.runner-canvas { transition: filter 1.2s; }
+body.inverted .runner-canvas { filter: invert(1) hue-rotate(180deg); }
+
+.controls { text-align: center; color: var(--muted); font-size: 13px; margin: 10px 0; }
+
+/* ---- while the page loads (js/boot.js puts .hd-loading on <html>, js/hatdash.js takes it off) ----
+   The game's box holds its final size (4:1, the world is 600x150; Large: ui.css with html.hd-pre-big),
+   and so do the bar above it and, on a touch screen, the jump pad under it: nothing jumps when they
+   arrive. "Loading the game" stands where "Press Space to start" will be. */
+/* (!important: an upright phone styles every .message, css below, and must not show this one after loading) */
+html:not(.hd-loading) #messageBox .js-loading { display: none !important; }
+html.hd-loading #messageBox .js-start { display: none !important; }
+html.hd-loading #main-content { aspect-ratio: 4 / 1; border-radius: 4px; background: var(--panel); animation: hd-loading 1.1s ease-in-out infinite alternate; }
+@keyframes hd-loading { from { opacity: 0.35; } to { opacity: 1; } }
+/* (padding, not the wrapper's margin: a margin would collapse with the line under the game's) */
+html.hd-loading.hd-pre-touch #hd { padding-bottom: calc(max(96px, 22vh) + 6px); }
+html.hd-loading .choice-items:empty { min-height: 30px; }
+.player-bar:empty { display: none; }
+html.hd-loading .player-bar:empty { display: block; min-height: 28px; }
+@media (prefers-reduced-motion: reduce) { html.hd-loading #main-content { animation: none; } }
+/* the mode's controls are right below: say so beside the game (js/hatdash.js paintSettingsLink) */
+.controls .settings-link { margin-left: 10px; font-size: 13px; padding: 2px 10px; border-radius: 14px; }
+@media (pointer: coarse) { .controls .settings-link { display: block; margin: 8px auto 0; min-height: 44px; padding: 0 16px; border-radius: 22px; } }
+/* full screen: the mode's panel opened in place under the buttons (js/ui.js fsSettings) */
+.ui-fs-drawer { width: min(720px, 96%); max-height: 45vh; overflow: auto; text-align: left; }
+.ui-fs-drawer > .panel { margin: 0; }
+.bar { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; justify-content: center; font-size: 14px; }
+.modes { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 14px 0 8px; }
+.mode-link { border: 1px solid var(--line); border-radius: 16px; padding: 2px 12px; font-size: 14px; text-decoration: none; color: var(--fg); background: var(--panel); }
+.mode-link:hover { border-color: var(--orange); }
+.mode-link.current { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: bold; }
+/* the choices under the game: four labelled rows (Mode, Difficulty, View, Extras) */
+.choices { max-width: 760px; margin: 12px auto 4px; display: grid; gap: 6px; }
+.choice-now { text-align: center; font-size: 14px; margin: 0 0 4px; }
+.choice-group { display: grid; grid-template-columns: 6.2em minmax(0, 1fr); gap: 6px 10px; align-items: center; }
+.choice-label { font-size: 12px; font-weight: bold; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-align: right; }
+.choices .choice-items { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-start; margin: 0; font-size: 14px; }
+.choice-links { display: contents; }
+/* a row's "More" button and the choices behind it (js/hatdash.js moreBox) */
+/* the one "More choices" button and what it opens; the daily note */
+.choice-more-line { margin: 2px 0 0; }
+.more-choices { display: grid; gap: 6px; padding: 8px 0 0; border-top: 1px dashed var(--line); }
+.more-choices[hidden] { display: none; }
+.course-note { margin: 0 0 4px; }
+.choices .mode-more { border: 1px dashed var(--line); border-radius: 16px; background: none; color: var(--muted, inherit); font-size: 14px; min-height: 32px; padding: 2px 12px; cursor: pointer; }
+.choices .mode-more:hover, .choices .mode-more:focus-visible { border-color: var(--orange); color: var(--fg); }
+.mode-link.mode-fun:not(.current) { background: linear-gradient(90deg, rgba(255,80,80,.14), rgba(255,200,0,.14), rgba(80,200,120,.14), rgba(80,140,255,.14), rgba(180,90,255,.14)); }
+.choices .mode-link { display: inline-flex; align-items: center; min-height: 32px; padding: 2px 12px; }
+/* blocked: cannot go with the current choice (it says why when pressed); a Continue with nothing to continue is only faded */
+.mode-link.blocked { opacity: .5; text-decoration: line-through; cursor: not-allowed; }
+.mode-link.blocked.mode-practice { text-decoration: none; }
+.mode-link.blocked:hover { border-color: var(--line); }
+.mode-link.mode-practice:not(.current):not(.blocked) { border-style: dashed; border-color: var(--plum); }
+.choices .look-switch { min-height: 32px; padding: 2px 12px; border-radius: 16px; }
+body.hd-practice .choice-now #mode-label { color: var(--plum); }
+.result-difficulty { font-size: 13px; font-weight: bold; vertical-align: middle; border: 1px solid var(--plum); color: var(--plum); border-radius: 10px; padding: 1px 8px; }
+.result-difficulty:empty { display: none; }
+.btn-practice { border-style: dashed; border-color: var(--plum); }
+/* the first-hat popout (js/ui.js) sits under the result card on the page, so the card stays readable */
+.ui-pop.ui-pop-inline { position: static; width: auto; max-height: none; margin: 0 0 16px; left: auto; right: auto; bottom: auto; box-shadow: none; }
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .result-difficulty, :root:not([data-theme="light"]) body.hd-practice .choice-now #mode-label { border-color: #d77aa9; color: #d77aa9; }
+}
+/* a phone: each label leads its own row and the pills flow on after it, so a row is as wide as the screen */
+@media (max-width: 520px) {
+    .choice-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .choices .choice-items { display: contents; }
+    .choice-label { text-align: left; font-size: 11px; min-width: 0; }
+    .choices { gap: 8px; }
+}
+@media (max-width: 520px) and (pointer: coarse) {
+    .choices .mode-link, .choices button { padding: 6px 10px; }
+}
+/* the look switch (Through the years / 2020 original): a pill that says what is showing */
+.look-switch { border-radius: 22px; min-height: 44px; padding: 4px 14px; border-color: var(--plum); }
+.look-switch.look-on { background: var(--plum); border-color: var(--plum); color: #fff; }
+.look-switch.look-blocked { opacity: .7; }
+
+button, .btn {
+    font: inherit; font-size: 14px; cursor: pointer;
+    border: 1px solid var(--line); background: var(--panel); color: var(--fg);
+    border-radius: 6px; padding: 4px 10px; text-decoration: none; display: inline-block;
+}
+button:hover, .btn:hover { border-color: var(--orange); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: bold; }
+
+.panel { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin: 16px 0; background: var(--panel); }
+.result { border-color: var(--orange); }
+.result p { margin: 4px 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+/* minmax(0, ...): a wide table must scroll inside its panel, not widen the page */
+.columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 16px; }
+@media (max-width: 700px) { .columns { grid-template-columns: minmax(0, 1fr); } }
+
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 2px 8px 2px 0; white-space: nowrap; }
+th { color: var(--muted); font-weight: normal; }
+.js-personal-stats { overflow-x: auto; }
+ol { margin: 4px 0; padding-left: 28px; }
+/* the leaderboard: each row's unicorn and its proven hat (js/board-hats.js draws it). The size is fixed, so
+   rows do not move when the art arrives; the canvas has 40px x devicePixelRatio pixels, so it stays sharp. */
+#leaderboard li { margin: 2px 0; }
+.board-hat { display: inline-block; width: 40px; height: 40px; vertical-align: middle; margin-right: 8px; border-radius: 6px; background: #bfe4f5; }
+
+.mod { display: grid; grid-template-columns: auto auto auto 1fr; gap: 2px 8px; align-items: baseline; padding: 5px 0; border-top: 1px solid var(--line); cursor: pointer; }
+.mod-desc { grid-column: 2 / -1; color: var(--muted); font-size: 13px; }
+.mod-on strong { color: var(--link); }
+.tag { font-size: 11px; border-radius: 10px; padding: 0 7px; border: 1px solid var(--line); color: var(--muted); justify-self: start; }
+.tag-gameplay { border-color: var(--plum); color: var(--plum); }
+ul.mods-explain { margin: 4px 0 8px; padding-left: 1.2em; }
+ul.mods-explain li { margin: 4px 0; }
+p.mods-explain { margin: 8px 0 4px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tag-gameplay { border-color: #d77aa9; color: #d77aa9; } }
+
+/* hats */
+#hats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.hat { border: 1px solid var(--line); border-radius: 8px; padding: 8px; text-align: center; background: var(--bg); font-size: 13px; }
+.hat .hat-icon { font-size: 30px; line-height: 1.2; }
+.hat.locked { opacity: .45; }
+.hat.secret.locked .hat-name, .hat.secret.locked .hat-desc { filter: blur(4px); }
+.hat-name { font-weight: bold; }
+.hat-desc { color: var(--muted); }
+
+/* fingers: 44px targets */
+@media (pointer: coarse) {
+    button, .btn { min-height: 44px; padding: 8px 14px; }
+    .look-switch { min-height: 44px; min-width: 44px; }
+    .mode-link, .choices .mode-link { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 14px; }
+    .choices .look-switch, .choices .mode-more { min-height: 44px; }
+    .mod input[type=checkbox] { width: 22px; height: 22px; }
+}
+/* a phone on its side: keep the game on screen */
+@media (orientation: landscape) and (max-height: 500px) {
+    header.site { padding: 4px 16px; }
+    header.site .brand { font-size: 16px; }
+    #hd { padding-top: 4px; }
+    #messageBox { min-height: 0; }
+    #messageBox h1 { font-size: 18px; }
+    .jump-pad { height: 64px; }
+    html.hd-loading.hd-pre-touch #hd { padding-bottom: 70px; } /* the pad's 64px and its 6px margin, held while loading */
+}
+
+/* the line above the game, the "what is all this" panel, and the once-only tips on the result card */
+.intro { text-align: center; margin: 4px 0 0; }
+details.panel > summary { cursor: pointer; font-weight: bold; font-size: 18px; }
+details.panel > summary .muted { font-weight: normal; }
+details.panel[open] > summary { margin-bottom: 8px; }
+.tips { padding-left: 20px; margin: 8px 0 0; }
+.tips li { margin: 6px 0; }
+.tip { border-top: 1px dashed var(--line); padding-top: 8px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.tip span { flex: 1 1 260px; }
+
+/* keyboard focus: always visible */
+:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+    .runner-canvas, .toast { transition: none; }
+}
+
+/* toasts are text only: let clicks through to the result card under them */
+#toasts { pointer-events: none; position: fixed; right: 12px; bottom: 12px; display: flex; flex-direction: column; gap: 8px; z-index: 10; max-width: min(360px, calc(100vw - 24px)); }
+.toast { background: var(--fg); color: var(--bg); padding: 8px 12px; border-radius: 8px; font-size: 14px; transition: opacity .5s, transform .5s; }
+.toast-hat { background: var(--plum); color: #fff; }
+.toast-bad { background: var(--bad); color: #fff; }
+.toast-out { opacity: 0; transform: translateY(8px); }
+
+/* Arcade's daily quests (js/quests.js): under the game, and on the result card */
+.quests { max-width: 600px; margin: 6px auto; text-align: left; font-size: 14px; }
+.quests-head { margin: 0 0 2px; }
+.quests-head .muted { font-size: 13px; }
+.quests-list { list-style: none; margin: 0; padding: 0; }
+.quests-list li { margin: 1px 0; padding-left: 1.4em; text-indent: -1.4em; } /* wrapped lines start under the text, not the mark */
+.quest-mark { display: inline-block; width: 1.4em; text-indent: 0; font-weight: bold; }
+.quest-done .quest-mark, .quest-new, .quests-star { color: var(--plum); font-weight: bold; }
+.quests-star { margin: 4px 0 0; }
+.quests-result { margin: 8px 0 4px; padding-top: 6px; border-top: 1px dashed var(--line); }
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .quest-done .quest-mark, :root:not([data-theme="light"]) .quest-new, :root:not([data-theme="light"]) .quests-star { color: #d77aa9; }
+}
+/* today's twist (js/hatdash.js paintTwist): a line under the quests */
+.twist { margin-top: 2px; }
+.twist-play { display: inline-block; padding: 2px 12px; border: 1px solid var(--plum); border-radius: 14px; font-weight: bold; text-decoration: none; }
+@media (pointer: coarse) { .twist-play { min-height: 44px; line-height: 40px; padding: 0 16px; border-radius: 22px; } }
+/* The cheat strip (js/cheats.js HatDash.cheatStrip): the cheat museum's exhibits and the
+   codes you found, as one row of buttons right under the game, so they work while you watch */
+.cheat-strip { max-width: 808px; margin: 8px auto 4px; padding: 6px 10px; border: 1px solid var(--plum); border-radius: 8px; background: var(--panel); font-size: 14px; }
+.cheat-strip[hidden] { display: none; }
+.cs-head { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; }
+.cs-title { font-weight: bold; color: var(--plum); }
+.cs-status { flex: 1 1 16em; font-size: 13px; }
+.cs-status.cs-caught { color: var(--bad); font-weight: bold; }
+.cs-status.cs-free { color: var(--good); font-weight: bold; }
+.cs-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }
+.cs-group[hidden] { display: none; }
+.cs-items { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.cs-items:empty { display: none; }
+.cs-label { font-size: 12px; font-weight: bold; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.cs-btn { font-size: 14px; padding: 2px 10px; border-radius: 14px; border-color: var(--plum); }
+.cs-btn.cs-on { background: var(--plum); color: #fff; }
+.cs-btn.cs-armed { border-style: dashed; }
+/* the museum's exhibits (mods/cheat-museum.js): each button with its finder underneath */
+.cs-intro { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+.cs-cell { display: inline-flex; flex-direction: column; align-items: center; gap: 1px; max-width: 11em; }
+.cs-by { font-size: 12px; line-height: 1.2; color: var(--muted); text-align: center; }
+.cs-by a { color: inherit; }
+.cs-group:has(.cs-cell) { align-items: flex-start; }
+.cs-group:has(.cs-cell) .cs-label { align-self: center; }
+.cs-form { display: inline-flex; gap: 4px; }
+.cs-form input { font: inherit; font-size: 14px; width: 9em; padding: 2px 6px; text-transform: uppercase; }
+.cs-about { font-size: 13px; margin: 4px 18px 0 0; display: inline-block; }
+.cs-about[open] { display: block; margin-right: 0; }
+.cs-about summary { cursor: pointer; color: var(--link); display: inline; }
+.cs-about[open] { border-top: 1px dashed var(--line); padding-top: 4px; }
+.cs-plaque { border-top: 1px solid var(--line); padding: 6px 0; }
+.cs-plaque .muted { font-size: 12px; }
+.cs-code-row { border-top: 1px solid var(--line); padding: 4px 0; }
+@media (pointer: coarse) {
+    .cs-btn, .cs-form button { min-height: 40px; padding: 0 12px; border-radius: 20px; font-size: 13px; }
+    .cs-form input { min-height: 40px; }
+    .cs-about summary { display: inline-block; min-height: 44px; line-height: 44px; }
+    /* a finder's name sits just under a button: on a touch screen a near miss would leave the game */
+    .cs-by a { pointer-events: none; text-decoration: none; }
+}
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .cs-title { color: #d77aa9; }
+    :root:not([data-theme="light"]) .cheat-strip, :root:not([data-theme="light"]) .cs-btn { border-color: #d77aa9; }
+}
+/* the result card (js/hatdash.js showResult): Play again first, the next goal, the challenge */
+.result-goal { margin: 0 0 8px; color: var(--plum); font-weight: bold; }
+.btn-again kbd { font-size: 12px; margin-left: 4px; color: var(--fg); }
+.btn-challenge { border-color: var(--plum); color: var(--plum); font-weight: bold; }
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .result-goal, :root:not([data-theme="light"]) .btn-challenge { color: #d77aa9; border-color: #d77aa9; }
+}
+/* a challenge link, as the friend receives it (js/hatdash.js paintRaceBanner) */
+.race-banner { text-align: center; font-size: 16px; margin: 10px auto; padding: 8px 12px; max-width: 808px;
+    border: 2px solid var(--plum); border-radius: 8px; background: var(--panel); }
+/* hosted leaderboard (js/hosted.js): the player's name and the Ranked switch above the game, and the name field */
+.player-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; margin: 10px 0; font-size: 14px; }
+.player-bar .ranked-note { flex-basis: 100%; text-align: center; font-size: 13px; }
+.player-bar .ranked-note[hidden] { display: none; }
+.ranked-toggle { border-radius: 16px; padding: 2px 12px; }
+.ranked-toggle.ranked-on { border-color: var(--orange); font-weight: bold; }
+.player-name { overflow-wrap: anywhere; }
+.link-btn { background: none; border: 0; padding: 2px 4px; color: var(--link); text-decoration: underline; font-size: 14px; }
+.link-btn[hidden] { display: none; }
+.name-form { margin: 8px auto; max-width: 560px; text-align: left; }
+.player-bar + .name-form { padding: 8px 12px; border: 1px solid var(--orange); border-radius: 8px; background: var(--panel); }
+.name-label { display: block; font-weight: bold; margin-bottom: 4px; }
+.name-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.name-row input { font: inherit; font-size: 16px; /* 16px: iOS does not zoom the page in */ flex: 1 1 12em; min-width: 0;
+    padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); }
+.name-row input:focus { outline: 2px solid var(--orange); outline-offset: 1px; }
+.name-row input[aria-invalid="true"] { border-color: var(--bad); }
+.name-form .name-hint { margin: 4px 0 6px; }
+.name-form .name-buttons { margin-top: 2px; }
+.result .name-form, .ranked-offer { margin: 8px 0; padding: 8px 12px; border: 1px dashed var(--orange); border-radius: 8px; background: var(--bg); }
+.ranked-offer p { margin: 2px 0; }
+.ranked-offer-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 6px !important; }
+.result-congrats { color: var(--good) !important; font-weight: bold; font-size: 15px; }
+/* a run that makes the board: one step, one button (js/hatdash.js, hosted branch) */
+.board-step { margin: 8px 0; padding: 8px 12px; border: 2px solid var(--orange); border-radius: 8px; background: var(--bg); }
+.board-step > p { margin: 2px 0; }
+.board-step .result-congrats { font-size: 17px; }
+.board-step .board-who[hidden], .submit-status[hidden] { display: none; }
+.result .board-step .name-form { margin: 6px 0 2px; padding: 0; border: 0; background: none; }
+#btn-submit.btn-board { background: var(--orange); border-color: var(--orange); color: #fff; font-weight: bold; }
+.submit-status { font-size: 14px; }
+.submit-status.submit-good { color: var(--good); font-weight: bold; }
+.submit-status.submit-bad { color: var(--bad); }
+.name-row .name-import { flex: 0 0 auto; }
+/* the card's name field (compact): the name and its button on one row; the profile link folds away */
+.name-compact .name-row .btn-primary { flex: 0 0 auto; }
+.name-more { margin: 0 0 4px; }
+.name-more > summary { cursor: pointer; color: var(--link); width: max-content; max-width: 100%; }
+.name-more[open] > summary { margin-bottom: 4px; }
+/* where a run is (js/hatdash.js progress): Sent, Received, Checked by the referee, On the public board */
+.submit-steps { display: flex; flex-wrap: wrap; gap: 2px 6px; list-style: none; margin: 6px 0 2px; padding: 0; }
+.submit-steps[hidden] { display: none; }
+.submit-steps li { padding: 1px 8px; border: 1px solid var(--line); border-radius: 10px; color: var(--muted); }
+.submit-steps li.step-done { border-color: var(--good); color: var(--good); }
+.submit-steps li.step-done::before { content: "✓ "; }
+.submit-steps li.step-now { border-color: var(--orange); color: var(--fg); font-weight: bold; }
+.submit-steps li.step-soon { border: 1px dashed var(--orange); color: var(--fg); }
+.submit-steps li.step-soon::before { content: "⏳ "; }
+.submit-steps li.step-bad { border-color: var(--bad); color: var(--bad); font-weight: bold; }
+.submit-steps li.step-bad::before { content: "✗ "; }
+.submit-steps li.step-skip { text-decoration: line-through; }
+.submit-status.submit-wait { color: var(--fg); }
+.submit-next { margin: 4px 0 0 !important; font-weight: bold; }
+/* the step at the top of the card: its first line, the button with "Change the name", and whether
+   bests go up by themselves ("Ask me first") */
+.board-step .board-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.board-step .board-go:not(:has(> :not([hidden]))) { display: none; }
+.board-step .board-go { margin: 6px 0 2px; }
+.board-auto { margin: 6px 0 0 !important; }
+.board-auto[hidden], .result-continue[hidden] { display: none; }
+.board-auto .link-btn, .submit-next .link-btn { font-size: inherit; padding: 0 2px; }
+/* the rest of the run's board news, after the buttons: the verdict, "it's in", the hat and link, and
+   whether bests go up by themselves (the step at the top stays short, so Play again stays near) */
+.board-after { margin: 4px 0 8px; padding: 6px 0 2px; border-top: 1px dashed var(--orange); }
+.board-after:not(:has(> :not([hidden]))) { display: none; }
+.board-after > p { margin: 2px 0; }
+.board-after .submit-status { font-weight: normal; }
+/* a few links in a row: they wrap as a whole, and the dot sits between them (never alone on a line) */
+.board-links { display: inline-flex; flex-wrap: wrap; align-items: center; column-gap: 6px; }
+.board-links > * + *::before { content: "·"; display: inline-block; margin-right: 6px; color: var(--muted); text-decoration: none; }
+.board-links > a { display: inline-flex; align-items: center; }
+@media (pointer: coarse) {
+    .board-links > a { min-height: 44px; }
+    .board-links .link-btn { min-height: 44px; padding: 0 4px; }
+}
+/* Continue (practice): a quiet line under the buttons */
+.result-continue { margin: 2px 0 6px !important; }
+.btn-practice-link { color: var(--plum); padding: 2px 0; }
+.result-hat-icon { font-size: 18px; }
+/* the hat and link on this player's rows (js/hosted.js meEditor): on the card after a run is placed,
+   and under the bar under the game */
+.me-edit { margin: 6px 0 0; font-size: 14px; }
+.me-edit.me-bar { max-width: 560px; margin: 8px auto; padding: 8px 12px; border: 1px solid var(--orange); border-radius: 8px; background: var(--panel); text-align: left; }
+.me-hat { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 2px 0; }
+.me-hat[hidden], .me-pick[hidden], .me-link[hidden], .me-status[hidden] { display: none; }
+.me-hat .board-hat { margin-right: 0; }
+.me-pick { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0; }
+.me-hat-btn { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px 2px 2px; border-width: 2px; border-radius: 8px; }
+.me-hat-btn .board-hat { width: 32px; height: 32px; margin: 0; }
+.me-hat-btn[aria-pressed="true"] { border-color: var(--orange); font-weight: bold; }
+.me-link { margin: 4px 0 !important; }
+.me-link-form .name-row { align-items: center; }
+.me-status { margin: 4px 0 0 !important; }
+.me-status.me-bad { color: var(--bad); font-weight: bold; }
+.me-busy .me-pick, .me-busy .me-link { opacity: .6; pointer-events: none; }
+/* confetti for the top of a board (js/hatdash.js confetti): over the page, never in the way */
+.hd-confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 30; }
+/* this player's row, verified but not yet in the published board file */
+#leaderboard li.board-pending { font-weight: bold; }
+.pending-tag { font-size: 12px; font-weight: normal; border: 1px dashed var(--orange); border-radius: 10px; padding: 0 6px; margin-right: 6px; }
+.player-change.player-pick { font-weight: bold; }
+.board-link { font-size: 12px; border: 1px solid var(--line); border-radius: 10px; padding: 0 6px; text-decoration: none; }
+.board-link:hover { border-color: var(--orange); }
+.name-form .name-hint.name-bad { color: var(--bad); font-weight: bold; }
+@media (pointer: coarse) {
+    .ranked-toggle, .name-row button { min-height: 44px; border-radius: 22px; padding: 0 14px; }
+    .link-btn { min-height: 44px; }
+    .name-row input { min-height: 44px; }
+}
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .name-form .name-hint.name-bad { color: #ff8a80; }
+    :root:not([data-theme="light"]) .result-congrats { color: #7ccf94 !important; }
+    :root:not([data-theme="light"]) .submit-status.submit-good { color: #7ccf94; }
+    :root:not([data-theme="light"]) .submit-status.submit-bad { color: #ff8a80; }
+    :root:not([data-theme="light"]) .submit-steps li.step-done { color: #7ccf94; border-color: #7ccf94; }
+    :root:not([data-theme="light"]) .submit-steps li.step-bad { color: #ff8a80; border-color: #ff8a80; }
+}
+
+/* ---- the header's Leaderboard link, and the Menu that folds the other links on a phone (js/ui.js siteMenu) ---- */
+header.site .nav-board { font-weight: bold; text-decoration: none; color: var(--fg); border: 1px solid var(--orange);
+    border-radius: 16px; padding: 2px 12px; white-space: nowrap; }
+header.site .nav-board:hover, header.site .nav-board:focus-visible { background: var(--panel); }
+header.site .nav-toggle { display: none; border-radius: 16px; padding: 2px 12px; }
+/* the pill is the phone's Leaderboard link (next to Menu); wider screens have the link in the row */
+header.site .nav-board { display: none; }
+#board { scroll-margin-top: 8px; }
+@media (max-width: 520px) {
+    body.nav-folds header.site { flex-wrap: wrap; align-items: center; gap: 8px 6px; padding: 8px 12px; }
+    body.nav-folds header.site .brand { flex: 1 1 auto; min-width: 0; font-size: 18px; white-space: nowrap; }
+    header.site .nav-board, header.site .nav-toggle { font-size: 14px; padding: 2px 10px; }
+    header.site nav { margin-left: 0; }
+    body.nav-folds header.site nav { display: none; flex-basis: 100%; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 0; }
+    body.nav-folds.nav-open header.site nav { display: flex; }
+    body.nav-folds header.site nav a { display: flex; min-height: 44px; padding: 10px 4px; border-top: 1px solid var(--line); border-radius: 0; }
+    body.nav-folds header.site nav a.current { border-bottom: 0; font-weight: bold; }
+    body.nav-folds header.site .nav-board, body.nav-folds header.site .nav-toggle { min-height: 44px; display: inline-flex; align-items: center; }
+    /* in the menu: Leaderboard is the pill above, and History is a label over its four pages, already open */
+    body.nav-folds header.site nav .nav-lb, body.nav-folds header.site .nav-group-btn { display: none; }
+    body.nav-folds header.site .nav-group { display: block; border-top: 1px solid var(--line); }
+    body.nav-folds header.site .nav-group-label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); padding: 10px 4px 0; }
+    body.nav-folds header.site .nav-group ul { display: flex; position: static; flex-direction: column; flex-wrap: nowrap; gap: 0; border: 0; box-shadow: none;
+        padding: 0 0 0 14px; min-width: 0; background: none; }
+    body.nav-folds header.site .nav-group li:first-child a { border-top: 0; }
+    /* the line above the game: the About panel says it all, further down */
+    .intro { display: none; }
+}
+
+/* ---- a phone held upright: the game first, its words on it, the result card where the pad was ---- */
+@media (max-width: 520px) and (orientation: portrait) {
+    /* "Tap the game to start" sits on the game, not on a line of its own above it */
+    body.touch #hd { position: relative; }
+    body.touch #messageBox { position: absolute; left: 0; right: 0; top: 52px; z-index: 2; min-height: 0; pointer-events: none; }
+    body.touch #messageBox .message { display: inline-block; font-size: 16px; padding: 6px 14px; border-radius: 18px;
+        background: rgba(23, 24, 26, .78); color: #fff; }
+    body.touch #messageBox .message[hidden], body.touch:not(.paused) #messageBox .js-paused { display: none; }
+    body.touch.paused #messageBox .js-paused { display: inline-block; }
+    /* the pad: big enough for a thumb, no bigger */
+    .jump-pad { height: 104px; }
+    html.hd-loading.hd-pre-touch #hd { padding-bottom: 110px; } /* the pad's 104px and its margin, held while loading */
+    /* the pad says how to play; the paragraph under it said it again */
+    body.touch .controls > .touch-only { display: none; }
+    body.touch .controls { margin: 10px 0; }
+    /* after a crash the card takes the pad's place, right under the game (Play again is a tap away) */
+    main:has(#result:not([hidden])) .jump-pad,
+    main:has(#result:not([hidden])) .controls { display: none; }
+    .result { margin-top: 8px; padding: 10px 12px; }
+    .result h2 { margin-bottom: 4px; }
+}
+
+/* ---- quests, twist, secrets and the choices behind one button, on any screen (js/ui.js optionsFold) ---- */
+.options-toggle { display: none; }
+body.opts-folds .options-toggle { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 14px;
+    margin: 10px auto; padding: 6px 16px; border-radius: 18px; }
+.options-now { font-size: 13px; }
+.options-what { font-weight: bold; color: var(--link); }
+.options-what::after { content: " \25BE"; }
+.options-toggle[aria-expanded="true"] .options-what::after { content: " \25B4"; }
+/* (the cheat strip, once opened, stays in sight) */
+body.opts-folds:not(.opts-open) #options-fold > :not(.cheat-strip) { display: none; }
+@media (max-width: 520px) {
+    body.opts-folds .options-toggle { justify-content: space-between; width: 100%; margin: 10px 0; padding: 8px 12px; text-align: left; border-radius: 8px; }
+}
+
+/* ---- the big panels under the game start closed: the heading is the button (js/ui.js foldPanels) ---- */
+.panel-folds > h2 { margin: 0; }
+.panel-folds.panel-open > h2 { margin-bottom: 8px; }
+.panel-toggle { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%;
+    font: inherit; font-weight: bold; text-align: left; color: inherit; background: none; border: 0; padding: 0; min-height: 0; }
+.panel-toggle::after { content: "\25BE"; color: var(--link); }
+.panel-toggle[aria-expanded="true"]::after { content: "\25B4"; }
+.panel-folds:not(.panel-open) > :not(h2) { display: none !important; } /* (#hats is a grid, by id) */
+@media (pointer: coarse) { .panel-toggle { min-height: 44px; } }
+
+/* ---- a touch screen: Full screen, right under the game (js/ui.js phoneFullButton) ---- */
+.ui-full-phone { display: none; }
+body.touch .ui-full-phone { display: inline-flex; align-items: center; margin-right: 8px; border-radius: 22px; border-color: var(--orange); font-weight: bold; }
+.ui-full-phone::before { content: "\2922\FE0E"; margin-right: 6px; }
+body.hd-full .ui-full-phone { display: none; }
+@media (max-width: 520px) and (orientation: portrait) {
+    body.touch .controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
+    body.touch .controls .ui-full-phone, body.touch .controls .settings-link { margin: 0; }
+}
+
+/* ---- the result card, just shown: presses wait half a second (js/ui.js guardCard) ---- */
+.result.result-fresh { pointer-events: none; }
+
+/* ---- a phone on its side: the start prompt on the game here too, so the game and the pad fit ---- */
+@media (orientation: landscape) and (max-height: 500px) {
+    body.touch #hd { position: relative; }
+    /* (the middle of the game: the score row, then half the game's height, less half the prompt's) */
+    body.touch #messageBox { position: absolute; left: 0; right: 0; top: calc(11px + var(--hd-w, 600px) / 8); z-index: 2; min-height: 0; pointer-events: none; }
+    body.touch #messageBox .message { display: inline-block; font-size: 16px; padding: 6px 14px; border-radius: 18px;
+        background: rgba(23, 24, 26, .78); color: #fff; }
+    body.touch #messageBox .message[hidden], body.touch:not(.paused) #messageBox .js-paused { display: none; }
+    body.touch.paused #messageBox .js-paused { display: inline-block; }
+    /* the game fills the width (js/ui.js phoneSideways): the score row and the pad go edge to edge with it */
+    body.touch:not(.hd-full) .scores { padding: 0 10px; }
+    body.touch:not(.hd-full) .jump-pad { max-width: none; margin: 6px -16px 0; border-radius: 0; border-width: 1px 0; }
+}
+
+/* ---- one rhythm down the page: 16px between every section. A grid does not collapse its
+   children's margins, so the two columns carry the gap themselves. ---- */
+.columns { gap: 16px; margin: 16px 0; }
+.columns > .panel { margin: 0; }
+
+/* ---- an upright phone, mid-run: the jump pad takes the rest of the screen (js/ui.js markRunning) ---- */
+@media (max-width: 520px) and (orientation: portrait) {
+    body.touch.hd-running:not(.hd-full) .jump-pad { height: calc(100vh - 222px); height: calc(100dvh - 222px); min-height: 104px; }
+}
+/* the options, open: the button need not repeat the line that heads the choices under it */
+body.opts-open .options-now { display: none; }
+
+/* ---- an upright phone, mid-run: the game a quarter bigger, cut off on the right. The unicorn
+   still sees 480 of the course's 600 pixels: about a second's warning at the starting speed and
+   half a second at speed 13, what Chromium's own dinosaur gives on a phone. More zoom than this
+   is not playable at speed. Drawing only: the run and its replay are the same. Before the start
+   and after a crash the whole course shows. Not in first person (its own 2:1 view). ---- */
+@media (max-width: 520px) and (orientation: portrait) {
+    body.touch.hd-running:not(.hd-full):not(.hd-fp-on) .runner-canvas { width: 125% !important; }
+    body.touch.hd-running:not(.hd-full):not(.hd-fp-on) .jump-pad { height: calc(100vh - 222px - 6.25vw); height: calc(100dvh - 222px - 6.25vw); }
+}
+
+/* ---- pop-up notes on a phone: across the top, clear of the card's buttons and the cookie bar ---- */
+@media (max-width: 520px) {
+    #toasts { left: 12px; right: 12px; top: 8px; bottom: auto; max-width: none; } /* at the top: the card's buttons and the cookie bar are at the bottom */
+    .toast { font-size: 15px; padding: 10px 14px; }
+}
+/* A note never covers the game on a phone. One at a time (the newest): at rest it sits over the
+   header; while a run is on it sits at the bottom, over the jump pad, which still takes the taps
+   (notes let presses through). A phone on its side keeps notes at the bottom, one at a time. */
+@media (max-width: 520px), (orientation: landscape) and (max-height: 500px) {
+    body.touch #toasts .toast:not(:last-child) { display: none; }
+}
+@media (max-width: 520px) {
+    body.touch.hd-running #toasts { top: auto; bottom: 12px; }
+    body.touch #toasts .toast { max-height: 46px; overflow: hidden; line-height: 1.25; font-size: 14px; padding: 6px 12px; }
+}
+
+/* ---- a phone on its side, after a crash: the result card takes the pad's place here too
+   (js/ui.js guardCard brings it into view) ---- */
+@media (orientation: landscape) and (max-height: 500px) {
+    body.touch:not(.hd-full) main:has(#result:not([hidden])) .jump-pad,
+    body.touch:not(.hd-full) main:has(#result:not([hidden])) .controls { display: none; }
+    body.touch .result { scroll-margin-top: 6px; }
+}
+
+/* ---- full screen on a phone: the game edge to edge, the pad takes what is left, one row of
+   buttons under it. js/ui.js (gameWidth) keeps room for exactly this, so the game is the same
+   size before a run, during it and after a crash. The result card stays on the page: the row's
+   button goes to it. ---- */
+body:not(.touch) .ui-fsbar-card, body.touch .ui-fsbar-wide { display: none; }
+body.touch.hd-full #hd { padding: 0 0 6px; justify-content: flex-start; align-items: stretch; }
+body.touch.hd-full .interstitial-wrapper { margin: 0 auto; }
+body.touch.hd-full .scores { padding: 0 10px; }
+body.touch.hd-full #messageBox { position: absolute; left: 0; right: 0; top: calc(11px + var(--hd-w, 600px) / 8); z-index: 2; min-height: 0; width: auto; pointer-events: none; }
+body.touch.hd-full #messageBox .message { display: inline-block; font-size: 16px; padding: 6px 14px; border-radius: 18px;
+    background: rgba(23, 24, 26, .78); color: #fff; }
+body.touch.hd-full #messageBox .message[hidden], body.touch.hd-full:not(.paused) #messageBox .js-paused { display: none; }
+body.touch.hd-full .jump-pad { flex: 1 1 56px; width: auto; max-width: none; min-height: 56px; height: auto; margin: 6px 0 0; border-radius: 0; border-width: 1px 0; }
+body.touch.hd-full .ui-fsbar { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; margin: 6px 10px 0; }
+body.touch.hd-full .ui-fsbar-info { flex: 1 1 0; min-width: 0; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.touch.hd-full .ui-fsbar-row { flex-wrap: nowrap; }
+body.touch.hd-full .ui-fsbar-btn { min-height: 44px; white-space: nowrap; }
+body.touch.hd-full .ui-fs-drawer { flex: 0 0 100%; }
+body.touch.hd-full.paused #messageBox .js-paused { display: inline-block; }
+
+/* ---- the result card on a phone: short. The run's details, its quests, the help for the
+   buttons and the proof line wait behind "More about this run" (js/ui.js moreAboutRun) ---- */
+.result-more-line { display: none; margin: 8px 0 0; }
+@media (max-width: 520px), (orientation: landscape) and (max-height: 500px) {
+    body.touch .result-more-line { display: block; }
+    body.touch .result-more-btn { min-height: 44px; padding: 0 4px; }
+    body.touch .result:not(.result-more-open) > .ui-info,
+    body.touch .result:not(.result-more-open) > #result-detail,
+    body.touch .result:not(.result-more-open) > #result-quests,
+    body.touch .result:not(.result-more-open) > .result-proof { display: none; }
+}
+
+/* ---- the jump pad mid-run on an upright phone: plainly a button, its words big enough to
+   read at a glance. Where there is a Full screen button, the pad does not also say to turn
+   the phone (two answers to one question). ---- */
+body.has-full-btn .jump-pad .pad-sideways { display: none; }
+@media (max-width: 520px) and (orientation: portrait) {
+    body.touch.hd-running:not(.hd-full) .jump-pad { font-size: 17px; border-style: solid; border-radius: 14px;
+        margin-left: 12px; margin-right: 12px; background: var(--panel); color: var(--fg); }
+    body.touch.hd-running .jump-pad .pad-sideways { display: none; }
+}
+
+/* ---- the one-time "You earned a hat" note on a phone on its side: a strip along the bottom
+   (the heading and the three buttons), not a box as tall as the screen. Its longer words are
+   in the Hats panel, where "See my hats" goes. ---- */
+@media (orientation: landscape) and (max-height: 500px) {
+    body.touch .ui-pop:not(.ui-pop-inline) { left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 60vh; padding: 8px 12px; font-size: 13px; }
+    body.touch .ui-pop:not(.ui-pop-inline) > p, body.touch .ui-pop:not(.ui-pop-inline) > .ui-pop-list { display: none; }
+    body.touch .ui-pop:not(.ui-pop-inline) .ui-pop-actions { margin-top: 6px; }
+}
+
+/* ---- under the leaderboard on a phone: the way back up to the game ---- */
+.to-game { display: none; margin: 10px 0 0; }
+#hd { scroll-margin-top: 8px; }
+@media (max-width: 520px) {
+    .to-game { display: block; }
+    .to-game a { display: inline-flex; align-items: center; min-height: 44px; font-weight: bold; }
+}
+
+/* ---- the header on the narrowest phones (320px): still one row ---- */
+@media (max-width: 359px) {
+    body.nav-folds header.site { gap: 8px 4px; padding: 8px 10px; }
+    body.nav-folds header.site .brand { font-size: 16px; }
+    header.site .nav-board, header.site .nav-toggle { font-size: 13px; padding: 2px 8px; }
+}
+

@@ -1,0 +1,30 @@
+// Hat Dash - the PRODUCTION site on Cloudflare (Workers static assets).
+// No script runs: every request is a static file, which Cloudflare serves
+// free and without a request limit. The plan: docs/GO-LIVE.md.
+//
+//   npx wrangler deploy            (or Workers Builds on every push to main)
+//
+// GitHub Pages and tools/server.js ignore this file. What is uploaded is the
+// repository root minus /.assetsignore; /_headers adds the security headers.
+// The private preview is a separate Worker: deploy/preview/wrangler.jsonc.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hat-dash",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "html_handling": "auto-trailing-slash",
+    // An address with no file gets /404.html, with status 404.
+    "not_found_handling": "404-page"
+  },
+  // Not reachable on *.workers.dev: the site lives only at its own domain,
+  // so there is one origin (one localStorage) for every player, forever.
+  "workers_dev": false,
+  "preview_urls": false,
+  // The site's one address. A custom domain: Cloudflare makes the DNS record
+  // and the certificate on deploy (the zone hat-dash.com is in this account).
+  // www.hat-dash.com redirects here (a zone rule; docs/GO-LIVE.md section 2).
+  // Until launch, deploy/soon/wrangler.jsonc runs at this same route.
+  "routes": [ { "pattern": "hat-dash.com", "custom_domain": true } ],
+  "observability": { "enabled": false }
+}

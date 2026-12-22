@@ -1,0 +1,20 @@
+# Hat Dash: the socket the leaderboard server uses to reach the referee
+# (deploy/hatdash-verifier.service). Installed by deploy/setup.sh as
+# /etc/systemd/system/hatdash-verifier.socket.
+#
+# Owned by the hatdash user, mode 0600: only the leaderboard server can open
+# it. systemd creates it and hands it to the verifier, which runs as a
+# throwaway user and so could not create it here itself.
+
+[Unit]
+Description=Hat Dash referee socket
+
+[Socket]
+ListenStream=/run/hatdash-verify.sock
+SocketUser=hatdash
+SocketGroup=hatdash
+SocketMode=0600
+Accept=no
+
+[Install]
+WantedBy=sockets.target

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <!-- CSP (a meta tag: GitHub Pages cannot send headers). The only script is site/analytics.js: the cookie banner, and Google Analytics if allowed. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com; style-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Hat Dash Story</title>
+    <meta name="description" content="How Hat Dash, the unicorn runner from Stack Exchange's Winter Bash 2020, was played, broken, defended and remembered.">
+    <!-- Open Graph / Twitter card. og:image is absolute (crawlers need that), on the site's one address, https://hat-dash.com/. -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="The Hat Dash story">
+    <meta property="og:description" content="How Hat Dash, the unicorn runner from Stack Exchange's Winter Bash 2020, was played, broken, defended and remembered.">
+    <meta property="og:image" content="https://hat-dash.com/play/img/social-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="A pixel-art unicorn in a hat running towards stacks of hats, under the words Hat Dash">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../play/img/hat-error-offline.png">
+    <link rel="apple-touch-icon" href="../play/img/apple-touch-icon.png">
+    <link rel="manifest" href="../manifest.webmanifest">
+    <meta name="theme-color" content="#f48024" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#17181a" media="(prefers-color-scheme: dark)">
+    <link href="../play/css/play.css" rel="stylesheet">
+    <link href="history.css" rel="stylesheet">
+    <script src="../site/nav.js" defer></script>
+    <script src="../site/analytics.js" defer></script>
+</head>
+<body>
+<header class="site">
+    <a class="brand" href="../">Hat Dash <span aria-hidden="true">🦄🎩</span></a>
+    <!-- a phone: Leaderboard and Menu sit next to the name, and the other links fold behind Menu (site/nav.js; without script they simply show) -->
+    <a class="nav-board" href="../play/#board"><span aria-hidden="true">🏆 </span>Leaderboard</a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+    <nav id="site-nav" aria-label="Site">
+        <a href="../play/">Play</a>
+        <a class="nav-lb" href="../play/#board">Leaderboard</a>
+        <a href="../wardrobe/">Wardrobe</a>
+        <div class="nav-group">
+            <button type="button" class="nav-group-btn current" aria-expanded="false" aria-controls="nav-history" hidden>History <span class="caret" aria-hidden="true">▼</span></button>
+            <span class="nav-group-label" aria-hidden="true">History</span>
+            <ul id="nav-history" aria-label="History">
+                <li><a href="./" class="current" aria-current="page">The story</a></li>
+                <li><a href="../years/">Year by year</a></li>
+                <li><a href="../museum/">Cheat museum</a></li>
+                <li><a href="../original/Game.html">2020 original</a></li>
+            </ul>
+        </div>
+        <a href="https://github.com/yellis/hat-dash">GitHub</a>
+    </nav>
+</header>
+
+<main class="story">
+<section class="hero">
+    <p class="kicker">Winter Bash 2020 · a retrospective</p>
+    <h1>A unicorn, some hats,<br>and the people who <span>broke it</span></h1>
+
+    <div class="stage" role="img" aria-label="Pixel-art unicorn in a top hat running and jumping over a stack of hats, with a downvote pennant flying overhead">
+        <div class="spr cloud"></div>
+        <div class="spr pennant"></div>
+        <div class="spr hats-run"></div>
+        <div class="spr unicorn"></div>
+    </div>
+    <p class="caption">Sprites from the 2020 sprite sheet.</p>
+
+    <p class="lede">For years, every December, Stack Overflow and the rest of the Stack Exchange network held Winter Bash. For a few weeks you could earn silly hats for doing things on the sites, and wear them on your profile picture. In 2020 it came with a small secret game: a pixel-art unicorn in a hat, running across the screen and jumping over stacks of hats. It was called Hat Dash.</p>
+    <p class="lede">People started cheating at it on the first day. That evening I asked them to cheat on purpose, and to show me how. This is that story.</p>
+</section>
+
+<h2 id="how">How it came about</h2>
+<p>Winter Bash was <a href="https://stackoverflow.com/users/115866/balpha">balpha</a>'s creation. <a href="https://github.com/balpha">Benjamin Dumke-von der Ehe</a>, as he is known outside of Stack Exchange, invented it, wrote it, and ran it with love, on his own, year after year, until he left the company in March 2019. He is one of the most talented developers I've ever worked with. He also left behind a detailed guide for getting started, and in December 2019 I became the first person other than him to ever touch the code.</p>
+<p>I already had a soft spot for it. When I interviewed at Stack Overflow, one of my interview questions, from <a href="https://stackoverflow.com/users/23354/marc-gravell">Marc Gravell</a>, was to write a database query for awarding Winter Bash hats.</p>
+<p>2019 was a hard year between the company and its community (the reasons are out there if you want to look them up). There was no time or bandwidth for a redesign, so at the last minute I put Winter Bash 2019 out by copying the 2018 site.</p>
+<p>2020 was different. It was the first fresh Winter Bash in a couple of years, and it was the middle of Covid, when the sites actually made a bit of a comeback. Every Winter Bash had some kind of gimmick, and my idea for this one was a game. I found Chrome's offline dinosaur game (the one you get when your internet is down), the designers drew a unicorn and a lot of hats to go with that year's theme, and it took off from there. It was a unicorn from the start.</p>
+<p>To be clear: I was the main developer on Winter Bash 2020, not the whole show. There was a design team and a community team, with <a href="https://meta.stackexchange.com/users/284336/catija">Catija</a> and <a href="https://meta.stackexchange.com/users/nicolas-chabanovsky">Nicolas Chabanovsky</a> as the main community managers. And the architecture underneath all of it was balpha's. What I did have was time: I live and work in Israel, and I didn't take off the last week of the year the way most of my colleagues did. So I was the one running the show.</p>
+<p>The game was hidden. If you wore one of that year's mask hats for long enough, a notification told you that you had earned the right to <q>run fast and jump for joy</q>. There was also a back door (the <a href="https://en.wikipedia.org/wiki/Konami_Code">Konami code</a> on the Winter Bash homepage), but scores from that route never made the leaderboard. <a href="https://meta.stackexchange.com/users/718314/kyle-pollard">Kyle Pollard</a> <a href="https://meta.stackexchange.com/q/358088">worked both of them out</a>.</p>
+
+<h2 id="cheat">Then people cheated</h2>
+<p>Hat Dash went live on December 16, 2020. Within hours I had bug reports (and answered most of them with a haiku), and by that evening the leaderboard had scores that the game couldn't produce: 999K points in 20 seconds. A few days later there was one of 193 million in 13 seconds, and 99,999,999 points, which was <q>arguably even more impressive, since it was achieved in -1 seconds</q> (<a href="https://meta.stackexchange.com/posts/comments/1197062">comment</a>).</p>
+<p>My first reaction: oh, yeah. I should have known this was going to happen. The game ran in the browser, and a lot of the people playing it were programmers.</p>
+<p>So instead of fighting it quietly, I posted <a href="https://meta.stackexchange.com/q/358104">“Do you see a way to cheat at Hat Dash?”</a> on Meta Stack Exchange. If you could show me a working cheat I didn't already know about, or a way to catch one, you would get a bounty and a shout-out on the leaderboard. I wanted to give people a reason to help fix the game, not just to break it.</p>
+<p>The first working cheat arrived 27 minutes later. <a href="https://meta.stackexchange.com/users/332043/zoe">Zoe</a> paused the game in the debugger and set the distance run to nine million. (<q>it's not every day I'm told I can break stuff</q>.) Others replaced the game-over function with one that did nothing, and ran into hats all night. Zoe turned off gravity, so the unicorn floated away and scored by itself. When I fixed that, she turned off the unicorn's own gravity. When I fixed <em>that</em>, she emptied out the obstacles instead. <a href="https://meta.stackexchange.com/users/150214/fredley">fredley</a> wrote a script that checked the leaderboard and posted a score one point higher than whoever was first. <a href="https://meta.stackexchange.com/users/346672/zach-lipton">Zach Lipton</a> never touched the game's code at all: his script read the pixels on the screen and pressed space when a hat was coming.</p>
+<p>And Kyle Pollard found that phones and tablets never got the low-flying obstacles, and played on a tablet with a keyboard. My ruling: <q>Not cheating. Just clever.</q> (<a href="https://meta.stackexchange.com/posts/comments/1196189">comment</a>)</p>
+
+<h2 id="fixes">The fixes</h2>
+<p>I didn't have a sophisticated algorithm to prove that a score was possible. What I did have was time. So the game started sending the server a heartbeat when you started, and again as you passed certain points in the run. Those are predictable from when you started and when you finished, so the server could tell what a believable score looked like. I couldn't always tell <em>how</em> someone was faking their heartbeats, but I could tell when the information didn't add up. Other checks looked at things like how often people were reloading, and the game itself watched for tampering: changed gravity, a game-over that didn't actually end the game, ten seconds with no obstacles.</p>
+<p>A lot of the best ideas came from the cheaters themselves. fredley, for one, suggested that the server get a timestamp for every single jump.</p>
+<p>When someone was caught, I could block them, shadow-block them, or just send them somewhere special every time they came back (more on that below). This was before AI, and every cheat was somebody working it out by hand, so I was able to catch a lot of them this way.</p>
+<p>On December 22 I <a href="https://meta.stackexchange.com/q/358546">reset the leaderboard</a> and put a <strong>White Hat Hall of Fame</strong> under it. Everyone on it got a bounty and a brand new secret hat that I made up myself: <strong>Defender of the Unicorn</strong>. It hadn't existed a week earlier. When <a href="https://meta.stackexchange.com/users/183280/bergi">Bergi</a> spotted it in the code, I owned up: <q>I made the hat myself this morning (using a retired hat from an old winterbash as a template). No more design time available for this year.</q> (<a href="https://meta.stackexchange.com/posts/comments/1197288">comment</a>) I awarded every one of them by hand. Catija is on the list too, not for a cheat, but because she was my MVP community manager and my partner in crime for all of the hands-on parts of Winter Bash.</p>
+<p>Then they broke it again: autoplay bots, invisible hitboxes, obstacles moved to 1337 pixels below the screen (of course it was 1337). That's the game.</p>
+
+<h2 id="rickroll">Rickrolls, old URLs, and a lost unicorn</h2>
+<div class="callout"><p>Getting caught replaced the whole page with one line, <q>You have been caught cheating and your scores are now banned from the leaderboard</q>, and a “See here for more info” link. <a href="https://meta.stackexchange.com/q/358791">The link</a> went to ten hours of Rick Astley mixed with Epic Sax Guy. (The game reported each ban to the server at an address that made the point: <code>/hat-dash/ban-me-please-because-i-cheated</code>.)</p></div>
+<p>Years earlier, balpha had hidden some secrets in the Winter Bash site: go to certain paths named after animals, and you'd get an emoji of a different animal, and following the chain led to a riddle. I knew that people would remember those and try them again. So I reprogrammed them: some led into new unicorn quests, and if you were trying to be devious, they led to the Rickroll.</p>
+<p>I also wanted a way for people who didn't cheat to earn the hat. I've always written poetry on Meta: most of the bug reports I answered got a haiku, and there was even once <a href="https://meta.stackexchange.com/q/349555">a poetry contest in my honor</a> (I won first and second prize). So on December 23 I posted <a href="https://meta.stackexchange.com/q/358638">a parody of Poe's “The Raven”</a> about the cheating (<q>While I tried, nearly succeeding, to prevent the mounds of cheating</q>). The unicorn, now named Sparkles, was stuck in a never-ending loop of dashing and jumping, and the way to rescue Sparkles was a hidden ten-question quiz. This time the answers were checked on the server. A wrong answer meant a short wait, and anyone who tried to get around the wait got the Rickroll too. As I said at the time, <q>Every Rick Roll is equally important</q> (<a href="https://meta.stackexchange.com/posts/comments/1197611">comment</a>). (And no, no AI was involved in the Raven. It was 2020.)</p>
+
+<h2 id="why">Why bring it back</h2>
+<p>Winter Bash 2020 ended on January 4, 2021, and Stack Overflow <a href="https://stackoverflow.blog/2021/03/10/state-of-the-stack-community-product-q1-2021/">later reported</a> more participation than in several years. Sparkles came back for two more quizzes. In 2023 <a href="https://meta.stackexchange.com/q/392846">Winter Bash was retired</a>, and that December was my last at Stack Overflow.</p>
+<p>Hat Dash is a very good memory for me, as a long-time user of the sites and as a developer there. And I had a lot of fun with the white hat and black hat sides of it: people trying to break it in real time, and me trying to keep up with fixes.</p>
+<p>So here it is again. You can <a href="../original/Game.html">play the 2020 game</a> as it shipped, or <a href="../play/">a new version</a> where every run is a replay that a referee re-runs before it counts (roughly what fredley suggested, six years late). You can <a href="../wardrobe/">dress up the unicorn</a> and play with the hats, and maybe make some new ones of your own. And the offer still stands: <a href="https://github.com/yellis/hat-dash/blob/main/CHEATING.md">if you can cheat it, show me how</a>.</p>
+<p>Thank you to <a href="https://meta.stackexchange.com/users/jody-bailey">Jody Bailey</a> and <a href="https://meta.stackexchange.com/users/philippe">Philippe Beaudette</a>, who gave me permission to open-source the game while I was still at the company. Thank you to balpha, who built Winter Bash in the first place, and to Catija, Nicolas, the design team and the community team, who made 2020 happen. And thank you to everyone who played, and to everyone who cheated.</p>
+
+<h2 id="more">More, for the curious</h2>
+<p>Everything below links to where it happened, mostly to timestamped Meta Stack Exchange posts. Open whichever you like.</p>
+
+<details class="more">
+    <summary>Timeline, 2011 to 2023</summary>
+    <ol class="timeline">
+        <li class="era"><time>Dec 2011</time>"Hat Dash" is the name of a holiday hat event on Gaming Stack Exchange (Arqade), at hatdash.com. <a href="https://meta.stackexchange.com/a/270983">balpha</a>, <a href="https://meta.stackexchange.com/q/320696">Panda</a></li>
+        <li class="era"><time>Dec 19, 2012</time>The idea goes network-wide as Winter Bash. <a href="https://stackoverflow.blog/2012/12/19/welcome-to-winter-bash-2012/">blog</a></li>
+        <li><time>Dec 16, 2020 · 00:00 UTC</time>Winter Bash 2020 opens. The announcement hints at a way to run and jump. <a href="https://stackoverflow.blog/2020/12/15/hat-season-is-on-its-way-join-us-for-winter-bash-2020/">blog</a></li>
+        <li><time>Dec 16 · 02:42</time>First bug: it needs a space bar, so it doesn't work on phones. Fixed that morning. <a href="https://meta.stackexchange.com/q/357934">q</a> <a href="https://meta.stackexchange.com/a/357998">fix</a></li>
+        <li><time>Dec 16 · 14:47</time><a href="https://meta.stackexchange.com/users/897212/yusuf-t">Yusuf T</a>'s API "explorations" get caught. I ask for a white hat and a repro. <a href="https://meta.stackexchange.com/a/358050">a</a></li>
+        <li><time>Dec 16 · 22:04</time>I post "Do you see a way to cheat at Hat Dash?" The first working cheat arrives 27 minutes later. <a href="https://meta.stackexchange.com/q/358104">q</a></li>
+        <li><time>Dec 17</time>The leaderboard gets a title, and paused time stops counting. Gravity is broken for the third time. <a href="https://meta.stackexchange.com/a/358220">fix</a> <a href="https://meta.stackexchange.com/a/358222">fix</a> <a href="https://meta.stackexchange.com/a/358165">round 3</a></li>
+        <li><time>Dec 22 · 11:02</time>New anti-cheat, a leaderboard reset, the White Hat Hall of Fame, and a brand new hat. <a href="https://meta.stackexchange.com/q/358546">q</a></li>
+        <li><time>Dec 23 · 18:49</time>Sparkles the unicorn gets lost, and a quiz opens. <a href="https://meta.stackexchange.com/q/358638">q</a></li>
+        <li><time>Jan 2, 2021</time><a href="https://meta.stackexchange.com/users/345025/hack5">Hack5</a> sets the post-reset high score, then explains how. <a href="https://meta.stackexchange.com/a/359060">a</a></li>
+        <li><time>Jan 4 · 11:59</time>Winter Bash 2020 ends. Bounties are all paid by Jan 13. <a href="https://meta.stackexchange.com/q/358104">q</a></li>
+        <li class="era"><time>2021 &amp; 2022</time>Sparkles returns for two more quizzes. <a href="https://meta.stackexchange.com/q/374461">2021</a> <a href="https://meta.stackexchange.com/q/385137">2022</a></li>
+        <li class="era"><time>Sep 6, 2023</time>Winter/Summer Bash is ended. <a href="https://meta.stackexchange.com/q/392846">q</a></li>
+        <li class="era"><time>Dec 7, 2023</time>My last day at Stack Overflow. <a href="https://meta.stackexchange.com/q/395234">q</a></li>
+    </ol>
+</details>
+
+<details class="more">
+    <summary>What the game was, under the hood</summary>
+    <p>Winter Bash began as an Arqade event called Hat Dash in 2011, and <a href="https://meta.stackexchange.com/a/270983">balpha</a> says it was a nod to Team Fortress 2. The rest of the network got it the following year <a href="https://stackoverflow.blog/2012/12/19/welcome-to-winter-bash-2012/">under a new name</a>. In 2020 the old name came back as a game. When people asked how to unlock it, I didn't say: <q>Part of the fun is to figure out how to earn the privilege to jump for joy</q> (<a href="https://meta.stackexchange.com/a/357996">a/357996</a>). Players worked out that wearing one of the mask hats <a href="https://meta.stackexchange.com/a/357917">unlocked it</a>, and that <a href="https://meta.stackexchange.com/q/358088">the Konami code</a> on the Winter Bash homepage started it too, with those scores kept off the public board.</p>
+    <p>The game itself was Chromium's offline T-Rex runner, re-skinned and re-tuned (<a href="https://stackoverflow.blog/2021/01/05/ciao-winter-bash-2020/">our wrap-up post</a> called it <q>a reskinned version of the dino jumping game in Chrome</q>). The dinosaur became a unicorn wearing a hat, the cacti became stacks of hats, and the pterodactyl became a flying downvote pennant. The code still calls it <code>PTERODACTYL</code>, with a comment saying it is now a down vote. The top speed doubled, from Chromium's 13 to 26.</p>
+</details>
+
+<details class="more">
+    <summary>Day one: bug reports and haiku</summary>
+    <p>The bug reports came in fast, and I answered most of them with a fix and a haiku. By mid-morning I had noticed the problem with that plan:</p>
+    <blockquote class="haiku"><p>writing a Haiku<br>for every single new post<br>will be challenging</p><p class="cite"><a href="https://meta.stackexchange.com/a/357990">a/357990</a></p></blockquote>
+    <p><a href="https://meta.stackexchange.com/q/357934">Phones couldn't play</a> (62 votes), and tapping was <a href="https://meta.stackexchange.com/a/357998">working by mid-morning</a>. <a href="https://meta.stackexchange.com/q/357936">Safari crashed on audio</a>. I did my development work on a Windows machine, so <a href="https://meta.stackexchange.com/users/327561/panda">Panda</a> helped me debug it long-distance, and the fix was to <a href="https://meta.stackexchange.com/a/358000">mute it there</a>. The leaderboard had <a href="https://meta.stackexchange.com/q/357945">no usernames</a> and <a href="https://meta.stackexchange.com/q/358128">no <code>&lt;title&gt;</code></a> (52 votes). Both were fixed quickly.</p>
+    <p><a href="https://meta.stackexchange.com/users/164138/thelper">THelper</a> noticed that if you switched tabs, the game paused <a href="https://meta.stackexchange.com/q/358174">but the clock kept counting</a>. I said I wasn't going to <a href="https://meta.stackexchange.com/a/358222">go into implementation details</a>. <a href="https://meta.stackexchange.com/users/435726/double-beep">double-beep</a> went into them anyway: <a href="https://meta.stackexchange.com/a/358305">any game whose window lost focus simply ended</a>. One bug made the game draw copies of itself inside itself on Firefox for macOS. I didn't have a Mac to work on, so I closed it as no-repro, with a haiku that included <q>unicorns all the way down</q> (<a href="https://meta.stackexchange.com/a/358541">a/358541</a>). When <a href="https://meta.stackexchange.com/users/260884/david-k">David K</a> asked why a longer run could score less than a shorter one, I <a href="https://meta.stackexchange.com/a/358414">explained</a> that the physics were very slightly randomised for each game (<q>ok, it's really by design</q>).</p>
+</details>
+
+<details class="more">
+    <summary>Every cheat in round one, and what it changed</summary>
+    <p>The first warning came on the afternoon of launch day, when <a href="https://meta.stackexchange.com/users/897212/yusuf-t">Yusuf T</a>'s <q>explorations of the capabilities of the API endpoints</q> were caught. My answer ended <q>make sure your "white hat" is on / and post repro here</q> (<a href="https://meta.stackexchange.com/a/358050">a/358050</a>). <a href="https://meta.stackexchange.com/users/798831/ollie">Ollie</a> later reported that I had gone to bed after <a href="https://meta.stackexchange.com/posts/comments/1196127">telling everyone to behave</a>. (They did not.)</p>
+    <div class="gallery">
+        <article class="card">
+            <div class="who">Zoe</div>
+            <p>Set a breakpoint and set <code>distanceRan</code> to nine million. 27 minutes after the question went up. <a href="https://meta.stackexchange.com/a/358108">a</a></p>
+            <p class="answer">The server began dropping implausible results.</p>
+        </article>
+        <article class="card">
+            <div class="who"><a href="https://meta.stackexchange.com/users/622284/spevacus">Spevacus</a> · Ollie</div>
+            <p>Replaced <code>gameOver</code> with an empty function and ran into obstacles all night. Ollie also set the speed to 10,000. <a href="https://meta.stackexchange.com/a/358113">a</a> <a href="https://meta.stackexchange.com/a/358111">a</a> <a href="https://meta.stackexchange.com/a/358117">a</a></p>
+            <p class="answer">If a crash didn't end the game, the client now banned you with <code>"rewrote gameOver function"</code>.</p>
+        </article>
+        <article class="card">
+            <div class="who">Zoe, rounds 2 &amp; 3</div>
+            <p>Set gravity to zero so the unicorn floated off and scored by itself. When that was fixed, set the unicorn's own gravity to zero instead. <a href="https://meta.stackexchange.com/a/358116">a</a> <a href="https://meta.stackexchange.com/a/358165">a</a></p>
+            <p class="answer">Once a second, the client checked gravity, drop velocity and jump velocity against allowed values.</p>
+        </article>
+        <article class="card">
+            <div class="who">Zoe, round 4</div>
+            <p>Emptied the obstacle list every 10 ms, on the theory that the obstacles should fear the unicorn. <a href="https://meta.stackexchange.com/a/358186">a</a></p>
+            <p class="answer">Ten seconds with no obstacles now meant an automatic ban.</p>
+        </article>
+        <article class="card">
+            <div class="who"><a href="https://meta.stackexchange.com/users/435726/double-beep">double-beep</a> · <a href="https://meta.stackexchange.com/users/906999/hiineedhelp">hiineedhelp</a></div>
+            <p>Skipped the game and sent the <code>start</code> and <code>end</code> requests by hand. <a href="https://meta.stackexchange.com/a/358187">a</a> <a href="https://meta.stackexchange.com/a/358306">a</a></p>
+            <p class="answer">Server checks. Later games also sent jump counts and a checkpoint every 10 seconds.</p>
+        </article>
+        <article class="card">
+            <div class="who"><a href="https://meta.stackexchange.com/users/150214/fredley">fredley</a></div>
+            <p>A script that checked the leaderboard and, if he wasn't first, posted a score one point higher than the leader's. He suggested the server get a timestamp for every jump. <a href="https://meta.stackexchange.com/a/358212">a</a></p>
+            <p class="answer">Banned the next day. Six years later, this site does roughly what he suggested.</p>
+        </article>
+        <article class="card">
+            <div class="who"><a href="https://meta.stackexchange.com/users/183280/bergi">Bergi</a></div>
+            <p>Made collisions not count until exactly 133.7 seconds had passed. <a href="https://meta.stackexchange.com/a/358331">a</a></p>
+            <p class="answer">The archived board still shows his runs at just over 134 seconds.</p>
+        </article>
+        <article class="card">
+            <div class="who"><a href="https://meta.stackexchange.com/users/350567/ibug">iBug</a></div>
+            <p>Used a browser extension to serve a modified script that never spawned obstacles. <a href="https://meta.stackexchange.com/a/358350">a</a></p>
+            <p class="answer">One of several modified-client cheats.</p>
+        </article>
+        <article class="card honest">
+            <div class="who"><a href="https://meta.stackexchange.com/users/718314/kyle-pollard">Kyle Pollard</a></div>
+            <p>Found that devices detected as mobile never get the low pennant you have to duck under, and played on a tablet with a keyboard. <a href="https://meta.stackexchange.com/a/358130">a</a></p>
+            <p class="answer">My ruling: <q>Not cheating. Just clever.</q></p>
+        </article>
+    </div>
+    <p>Not everyone thought this was fair. <a href="https://meta.stackexchange.com/users/171199/sparcheon">SPArcheon</a> pointed out that since this was a re-skin of the Chrome dinosaur game, many cheats were <a href="https://meta.stackexchange.com/posts/comments/1196224">a quick search away</a>. My <a href="https://meta.stackexchange.com/posts/comments/1196235">reply</a>: <q>You are assuming that it is only a reskin and that I left that game logic completely intact.</q> <a href="https://meta.stackexchange.com/users/319683/val">val</a> argued that a game validated in the browser, handed to a community of programmers, was <a href="https://meta.stackexchange.com/posts/comments/1197123">asking for trouble</a>. <a href="https://meta.stackexchange.com/users/321006/jrh">jrh</a> renamed it <a href="https://meta.stackexchange.com/posts/comments/1196705"><q>Hack Dash</q></a>. Early heuristics also removed some honest scores, including <a href="https://meta.stackexchange.com/posts/comments/1196700">Kyle Pollard's 2,455</a>, and I <a href="https://meta.stackexchange.com/posts/comments/1196840">promised refinements</a> that would probably bring a number of them back. That score appears on the archived board.</p>
+</details>
+
+<details class="more">
+    <summary>Round two, the Hall of Fame, and the people who came after</summary>
+    <p>The <a href="https://meta.stackexchange.com/q/358546">December 22 post</a> added new client and server checks and a <q>pretty aggressive user auto-ban mechanism</q>, so: caveat emptor. You could look up your status at <code>/hat-dash/status</code>. Players who were already banned could keep testing, because the console now printed whether each game looked suspect. The leaderboard restarted under the heading "Overall Stats (from 2020-12-22)" (I asked for a better name). I signed off with <q>May the odds be ever in your favor &amp; happy jumping.</q> The hat was only awarded on Meta Stack Exchange, and balpha got one too, for helping fix an unrelated bug with duplicated hats (<a href="https://meta.stackexchange.com/a/358561">a/358561</a>).</p>
+    <p>So people broke it again. <a href="https://meta.stackexchange.com/users/327561/panda">Panda</a> and <a href="https://meta.stackexchange.com/users/171199/sparcheon">SPArcheon</a> adapted <a href="https://meta.stackexchange.com/a/358558">autoplay</a> <a href="https://meta.stackexchange.com/a/358574">bots</a>. <a href="https://meta.stackexchange.com/users/847244/tuqay">Tuqay</a> <a href="https://meta.stackexchange.com/a/358568">emptied each obstacle's collision boxes</a> and jumped anyway, so the jump count would look normal. <a href="https://meta.stackexchange.com/users/350567/ibug">iBug</a> <a href="https://meta.stackexchange.com/a/358579">combined both</a>. <a href="https://meta.stackexchange.com/users/906149/nobody">nobody</a> <a href="https://meta.stackexchange.com/a/358618">moved an obstacle type to y = 1337</a>, below the screen. <a href="https://meta.stackexchange.com/users/278479/k170">k170</a> <a href="https://meta.stackexchange.com/a/358855">moved collision boxes only while speed stayed under the limit</a>. <a href="https://meta.stackexchange.com/users/346672/zach-lipton">Zach Lipton</a>'s <a href="https://meta.stackexchange.com/a/358885">Playwright script</a> read pixels from the canvas and pressed space.</p>
+    <p>When k170 asked what else he needed to do to get the hat, the honest answer was that I was on vacation: <q>Required: for me to either no longer be on vacation, or for me to take time from my vacation to evaluate new HOF entrants and award the hat</q> (<a href="https://meta.stackexchange.com/a/358964">a/358964</a>).</p>
+    <p>After the deadline, <a href="https://meta.stackexchange.com/users/345025/hack5">Hack5</a> <a href="https://meta.stackexchange.com/a/359060">ignored collisions and ended runs by switching tabs</a>. <a href="https://meta.stackexchange.com/users/287315/wbt">WBT</a> <a href="https://meta.stackexchange.com/a/359238">gave the unicorn extra lives</a> and found a real bug along the way: speed could creep past the maximum, and the client would then ban an honest player for jumping too fast.</p>
+</details>
+
+<details class="more">
+    <summary>Sparkles, 2021 and 2022</summary>
+    <p><a href="https://meta.stackexchange.com/users/332043/zoe">Zoe</a> liked that the 2020 quiz answers were <a href="https://meta.stackexchange.com/posts/comments/1197559">checked on the server</a>. After the event I posted the Raven again on <a href="https://meta.stackexchange.com/users/294691/mithical">Mithical</a>'s poetry contest, which had long since closed: <q>I know that the contest is closed, but I feel like I still have to post this here anyway</q> (<a href="https://meta.stackexchange.com/a/359213">a/359213</a>).</p>
+    <p>Sparkles came back. In 2021 Sparkles <a href="https://meta.stackexchange.com/q/374461">was kidnapped</a>, and everyone got <a href="https://meta.stackexchange.com/posts/comments/1248040">10 of 15 questions</a> in random order. I closed that year with a thank-you to the team, in haiku: <q>It takes a village / to prep all the hats for you.</q> (<a href="https://meta.stackexchange.com/a/374849">a/374849</a>). In 2022 <a href="https://meta.stackexchange.com/q/385137">Adam Lear invited everyone to visit Sparkles</a>, and a new hat went to people who failed.</p>
+</details>
+
+<details class="more">
+    <summary>The numbers and the Hall of Fame</summary>
+    <p>From the <a href="https://web.archive.org/web/20210614141316/https://winterbash2020.stackexchange.com/hat-dash/leaderboard">archived leaderboard</a> (June 2021 capture) and the Meta threads:</p>
+    <div class="stats">
+        <div class="stat"><b>3,615</b><span>Top score after the reset: <a href="https://meta.stackexchange.com/users/345025/hack5">Hack5</a>, 152.15 s. His explanation was posted 21 minutes later.</span></div>
+        <div class="stat"><b>2,781</b><span>Best score after that: <a href="https://meta.stackexchange.com/users/718314/kyle-pollard">Kyle Pollard</a>, 133.41 s</span></div>
+        <div class="stat"><b>369.95</b><span>Minutes played by <a href="https://meta.stackexchange.com/users/435726/double-beep">double-beep</a>, over 1,059 games (all-event board)</span></div>
+        <div class="stat"><b>20</b><span>Answers to “Do you see a way to cheat?”, plus 11 on round two</span></div>
+    </div>
+    <p>White Hat Hall of Fame, as archived (I'm on it too):</p>
+    <ul class="hof">
+        <li><a href="https://meta.stackexchange.com/users/150214/fredley">fredley</a></li><li><a href="https://meta.stackexchange.com/users/171199/sparcheon">SPArcheon</a></li><li><a href="https://meta.stackexchange.com/users/183280/bergi">Bergi</a></li><li><a href="https://meta.stackexchange.com/users/284336/catija">Catija</a></li><li><a href="https://meta.stackexchange.com/users/327561/panda">Panda</a></li><li><a href="https://meta.stackexchange.com/users/332043/zoe">Zoe</a></li><li><a href="https://meta.stackexchange.com/users/346672/zach-lipton">Zach Lipton</a></li><li><a href="https://meta.stackexchange.com/users/350567/ibug">iBug</a></li><li><a href="https://meta.stackexchange.com/users/435726/double-beep">double-beep</a></li><li><a href="https://meta.stackexchange.com/users/622284/spevacus">Spevacus</a></li><li><a href="https://meta.stackexchange.com/users/718314/kyle-pollard">Kyle Pollard</a></li><li><a href="https://meta.stackexchange.com/users/798831/ollie">Ollie</a></li><li><a href="https://meta.stackexchange.com/users/847244/tuqay">Tuqay</a></li><li><a href="https://meta.stackexchange.com/users/906149/nobody">nobody</a></li>
+    </ul>
+</details>
+
+<details class="more">
+    <summary>What happened to Winter Bash</summary>
+    <p>Reactions afterwards were mostly warm. <a href="https://meta.stackexchange.com/a/359222">Panda</a> said the unicorn hat was his favourite part. <a href="https://meta.stackexchange.com/a/359240">Mari-Lou A</a> wrote that the cheating soured the game for her. Winter Bash ran twice more. In September 2023 <a href="https://meta.stackexchange.com/q/392846">it was ended</a>. The published reasons were that few visitors wore hats, that participants contributed less than non-participants, and that the event had become stale and costly to run. My answer there was a haiku:</p>
+    <blockquote class="haiku"><p>All good things must come<br>to an end; Winter Bash, we'll<br>remember the fun.</p><p class="cite"><a href="https://meta.stackexchange.com/a/392874">a/392874</a></p></blockquote>
+    <p>That December was my last at Stack Overflow. <a href="https://meta.stackexchange.com/q/395234">Catija's farewell post</a> remembered me as Winter Bash's primary developer for several years. My <a href="https://meta.stackexchange.com/a/395248">reply</a> was an acrostic, and two of its lines were <q>Rescue Sparkles please</q> and <q>Long Live Winter Bash!</q></p>
+</details>
+
+<details class="more">
+    <summary>What's on this site now</summary>
+    <ul>
+        <li><a href="../original/Game.html">The 2020 game</a> as it shipped, with only the calls to the server removed. The client-side checks are still in it.</li>
+        <li><a href="../play/">A playable version</a> that runs on a fixed timestep with seeded randomness. A run is fully described by its seed and its inputs, so a score is shared as a replay code. A referee re-runs the code and accepts the score only if the result matches exactly. That is roughly <a href="https://meta.stackexchange.com/users/150214/fredley">fredley</a>'s suggestion, six years late.</li>
+        <li>The old anti-cheat checks are kept as a museum piece. They no longer report anyone to a server: getting caught shows the famous page and keeps that browser out for a day. <a href="../museum/">The cheat museum</a> lets you set them off on purpose.</li>
+        <li>The mouse can now jump, as <a href="https://meta.stackexchange.com/q/358606">U13-Forward asked</a> (a few years late, I know). <a href="https://meta.stackexchange.com/users/287315/wbt">WBT</a>'s speed bug is fixed, with credit to him. Mods are single files.</li>
+        <li>And things that are new: a daily course, ghost races, every Winter Bash as scenery, a first-person view, <a href="../wardrobe/">The Wardrobe</a>, and a few secrets. The full list is in the <a href="https://github.com/yellis/hat-dash/blob/main/CHANGELOG.md">changelog</a>.</li>
+    </ul>
+</details>
+
+<details class="more">
+    <summary>Sources</summary>
+    <p>Most of the story links to its source where it is told. The main threads:</p>
+    <ul class="sources">
+        <li><a href="https://meta.stackexchange.com/q/358104">Do you see a way to cheat at Hat Dash?</a>, Yaakov Ellis, Meta Stack Exchange, Dec 16, 2020</li>
+        <li><a href="https://meta.stackexchange.com/q/358546">Hat Dash White Hat Hall of Fame and Leaderboard Refresh</a>, Yaakov Ellis, Dec 22, 2020</li>
+        <li><a href="https://meta.stackexchange.com/q/358638">Can you help a poor unicorn to find its way back home?</a>, Yaakov Ellis, Dec 23, 2020</li>
+        <li><a href="https://meta.stackexchange.com/q/358088">Hat Dash Strategy and Mechanics</a>, Kyle Pollard, Dec 16, 2020</li>
+        <li><a href="https://meta.stackexchange.com/a/357917">Winter Bash 2020 secret hats</a>, Glorfindel</li>
+        <li><a href="https://web.archive.org/web/20210614141316/https://winterbash2020.stackexchange.com/hat-dash/leaderboard">The Hat Dash leaderboard</a>, Wayback Machine, June 14, 2021</li>
+        <li><a href="https://stackoverflow.blog/2020/12/15/hat-season-is-on-its-way-join-us-for-winter-bash-2020/">Hat season is on its way! Join us for Winter Bash 2020</a> and <a href="https://stackoverflow.blog/2021/01/05/ciao-winter-bash-2020/">Ciao Winter Bash 2020!</a>, Stack Overflow Blog</li>
+        <li><a href="https://meta.stackexchange.com/q/392846">Sunsetting Winter/Summer Bash: Rationale and Next Steps</a>, Rosie, Sep 6, 2023</li>
+        <li><a href="https://meta.stackexchange.com/q/395234">Farewell Yaakov and thanks for the haiku!</a>, Catija, Dec 2023</li>
+        <li>Every source, with footnotes: <a href="https://github.com/yellis/hat-dash/blob/main/docs/HISTORY.md">docs/HISTORY.md</a></li>
+    </ul>
+    <p>The parts about my own side (how the idea came about, who worked on it, the heartbeats, the old animal URLs, why Catija is on the Hall of Fame, the permission to open-source it) are from my own memory, not from a public source.</p>
+</details>
+</main>
+
+<footer class="site">
+    Hat Dash by Yaakov Ellis
+    · <a href="https://www.linkedin.com/in/yaakovellis/" rel="me">LinkedIn</a>
+    · <a href="https://github.com/yellis" rel="me">GitHub</a>.
+    A fan site, not affiliated with or endorsed by Stack Overflow or Stack Exchange.
+    <a href="../credits/">Credits and licences</a>
+    · <a href="../privacy/">Privacy</a>
+    · <a href="https://github.com/yellis/hat-dash/discussions" rel="noopener">Talk about it</a>
+</footer>
+</body>
+</html>

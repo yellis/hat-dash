@@ -1,0 +1,76 @@
+{
+  "_comment": "Hat Dash hosted server config. deploy/setup.sh writes /etc/hatdash/config.json from this. Keys starting with _ are ignored. The secret is NOT here: it is HATDASH_SECRET in /etc/hatdash/hatdash.env (root only). Check with: sudo hatdash-admin --check-config",
+
+  "host": "127.0.0.1",
+  "port": 8790,
+  "adminPort": 8791,
+  "dataDir": "/var/lib/hatdash/data",
+
+  "_allowedOrigins": "Where the game is served from: scheme and host only, no path, no trailing slash.",
+  "allowedOrigins": ["https://YOUR-GITHUB-USER.github.io"],
+  "requireOrigin": true,
+
+  "_trustProxy": "x-real-ip: Caddy on this box sets X-Real-IP (with Cloudflare in front, Caddy takes it from CF-Connecting-IP, see deploy/Caddyfile). false: use the connection's address.",
+  "trustProxy": "x-real-ip",
+  "trustedProxies": ["127.0.0.1", "::1"],
+
+  "publish": {
+    "repoPath": "/var/lib/hatdash/scores",
+    "branch": "main",
+    "file": "scores.json",
+    "intervalSec": 600,
+    "deployKey": "/var/lib/hatdash/.ssh/hatdash_scores",
+    "gitName": "hat-dash-referee",
+    "gitEmail": "hat-dash-referee@users.noreply.github.com",
+    "_squashDays": "0 = never. 7 = once a week replace the scores repository's history with one commit (force push).",
+    "squashDays": 0
+  },
+
+  "freshness": {
+    "graceSec": 120,
+    "pauseSec": 600,
+    "earlyTolerance": 0.02,
+    "earlySlackSec": 2,
+    "tokenMaxAgeSec": 90
+  },
+
+  "_switches": "Changeable without a restart: edit and save this file (re-read within seconds) or run: sudo hatdash-admin reload. See the runbook in deploy/README.md.",
+  "switches": {
+    "submits": true,
+    "tokens": true,
+    "shadow": "off",
+    "minScore": 0,
+    "notice": null,
+    "links": true,
+    "rankedDefault": true
+  },
+
+  "_limits": "Token buckets per address (IPv4, or IPv6 per /64), per device and overall. Generous per address: schools, offices and mobile carriers share addresses. Also changeable without a restart.",
+  "limits": {
+    "coursePerIp": { "burst": 120, "perMin": 60 },
+    "courseGlobal": { "burst": 600, "perMin": 12000 },
+    "submitPerIp": { "burst": 30, "perMin": 30 },
+    "submitPerDevice": { "burst": 6, "perMin": 6 },
+    "submitGlobal": { "burst": 60, "perMin": 1200 },
+    "resultPerIp": { "burst": 120, "perMin": 120 },
+    "scoresPerIp": { "burst": 10, "perMin": 30 },
+    "maxKeys": 50000
+  },
+
+  "_verify": "Replays are refereed by hatdash-verifier.service over this socket (another user, no network, no access to the secret or the data). workers = jobs in flight at once: keep it equal to --workers in hatdash-verifier.service (2 on the 2 vCPU / 1 GB bundle, 1 on 512 MB). socket: null = child processes of the server itself, as the same user (testing only).",
+  "verify": { "workers": 2, "timeoutMs": 15000, "workerMemoryMb": 160, "socket": "/run/hatdash-verify.sock" },
+  "queue": { "max": 500 },
+  "bodyMaxBytes": 72000,
+  "usedTokensMax": 100000,
+  "shadowMax": 1000,
+  "shadowDays": 90,
+  "audit": { "maxBytes": 10485760, "files": 5, "retentionDays": 30 },
+  "judge": { "path": "/opt/hatdash/hat-dash/private/judge.js", "timeoutMs": 2000, "stats": "auto" },
+  "_strikes": "strikes: false = failed replays are still rejected, nobody collects strikes (use it if a game bug makes honest runs fail). strikeByIp: also strike the address; off because many players share one.",
+  "strikes": true,
+  "strikeByIp": false,
+  "responseJitterMs": [20, 120],
+
+  "_testRelaxLowerBound": "TEST ONLY. Leave false. True accepts runs that arrive sooner than they could have been played.",
+  "testRelaxLowerBound": false
+}

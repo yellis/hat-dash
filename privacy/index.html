@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <!-- CSP (a meta tag: GitHub Pages cannot send headers). The only script is site/analytics.js: the choice below, and Google Analytics if allowed. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com; style-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy and cookies - Hat Dash</title>
+    <meta name="description" content="What Hat Dash keeps on your device, what it sends and to whom, and how to say no to Google Analytics.">
+    <link rel="icon" href="../play/img/hat-error-offline.png">
+    <link rel="apple-touch-icon" href="../play/img/apple-touch-icon.png">
+    <link rel="manifest" href="../manifest.webmanifest">
+    <meta name="theme-color" content="#f48024" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#17181a" media="(prefers-color-scheme: dark)">
+    <link href="../play/css/play.css" rel="stylesheet">
+    <link href="../site/analytics.css" rel="stylesheet">
+    <script src="../site/nav.js" defer></script>
+    <script src="../site/analytics.js" defer></script>
+</head>
+<body>
+<header class="site">
+    <a class="brand" href="../">Hat Dash <span aria-hidden="true">🦄🎩</span></a>
+    <!-- a phone: Leaderboard and Menu sit next to the name, and the other links fold behind Menu (site/nav.js; without script they simply show) -->
+    <a class="nav-board" href="../play/#board"><span aria-hidden="true">🏆 </span>Leaderboard</a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+    <nav id="site-nav" aria-label="Site">
+        <a href="../play/">Play</a>
+        <a class="nav-lb" href="../play/#board">Leaderboard</a>
+        <a href="../wardrobe/">Wardrobe</a>
+        <div class="nav-group">
+            <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-history" hidden>History <span class="caret" aria-hidden="true">▼</span></button>
+            <span class="nav-group-label" aria-hidden="true">History</span>
+            <ul id="nav-history" aria-label="History">
+                <li><a href="../history/">The story</a></li>
+                <li><a href="../years/">Year by year</a></li>
+                <li><a href="../museum/">Cheat museum</a></li>
+                <li><a href="../original/Game.html">2020 original</a></li>
+            </ul>
+        </div>
+        <a href="https://github.com/yellis/hat-dash">GitHub</a>
+    </nav>
+</header>
+<main>
+    <h1>Privacy and cookies</h1>
+
+    <section class="panel">
+        <h2>Google Analytics, only if you allow it</h2>
+        <p>Hat Dash uses Google Analytics to count visits and to see which modes people play, so I know what to
+            work on. It is <strong>off until you press Allow</strong> on the banner. Until then, or if you say no,
+            this site loads nothing from Google, sets no cookies and sends nothing. If your browser sends Global
+            Privacy Control, that counts as a no.</p>
+        <div class="panel" data-analytics-choice>
+            <p>Your choice appears here when the page has loaded.</p>
+        </div>
+        <p>If you allow it, Google gets:</p>
+        <ul>
+            <li>the pages you open, with the address cut down to the page and its mode (never a replay, race or
+                challenge code), the page title, the site that linked you here, and the usual browser details
+                (language, screen size, rough location from your connection);</li>
+            <li>when a run starts and ends, with its mode and switched-on mods and whether it counted, but
+                <strong>not the score or the replay</strong>;</li>
+            <li>when you press the leaderboard button, a share or copy button, or a Wardrobe save button: which
+                button, never the link, the picture or the name.</li>
+        </ul>
+        <p>Google stores two cookies, <code>_ga</code> and <code>_ga_…</code>, which keep a random number so a
+            second visit counts as the same browser. They last up to two years unless you clear them or switch
+            this off (switching it off deletes them). Google signals and ad personalisation are switched off, and
+            the detailed data is kept for 14 months (totals such as visits per day stay longer). Google processes it under its own terms:
+            <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses
+            information from sites that use its services</a>.</p>
+    </section>
+
+    <section class="panel">
+        <h2>What stays on your device</h2>
+        <p>Your best scores, hats, quests, settings and recent runs are kept in your browser's local storage, on
+            this device only. Clearing the site's data removes them. They are not sent anywhere unless you send a
+            run to the leaderboard.</p>
+    </section>
+
+    <section class="panel">
+        <h2>The leaderboard</h2>
+        <p>Only if you send a run with Ranked on: the leaderboard gets the name you pick, a profile link if you add
+            one, and the run's replay, and shows them publicly. It also gets a random device number made by your
+            browser and your IP address, which it keeps only as scrambled codes (the IP code changes every day)
+            to stop cheating and flooding. No cookies, no accounts, no email. If the leaderboard sends you to
+            GitHub instead, the run goes up as a GitHub issue under your own GitHub account, under GitHub's terms. To have an entry taken down, ask in
+            <a href="https://github.com/yellis/hat-dash/discussions" rel="noopener">Discussions</a>.</p>
+        <p>Once you have put a run up yourself, your later bests go up under the same name by themselves, as
+            long as Ranked is on. The result card says so when it happens. To stop it, press "Ask me first" on the
+            card (or switch Ranked off). After that, nothing goes up until you press the button.</p>
+        <p>Your rows on the board wear a hat you earned in one of your runs. From the same browser you can pick
+            which hat, and add, change or remove your profile link. Both show publicly, on all your rows. The
+            random device number is what lets that browser make those changes (the leaderboard only keeps it as a
+            scrambled code, so another browser can't). If you clear the site's data, the browser gets a new number and can't change your old rows any
+            more. Ask in Discussions then.</p>
+    </section>
+
+    <section class="panel">
+        <h2>The Wardrobe</h2>
+        <p>Your picture is edited in your browser and never uploaded. To find a profile picture the Wardrobe asks
+            the Stack Exchange API about the user number you type, or Gravatar about a hash of your email (the
+            email itself never leaves the page).</p>
+    </section>
+
+    <section class="panel">
+        <h2>Hosting</h2>
+        <p>Cloudflare serves the pages and, like any host, sees each request. Its dashboard gives page-request
+            totals without anything running in your browser.</p>
+        <p>Before the public launch, anyone who enters the early-access password gets one cookie,
+            <code>hatdash_early</code>, that lets them in for two weeks. It holds a scrambled form of the password and
+            nothing about you. Apart from that and the Google cookies above (only if you allow them), the site sets
+            no cookies.</p>
+    </section>
+
+    <section class="panel">
+        <h2>Questions</h2>
+        <p>Hat Dash is run by Yaakov Ellis. Ask in
+            <a href="https://github.com/yellis/hat-dash/discussions" rel="noopener">Discussions</a> or through
+            <a href="https://www.linkedin.com/in/yaakovellis/" rel="me">LinkedIn</a>.</p>
+    </section>
+</main>
+<footer class="site">
+    Hat Dash by Yaakov Ellis
+    · <a href="https://www.linkedin.com/in/yaakovellis/" rel="me">LinkedIn</a>
+    · <a href="https://github.com/yellis" rel="me">GitHub</a>.
+    A fan site, not affiliated with or endorsed by Stack Overflow or Stack Exchange.
+    <a href="../credits/">Credits and licences</a>
+    · <a href="../privacy/">Privacy</a>
+    · <a href="https://github.com/yellis/hat-dash/discussions" rel="noopener">Talk about it</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,98 @@
+Hat Dash is a fan tribute to Stack Exchange's Winter Bash. It is not an
+official Stack Exchange or Stack Overflow product, and Stack Exchange, Inc. has
+not endorsed or sponsored it.
+
+The repository holds work by three owners. In short: Yaakov Ellis's code is
+BSD 3-Clause and his artwork and writing are CC BY-SA 4.0; the 2020 game code
+and the 2020 artwork belong to Stack Exchange, Inc. and are released under
+BSD 3-Clause with its permission; the engine underneath is Chromium's, under its
+own BSD licence.
+A plain-language version is on the site at credits/.
+
+1. Yaakov Ellis
+---------------
+
+Copyright (c) 2026 Yaakov Ellis.
+
+Everything in this repository that is not listed in 2 or 3 below: the code
+written since 2020 (play/, mods/, tools/, tests/, types/, wardrobe/,
+leaderboard/, deploy/, credits/, and the post-2020 changes in
+play/js/engine.js), the new artwork (drawn in code: the Winter Bash scenery for
+each year, the unicorn's outfits, the Wardrobe's hats), and the writing (the
+pages, the documentation and the history).
+
+Code: BSD 3-Clause License.
+
+    Redistribution and use in source and binary forms, with or without
+    modification, are permitted provided that the following conditions are
+    met:
+
+    1. Redistributions of source code must retain the above copyright notice,
+       this list of conditions and the following disclaimer.
+
+    2. Redistributions in binary form must reproduce the above copyright
+       notice, this list of conditions and the following disclaimer in the
+       documentation and/or other materials provided with the distribution.
+
+    3. Neither the name of the copyright holder nor the names of its
+       contributors may be used to endorse or promote products derived from
+       this software without specific prior written permission.
+
+    THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+    AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+    IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+    ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+    LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+    CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+    SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+    INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+    CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+    ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+    POSSIBILITY OF SUCH DAMAGE.
+
+Artwork and writing: Creative Commons Attribution-ShareAlike 4.0
+International (CC BY-SA 4.0), https://creativecommons.org/licenses/by-sa/4.0/
+Attribution: "Hat Dash by Yaakov Ellis" with a link to this repository.
+
+2. Stack Exchange, Inc.
+-----------------------
+
+Copyright (c) 2020 Stack Exchange, Inc.
+
+The material from the original 2020 Hat Dash files:
+
+  - the unicorn, hat and pennant artwork: original/img/*, the same files in
+    play/img/ (100-hat-dash-sprite.png, 200-hat-dash-sprite.png,
+    hat-error-offline.png), and the pictures cut from them (play/img/icon-192.png,
+    icon-512.png, apple-touch-icon.png, social-card.png);
+  - the Winter Bash 2020 changes to the game code (original/js/hatdash.js,
+    original/Game.html, and those changes as carried into play/js/engine.js),
+    written by Yaakov Ellis while working at Stack Overflow.
+
+Published here, in this open-source project, with the permission that Jody
+Bailey and Philippe Beaudette of Stack Overflow gave Yaakov Ellis to present the
+2020 game and open-source it.
+
+The 2020 game code changes and the 2020 artwork, including the pictures cut from
+it, are both released under the BSD 3-Clause License with that permission: the
+same text as in section 1, with the copyright line
+"Copyright (c) 2020 Stack Exchange, Inc.".
+
+"Stack Exchange", "Stack Overflow" and "Winter Bash" are names of Stack
+Exchange, Inc. This licence does not cover them.
+
+3. Third parties
+----------------
+
+  - The game engine: Chrome's offline "T-Rex runner", Copyright The Chromium
+    Authors, BSD 3-Clause, taken in 2020 from the standalone extraction at
+    https://github.com/wayou/t-rex-runner (@liuwayong). Also the three sound
+    effects. Used in original/js/hatdash.js, original/css/hatdash.css,
+    original/Game.html, play/js/engine.js and play/index.html.
+  - Stacks (original/css/stacks.1.6.5.min.css), Copyright Stack Exchange Inc.,
+    MIT.
+  - Meta Stack Exchange posts quoted or paraphrased in the history: CC BY-SA,
+    by their authors.
+
+THIRD-PARTY-NOTICES.md lists each of these with its upstream source and the
+full text of its notice.

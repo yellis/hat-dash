@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <!-- CSP (a meta tag: GitHub Pages cannot send headers). Two scripts of our own, no analytics: a page that is not there counts nobody. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>404: Hat Not Found - Hat Dash</title>
+    <!--
+        You came here to look.
+        Every answer on this page
+        is locked with itself.
+
+        (site/trail-data.js is the locked part. site/trail.js says how the lock works.
+        The keys are not in the repository. Honest.)
+    -->
+    <link rel="icon" href="/play/img/hat-error-offline.png">
+    <link rel="apple-touch-icon" href="/play/img/apple-touch-icon.png">
+    <meta name="theme-color" content="#f48024" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#17181a" media="(prefers-color-scheme: dark)">
+    <link href="/play/css/play.css" rel="stylesheet">
+    <link href="/site/trail.css" rel="stylesheet">
+    <script src="/site/trail-data.js" defer></script>
+    <script src="/site/trail.js" defer></script>
+</head>
+<body>
+<header class="site">
+    <a class="brand" href="/">Hat Dash <span aria-hidden="true">🦄🎩</span></a>
+    <nav>
+        <a href="/play/">Play</a>
+        <a href="/wardrobe/">Wardrobe</a>
+        <a href="/history/">The story</a>
+        <a href="/museum/">Cheat museum</a>
+        <a href="/years/">Year by year</a>
+    </nav>
+</header>
+<main id="trail">
+    <div class="trail-emoji" aria-hidden="true">🎩</div>
+    <h1>404: Hat Not Found</h1>
+    <p class="trail-poem"><span>Nothing is kept here.</span><span>Though some old doors, if you knock,</span><span>answer with a cluck.</span></p>
+    <p>There is no page at this address. <a href="/">The front page</a> is that way, and <a href="/play/">the game</a> is that way.</p>
+    <p class="trail-row">
+        <input type="text" id="trail-go" maxlength="80" autocapitalize="none" autocomplete="off" spellcheck="false" aria-label="Another path to try" placeholder="hat-dash.com/…">
+        <button type="button" id="trail-go-btn">Go</button>
+    </p>
+</main>
+<footer class="site">A fan site, not affiliated with or endorsed by Stack Overflow or Stack Exchange.</footer>
+</body>
+</html>

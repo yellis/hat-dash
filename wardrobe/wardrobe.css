@@ -1,0 +1,237 @@
+/* Hat Dash Wardrobe. Builds on ../play/css/play.css (tokens, header, panels, buttons). */
+:root {
+    --prose: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --check-a: #ffffff;
+    --check-b: #e9e6e1;
+    --focus: #2f86b5;
+}
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --check-a: #2a2c2f; --check-b: #222426; --focus: #7cc8ee; }
+}
+
+main.wardrobe { max-width: 1080px; }
+header.site, footer.site { max-width: 1080px; }
+.wardrobe h1 { font-size: clamp(26px, 6vw, 36px); margin: 8px 0 0; }
+.lede { font-family: var(--prose); font-size: 17px; line-height: 1.55; max-width: 66ch; margin: 10px auto 4px; }
+.privacy { margin: 4px 0 0; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* everything you can press is at least 44px tall */
+.wardrobe button, .wardrobe .btn, .wardrobe select, .wardrobe input[type="text"] {
+    min-height: 44px; font-size: 15px;
+}
+.wardrobe button, .wardrobe .btn { padding: 6px 12px; }
+.wardrobe :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.wardrobe input[type="text"], .wardrobe select {
+    width: 100%; font: inherit; font-size: 16px; /* 16px keeps iOS from zooming in */
+    border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; background: var(--bg); color: var(--fg);
+}
+.wardrobe label { display: block; font-size: 14px; margin: 8px 0 2px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+.step {
+    display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-size: 14px; margin-right: 6px; vertical-align: 1px;
+}
+
+/* ---- layout: one column on phones; stage on the left from 860px ---- */
+.studio {
+    display: grid; gap: 0 20px; margin-top: 8px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "source" "stage" "picker" "finish";
+}
+.source { grid-area: source; }
+.stage-col { grid-area: stage; min-width: 0; }
+.picker { grid-area: picker; min-width: 0; }
+.finish { grid-area: finish; }
+@media (min-width: 860px) {
+    .studio {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-areas: "stage source" "stage picker" "stage finish";
+        align-items: start;
+    }
+    .stage-col { position: sticky; top: 8px; padding-top: 16px; }
+}
+.panel { min-width: 0; }
+
+/* ---- source tabs ---- */
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 6px; }
+.tab { border-radius: 22px !important; flex: 1 1 auto; }
+.tab[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: bold; }
+.drop {
+    display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    min-height: 110px; margin: 8px 0 !important; padding: 12px; text-align: center; cursor: pointer;
+    border: 2px dashed var(--line); border-radius: 10px; background: var(--bg);
+}
+.drop:hover, .drop.over { border-color: var(--orange); }
+.drop:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+.drop input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.drop-big { font-weight: bold; color: var(--link); font-size: 17px; }
+body.dragging .stage-wrap { outline: 3px dashed var(--orange); outline-offset: 4px; }
+
+/* ---- stage ---- */
+.stage-wrap {
+    width: 100%; max-width: min(520px, 72vh); margin: 12px auto 0; aspect-ratio: 1 / 1;
+    border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--panel);
+}
+#stage {
+    display: block; width: 100%; height: 100%;
+    touch-action: none; /* the stage only: the rest of the page still scrolls and zooms */
+    cursor: grab; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+#stage.dragging { cursor: grabbing; }
+#stage:focus-visible { outline: none; }
+.stage-wrap:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+/* the words under the stage and under the grid keep room for their longest hat, so nothing below them moves */
+.status { min-height: 3em; margin: 8px 0 4px; font-size: 14px; text-align: center; }
+.status.bad { color: var(--bad); }
+.status.good { color: var(--good); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .status.bad { color: #ff8a80; } :root:not([data-theme="light"]) .status.good { color: #7fd39b; } }
+
+.layers { margin: 4px 0; }
+.layer-list { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: thin; }
+.layer-chip {
+    display: inline-flex; align-items: center; gap: 6px; flex: none; max-width: 190px;
+    border-radius: 22px !important; padding: 4px 12px 4px 6px !important;
+}
+.layer-chip canvas { width: 32px; height: 32px; image-rendering: pixelated; flex: none; }
+.layer-chip span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; }
+.layer-chip[aria-pressed="true"] { border-color: var(--orange); box-shadow: inset 0 0 0 1px var(--orange); font-weight: bold; }
+.layer-empty { color: var(--muted); font-size: 14px; margin: 0; min-height: 44px; display: flex; align-items: center; }
+.layer-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.layer-actions button { padding: 4px 2px; font-size: 14px; }
+.wardrobe button:disabled { opacity: .45; cursor: default; border-color: var(--line); }
+
+.sliders { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: center; margin: 10px 0 4px; }
+.sliders label { margin: 0; white-space: nowrap; }
+.sliders output { display: inline-block; min-width: 4.5ch; color: var(--muted); font-size: 13px; }
+.sliders input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--orange); margin: 0; }
+.help { margin: 6px 0 0; }
+.help kbd { margin: 0 1px; }
+@media (hover: none) and (pointer: coarse) { .kbd-help { display: none; } }
+
+/* ---- picker ---- */
+.pick-mode { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 0 0 8px; }
+.pick-mode label { display: flex; align-items: center; gap: 6px; min-height: 44px; margin: 0; cursor: pointer; }
+.pick-mode input { width: 20px; height: 20px; accent-color: var(--orange); }
+.hat-search { width: 100%; box-sizing: border-box; min-height: 44px; padding: 8px 12px; font: inherit; font-size: 16px; color: inherit; background: var(--bg); border: 1px solid var(--muted); border-radius: 6px; margin-bottom: 8px; }
+.years { display: flex; flex-wrap: wrap; gap: 6px; }
+.year { min-width: 58px; border-radius: 22px !important; font-size: 14px !important; display: inline-flex; align-items: center; gap: 6px; }
+.year::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--yc); box-shadow: 0 0 0 1px rgba(0,0,0,.15); flex: none; }
+.year[aria-pressed="true"] { background: var(--yc); color: var(--yi); border-color: var(--yc); font-weight: bold; }
+.year[aria-pressed="true"]::before { background: var(--yi); }
+.group-head { display: flex; gap: 10px; align-items: center; margin: 12px 0 8px; padding: 8px 10px; border-radius: 8px; background: var(--gc, var(--panel)); color: var(--gi, var(--fg)); }
+.group-head strong { font-size: 18px; }
+.group-head span { font-family: var(--prose); font-size: 14px; }
+.hat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+.hat-btn {
+    display: flex !important; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px !important;
+    background: var(--bg) !important; min-height: 116px; position: relative;
+}
+.hat-btn canvas { width: 64px; height: 64px; image-rendering: pixelated; }
+.hat-btn .hn { font-size: 12px; line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
+.hat-btn.worn { border-color: var(--orange); box-shadow: inset 0 0 0 1px var(--orange); }
+.hat-btn.locked canvas { opacity: .55; }
+.hat-btn.locked .hn::before { content: "🔒 "; }
+
+/* "Earned in the game": wider cards with a status line, and a play link under each locked one */
+.hat-grid.earned-grid { grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); align-items: stretch; }
+.hat-cell { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.hat-cell .hat-btn { flex: 1 1 auto; width: 100%; }
+.hat-btn .hs { font-size: 13px; line-height: 1.3; text-align: center; color: var(--muted); overflow-wrap: anywhere; }
+.hat-btn:not(.locked) .hs { color: var(--good); font-weight: bold; }
+.hat-btn.locked { border-style: dashed !important; cursor: help; }
+.hat-btn.locked .hn { font-weight: bold; }
+.hat-btn.fresh { border-color: var(--orange); box-shadow: 0 0 0 2px var(--orange); }
+.badge-new {
+    position: absolute; top: 4px; right: 4px; padding: 1px 7px; border-radius: 10px;
+    background: var(--orange); color: #1d1330; font-size: 12px; font-weight: bold; line-height: 1.5;
+}
+.play-link {
+    margin-top: auto;
+    display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 4px 8px;
+    font-size: 14px; font-weight: bold; text-align: center; border-radius: 6px;
+}
+.group-note { margin: 0 0 10px; font-family: var(--prose); max-width: 70ch; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hat-btn:not(.locked) .hs { color: #7fd39b; } }
+.hat-info { min-height: 4.5em; margin: 10px 0 0; font-family: var(--prose); }
+.hat-info strong { font-family: var(--font); }
+
+/* ---- finish ---- */
+.options { display: grid; gap: 2px; }
+.switch { display: flex !important; align-items: center; gap: 10px; min-height: 44px; margin: 0 !important; cursor: pointer; }
+.switch input { width: 22px; height: 22px; flex: none; accent-color: var(--orange); }
+fieldset.bg { border: 0; padding: 0; margin: 10px 0 4px; min-width: 0; }
+fieldset.bg legend { font-size: 14px; padding: 0; margin-bottom: 4px; }
+.swatches { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.swatch {
+    width: 44px; height: 44px; padding: 0 !important; border-radius: 50% !important; border: 2px solid var(--line) !important;
+    background-clip: padding-box;
+}
+.swatch[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--orange); }
+.swatch.none {
+    background: repeating-conic-gradient(var(--check-b) 0 25%, var(--check-a) 0 50%) 50% / 12px 12px !important;
+}
+.swatch.blur { background: radial-gradient(circle at 35% 35%, #e8c9b0, #8fa27d 55%, #3f4f45); }
+.swatch-pick { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; }
+.swatch-pick input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; border: 0; padding: 0; }
+.previews { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 12px 0 4px; }
+.previews figure { margin: 0; text-align: center; }
+.previews canvas { width: 48px; height: 48px; display: block; }
+.previews p { flex: 1 1 160px; margin: 0; }
+.export { display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: center; margin: 12px 0 0; }
+.export label { margin: 0; }
+.export .btn { grid-column: 1 / -1; }
+@media (min-width: 480px) {
+    .export { grid-template-columns: auto minmax(0, 160px) 1fr; }
+    .export .btn-primary { grid-column: auto; }
+}
+.export-note { min-height: 1.5em; margin: 8px 0; font-family: var(--prose); }
+.export-note.bad { color: var(--bad); }
+.export-note img { display: block; width: 96px; height: 96px; margin-top: 6px; border: 1px solid var(--line); border-radius: 6px;
+    background: repeating-conic-gradient(var(--check-b) 0 25%, var(--check-a) 0 50%) 50% / 12px 12px; }
+
+footer.site a { color: inherit; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .hat-btn { transition: transform .12s; }
+    .hat-btn:active { transform: scale(.96); }
+}
+
+/* the hats are drawn with a dark outline, like the game's sprites: give them a light tile in the dark */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .hat-btn canvas,
+    :root:not([data-theme="light"]) .layer-chip canvas { background: #e9e6e1; border-radius: 8px; }
+}
+
+/* ---- frame actions, and the note about what will be saved ---- */
+.frame-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 10px 0 0; }
+.frame-actions button { padding: 4px 6px; }
+.frame-note { margin: 4px 0 8px; font-family: var(--prose); color: var(--muted); min-height: 4.5em; }
+@media (min-width: 600px) and (max-width: 859px) { .frame-note { min-height: 3em; } }
+@media (max-width: 420px) { .hat-info { min-height: 6em; } }
+@media (max-width: 359px) { .status { min-height: 4.5em; } .frame-note { min-height: 6em; } }
+.frame-note.bad { color: var(--bad); font-weight: bold; }
+.frame-note.bad::before { content: "Careful: "; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .frame-note.bad { color: #ff8a80; } }
+.exp-fit-label { grid-column: 1 / -1; margin: 6px 0 0 !important; }
+.export #exp-fit { grid-column: 1 / -1; }
+
+/* ---- hat style: a segmented control ---- */
+fieldset.hat-style { border: 0; padding: 0; margin: 0 0 8px; min-width: 0; }
+fieldset.hat-style legend { font-size: 14px; padding: 0; margin-bottom: 4px; }
+fieldset.hat-style p { margin: 4px 0 0; }
+.seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+.seg label { margin: 0; position: relative; display: block; }
+.seg input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.seg span {
+    display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 4px 8px; font-size: 15px;
+    border: 1px solid var(--line); background: var(--bg); color: var(--fg);
+}
+.seg label:first-child span { border-radius: 22px 0 0 22px; }
+.seg label:last-child span { border-radius: 0 22px 22px 0; }
+.seg label + label span { border-left-width: 0; }
+.seg input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: bold; }
+.seg input:checked + span::before { content: "\2713\00a0"; }
+.seg input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+.svg-export { margin-top: 8px; }
+.svg-export .btn { grid-column: 1 / -1; }

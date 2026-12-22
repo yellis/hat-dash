@@ -1,0 +1,19 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Stuck, or just curious? Ask away. If you found a way to get a score the referee should not accept, please do not post it here: see SECURITY.md.
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: What are you trying to do, and what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Browser and device (optional)
+      placeholder: "e.g. Safari on iPhone"
+    validations:
+      required: false

@@ -1,0 +1,103 @@
+# The leaderboard referee, in batches.
+#
+# Players open issues titled "Score: ..." containing a replay code. Every 10
+# minutes this picks up the open ones (oldest first, at most 3 per player and
+# 40 in all per run), re-runs each replay with the real game engine, commits
+# leaderboard/scores.json once if anything changed, and only then comments on
+# and closes each issue it dealt with. Details and the numbers behind the caps:
+# docs/LEADERBOARD.md, "What if it goes viral?".
+#
+# Two jobs, because refereeing runs the engine and the gameplay mods, and a
+# Node VM context is not a security boundary:
+#   referee  read-only token for listing issues; the refereeing step itself
+#            gets no token at all, and the checkout keeps no credentials.
+#            Hands results.json (+ scores.json if it changed) to ...
+#   apply    the only job that can write. It runs tools/leaderboard-apply.js,
+#            which never loads game code: it checks the handover, commits
+#            scores.json, then comments on and closes the issues.
+#
+# Switches, no code change needed (repository variables):
+#   gh variable set LEADERBOARD --body off            the referee does not run (on to resume)
+#   gh variable set LEADERBOARD_STRIKES --body off    replays that fail are refused, but nobody
+#                                                     collects strikes (a suspected bug; on to resume)
+# Tuning: LEADERBOARD_MAX_ISSUES (default 40), LEADERBOARD_PER_USER (default 3).
+#
+# Actions are pinned to full commit SHAs (the tag is in the comment): a moved
+# tag cannot change what runs here. Dependabot or a periodic look keeps them fresh.
+name: Leaderboard referee
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+# nothing by default; each job asks for what it needs
+permissions: {}
+
+# one referee at a time; a run that is still busy is not cancelled
+concurrency:
+  group: leaderboard
+  cancel-in-progress: false
+
+jobs:
+  referee:
+    # a skipped job does not start a runner. main only: that is where scores.json lives
+    if: vars.LEADERBOARD != 'off' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: read
+      issues: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+
+      - name: List the open issues (read-only token, no game code)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/handover"
+          node tools/leaderboard-apply.js list > "$RUNNER_TEMP/issues.json"
+
+      - name: Referee them (no token; runs the engine and the mods)
+        # Issue titles and bodies are read by node from a file and never pass
+        # through this shell or any command line.
+        env:
+          LEADERBOARD_MAX_ISSUES: ${{ vars.LEADERBOARD_MAX_ISSUES }}
+          LEADERBOARD_PER_USER: ${{ vars.LEADERBOARD_PER_USER }}
+          LEADERBOARD_STRIKES: ${{ vars.LEADERBOARD_STRIKES }}
+        run: node tools/leaderboard.js referee "$RUNNER_TEMP/issues.json" "$RUNNER_TEMP/handover"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: handover
+          path: ${{ runner.temp }}/handover/
+          retention-days: 3
+          if-no-files-found: error
+
+  apply:
+    needs: referee
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: handover
+          path: ${{ runner.temp }}/handover
+
+      - name: Commit once, then tell the players
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+        run: node tools/leaderboard-apply.js apply "$RUNNER_TEMP/handover"

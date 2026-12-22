@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <!-- CSP (a meta tag: GitHub Pages cannot send headers). Pictures may come from any https host (profile pictures live all over); only the Stack Exchange API is fetched, and Google Analytics (../site/analytics.js) once the visitor allows it. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com; style-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' https://api.stackexchange.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wardrobe - Hat Dash</title>
+    <meta name="description" content="Put Winter Bash style hats on your Stack Overflow or Gravatar picture, overhang and all. Your picture is edited in your browser and never uploaded.">
+    <!-- Open Graph / Twitter card. og:image is absolute (crawlers need that), on the site's one address, https://hat-dash.com/. -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="The Wardrobe - Hat Dash">
+    <meta property="og:description" content="Put Winter Bash style hats on your profile picture. Edited in your browser, never uploaded.">
+    <meta property="og:image" content="https://hat-dash.com/play/img/social-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="A pixel-art unicorn in a hat running towards stacks of hats, under the words Hat Dash">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../play/img/hat-error-offline.png">
+    <link href="../play/css/play.css" rel="stylesheet">
+    <link href="wardrobe.css" rel="stylesheet">
+    <script src="../site/nav.js" defer></script>
+</head>
+<body>
+<header class="site">
+    <a class="brand" href="../">Hat Dash <span aria-hidden="true">🦄🎩</span></a>
+    <!-- a phone: Leaderboard and Menu sit next to the name, and the other links fold behind Menu (site/nav.js; without script they simply show) -->
+    <a class="nav-board" href="../play/#board"><span aria-hidden="true">🏆 </span>Leaderboard</a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+    <nav id="site-nav" aria-label="Site">
+        <a href="../play/">Play</a>
+        <a class="nav-lb" href="../play/#board">Leaderboard</a>
+        <a href="./" class="current" aria-current="page">Wardrobe</a>
+        <div class="nav-group">
+            <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-history" hidden>History <span class="caret" aria-hidden="true">▼</span></button>
+            <span class="nav-group-label" aria-hidden="true">History</span>
+            <ul id="nav-history" aria-label="History">
+                <li><a href="../history/">The story</a></li>
+                <li><a href="../years/">Year by year</a></li>
+                <li><a href="../museum/">Cheat museum</a></li>
+                <li><a href="../original/Game.html">2020 original</a></li>
+            </ul>
+        </div>
+        <a href="https://github.com/yellis/hat-dash">GitHub</a>
+    </nav>
+</header>
+
+<main class="wardrobe">
+    <section class="intro">
+        <h1>The Wardrobe</h1>
+        <p class="lede">Every December from 2011 to 2022, Stack Exchange's Winter Bash gave out silly hats for doing things on the site, and people wore them on their avatars, poking out over the edge.
+            This is a tribute: bring a picture, raid every year's hat rack, and save the result. A few hats have to be earned in Hat Dash first.</p>
+        <p class="muted small privacy">The editing happens in your browser and your picture is never uploaded. To find a profile picture this page asks the Stack Exchange API about the user number you type (or Gravatar about your email's hash), and then loads the picture from wherever that site keeps it; those sites see the request as they would any visit.</p>
+    </section>
+
+    <div class="studio">
+        <!-- 1. the picture -->
+        <section class="panel source" id="source" aria-labelledby="source-h">
+            <h2 id="source-h"><span class="step">1</span> Your picture</h2>
+            <div class="tabs" role="group" aria-label="Where the picture comes from">
+                <!-- open on a picture anyone has; a Stack Exchange link switches to that tab (wardrobe.js) -->
+                <button type="button" class="tab" data-src="file" aria-pressed="true">From your device</button>
+                <button type="button" class="tab" data-src="unicorn" aria-pressed="false">The unicorn</button>
+                <button type="button" class="tab" data-src="so" aria-pressed="false">Stack Exchange</button>
+                <button type="button" class="tab" data-src="gravatar" aria-pressed="false">Gravatar</button>
+            </div>
+
+            <form class="src-panel" data-panel="so" id="form-so" novalidate hidden>
+                <label for="so-user">User ID, handle link or profile link</label>
+                <input id="so-user" name="user" type="text" autocomplete="off" spellcheck="false"
+                       placeholder="22656 or https://stackoverflow.com/users/22656">
+                <label for="so-site">Site</label>
+                <input id="so-site" name="site" type="text" list="so-sites" value="stackoverflow" autocomplete="off" spellcheck="false">
+                <datalist id="so-sites">
+                    <option value="stackoverflow">Stack Overflow</option>
+                    <option value="meta">Meta Stack Exchange</option>
+                    <option value="superuser">Super User</option>
+                    <option value="serverfault">Server Fault</option>
+                    <option value="askubuntu">Ask Ubuntu</option>
+                    <option value="math">Mathematics</option>
+                    <option value="gaming">Arqade</option>
+                    <option value="english">English Language &amp; Usage</option>
+                    <option value="unix">Unix &amp; Linux</option>
+                    <option value="tex">TeX - LaTeX</option>
+                    <option value="softwareengineering">Software Engineering</option>
+                    <option value="codegolf">Code Golf</option>
+                </datalist>
+                <div class="row"><button type="submit" class="btn btn-primary">Fetch picture</button></div>
+                <p class="muted small">Asks the public Stack Exchange API for the profile picture. Pick any site (type to narrow the list); a pasted profile link fills it in for you.</p>
+            </form>
+
+            <form class="src-panel" data-panel="gravatar" id="form-gravatar" novalidate hidden>
+                <label for="gr-id">Email address or Gravatar hash</label>
+                <input id="gr-id" name="id" type="text" inputmode="email" autocomplete="off" spellcheck="false" placeholder="you@example.com">
+                <div class="row"><button type="submit" class="btn btn-primary">Fetch picture</button></div>
+                <p class="muted small">An email is turned into a SHA-256 hash right here, and only the hash goes to Gravatar. The address itself never leaves this page, and never goes into a share link.</p>
+            </form>
+
+            <div class="src-panel" data-panel="file">
+                <label class="drop" id="drop">
+                    <input id="file" type="file" accept="image/*">
+                    <span class="drop-big">Choose a picture</span>
+                    <span class="muted small">or drop one here, or paste one (Ctrl+V / ⌘V). It stays on your device.</span>
+                </label>
+            </div>
+
+            <div class="src-panel" data-panel="unicorn" hidden>
+                <p>Sparkles, the Hat Dash unicorn, already owns one hat. There is always room for more.</p>
+                <div class="row"><button type="button" class="btn btn-primary" id="use-unicorn">Use the unicorn</button></div>
+            </div>
+        </section>
+
+        <!-- the stage -->
+        <section class="stage-col" aria-labelledby="stage-h">
+            <h2 id="stage-h" class="visually-hidden">Editor</h2>
+            <div class="stage-wrap">
+                <canvas id="stage" tabindex="0" role="application" aria-roledescription="hat editor"
+                        aria-label="Your picture with its hats. Drag to move the selected hat."
+                        aria-describedby="stage-help"></canvas>
+            </div>
+            <div class="frame-actions" role="group" aria-label="Frame and surprise">
+                <button type="button" class="btn" id="btn-fit" title="Shrink the picture and its hats together so nothing sticks out of the frame">Fit in frame</button>
+                <button type="button" class="btn" id="btn-unfit" title="Go back to full size" disabled>Undo fit</button>
+                <button type="button" class="btn btn-primary" id="btn-surprise" title="Put on a random hat you own">Surprise me</button>
+                <button type="button" class="btn" id="btn-undo" title="Take back the last Surprise me (Ctrl+Z)" disabled>Undo surprise</button>
+                <button type="button" class="btn btn-primary" id="btn-quicksave" title="Save the picture as a PNG" hidden>Save PNG</button>
+            </div>
+            <!-- the words that change length sit under these buttons, so the buttons never move -->
+            <p id="status" class="status" role="status" aria-live="polite"></p>
+            <p id="frame-note" class="small frame-note" aria-live="polite"></p>
+
+            <div class="layers" aria-label="Hats you are wearing">
+                <div id="layer-list" class="layer-list" role="group" aria-label="Pick a hat to edit"></div>
+                <div class="layer-actions">
+                    <button type="button" id="btn-flip" title="Flip the selected hat left to right">Flip</button>
+                    <button type="button" id="btn-up" title="Bring the selected hat forward">Forward</button>
+                    <button type="button" id="btn-down" title="Send the selected hat back">Back</button>
+                    <button type="button" id="btn-reset" title="Put the selected hat back where it started">Reset</button>
+                    <button type="button" id="btn-remove" title="Take the selected hat off">Remove</button>
+                    <button type="button" id="btn-clear" title="Take every hat off at once">Take all off</button>
+                </div>
+            </div>
+            <div class="sliders">
+                <label for="rng-size">Size <output id="out-size" for="rng-size"></output></label>
+                <input id="rng-size" type="range" min="10" max="250" step="1" value="60">
+                <label for="rng-tilt">Tilt <output id="out-tilt" for="rng-tilt"></output></label>
+                <input id="rng-tilt" type="range" min="-180" max="180" step="1" value="0">
+            </div>
+            <div class="sliders" id="photo-sliders" hidden>
+                <label for="rng-zoom">Picture zoom <output id="out-zoom" for="rng-zoom"></output></label>
+                <input id="rng-zoom" type="range" min="100" max="400" step="5" value="100">
+                <label for="rng-panx">Picture left / right</label>
+                <input id="rng-panx" type="range" min="0" max="100" step="1" value="50">
+                <label for="rng-pany">Picture up / down</label>
+                <input id="rng-pany" type="range" min="0" max="100" step="1" value="50">
+            </div>
+            <p id="stage-help" class="muted small help">Drag a hat to move it; drag its corner knob, pinch or twist to resize and tilt.
+                <span class="kbd-help">With the picture focused: <kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd> nudge, <kbd>+</kbd> <kbd>−</kbd> resize, <kbd>[</kbd> <kbd>]</kbd> tilt, <kbd>F</kbd> flip, <kbd>Delete</kbd> takes it off.</span>
+                The dashed circle is roughly what sites that crop to a circle will show.</p>
+        </section>
+
+        <!-- 2. the hats -->
+        <section class="panel picker" id="picker" aria-labelledby="picker-h">
+            <h2 id="picker-h"><span class="step">2</span> Hats</h2>
+            <fieldset class="hat-style">
+                <legend>Hat style</legend>
+                <div class="seg" role="radiogroup" aria-label="How the hats are drawn">
+                    <label><input type="radio" name="hatstyle" value="arcade"><span>Arcade</span></label>
+                    <label><input type="radio" name="hatstyle" value="pixel"><span>Pixel</span></label>
+                    <label><input type="radio" name="hatstyle" value="smooth" checked><span>Smooth</span></label>
+                </div>
+                <p class="muted small">Arcade is the chunky pixel look, Pixel is finer, Smooth is the default. It applies to the picture and to the PNG you save. SVG files are always vector.</p>
+            </fieldset>
+            <div class="pick-mode" role="radiogroup" aria-label="When you pick a hat">
+                <label><input type="radio" name="pickmode" value="swap" checked> Swap the selected hat</label>
+                <label><input type="radio" name="pickmode" value="stack"> Stack another on top</label>
+            </div>
+            <input id="hat-search" class="hat-search" type="search" placeholder="Search all hats: wizard, 2015, crown…" aria-label="Search all hats" autocomplete="off" spellcheck="false">
+            <div id="years" class="years" role="group" aria-label="Year"></div>
+            <div id="group-head" class="group-head"></div>
+            <p id="group-note" class="group-note small muted" hidden></p>
+            <div id="hat-grid" class="hat-grid"></div>
+            <p id="hat-info" class="hat-info small"></p>
+        </section>
+
+        <!-- 3. wear it -->
+        <section class="panel finish" id="finish" aria-labelledby="finish-h">
+            <h2 id="finish-h"><span class="step">3</span> Wear it</h2>
+            <div class="options">
+                <label class="switch"><input type="checkbox" id="opt-overhang" checked> <span>Overhang <span class="muted small">(the Winter Bash look: the hat pokes out past the picture)</span></span></label>
+                <label class="switch"><input type="checkbox" id="opt-circle"> <span>Round picture <span class="muted small">(most sites crop to a circle now)</span></span></label>
+            </div>
+            <fieldset class="bg">
+                <legend>Background</legend>
+                <div id="bg-swatches" class="swatches"></div>
+            </fieldset>
+            <div class="previews" aria-label="How it will look small">
+                <figure><canvas id="pv-circle" width="48" height="48"></canvas><figcaption class="muted small">circle</figcaption></figure>
+                <figure><canvas id="pv-square" width="48" height="48"></canvas><figcaption class="muted small">rounded</figcaption></figure>
+                <p class="muted small">At 48px, about the size a site shows next to a post.</p>
+            </div>
+            <div class="export">
+                <label for="exp-size">Size</label>
+                <select id="exp-size">
+                    <option value="512" selected>512 × 512</option>
+                    <option value="1024">1024 × 1024</option>
+                </select>
+                <label for="exp-fit" class="exp-fit-label">If a hat sticks out of the frame</label>
+                <select id="exp-fit">
+                    <option value="whole" selected>Keep it all (adds a margin)</option>
+                    <option value="cut">Cut it off at the frame</option>
+                </select>
+                <button type="button" class="btn btn-primary" id="btn-save">Save PNG</button>
+                <button type="button" class="btn" id="btn-share" hidden>Share…</button>
+                <button type="button" class="btn" id="btn-copy" hidden>Copy image</button>
+                <button type="button" class="btn" id="btn-link">Copy link to this outfit</button>
+            </div>
+            <div class="export svg-export">
+                <button type="button" class="btn" id="btn-svg" title="The hats as vector shapes over your picture">Save as SVG</button>
+                <button type="button" class="btn" id="btn-hatsvg" title="The selected hat on its own, as an SVG file" disabled>Download selected hat as SVG</button>
+            </div>
+            <p class="muted small">SVG keeps the hats as vector shapes at any size. Your photo cannot become vector: it stays a raster image embedded inside the SVG. The same frame and overhang choice applies as for PNG.</p>
+            <p id="export-note" class="small export-note" aria-live="polite"></p>
+            <p class="muted small">To wear it: on Stack Overflow, open your profile, then <em>Edit profile</em> and change the picture
+                (<a href="https://stackoverflow.com/users/edit/current">stackoverflow.com/users/edit</a>).
+                For Gravatar, upload it at <a href="https://gravatar.com/">gravatar.com</a>.</p>
+        </section>
+    </div>
+</main>
+
+<footer class="site">
+    Hat Dash by Yaakov Ellis
+    · <a href="https://www.linkedin.com/in/yaakovellis/" rel="me">LinkedIn</a>
+    · <a href="https://github.com/yellis" rel="me">GitHub</a>.
+    A fan site, not affiliated with or endorsed by Stack Overflow or Stack Exchange.
+    <a href="../credits/">Credits and licences</a>
+    · <a href="../privacy/">Privacy</a>
+    · <a href="https://github.com/yellis/hat-dash/discussions" rel="noopener">Talk about it</a>
+</footer>
+
+<script src="hats.js"></script>
+<script src="unicorn.js"></script>
+<script src="wardrobe.js"></script>
+<script src="../site/analytics.js"></script>
+</body>
+</html>

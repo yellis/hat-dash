@@ -1,0 +1,17 @@
+{
+    "//": "Optional type check for mods. Nothing here is a build and the game never reads this file. Run: npx --yes -p typescript tsc --noEmit -p tsconfig.json   (see docs/TYPESCRIPT.md)",
+    "compilerOptions": {
+        "allowJs": true,
+        "checkJs": false,
+        "noEmit": true,
+        "strict": true,
+        "noImplicitAny": false,
+        "strictNullChecks": false,
+        "useUnknownInCatchVariables": false,
+        "target": "ES2020",
+        "lib": ["ES2020", "DOM", "DOM.Iterable"],
+        "types": [],
+        "skipLibCheck": true
+    },
+    "include": ["types/**/*.d.ts", "types/example-mod.js", "mods/**/*.js"]
+}

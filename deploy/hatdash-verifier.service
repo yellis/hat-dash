@@ -1,0 +1,63 @@
+# Hat Dash: the referee (tools/hosted/verifier.js), apart from the leaderboard
+# server. Installed by deploy/setup.sh as /etc/systemd/system/hatdash-verifier.service,
+# started on demand through hatdash-verifier.socket.
+#
+# Refereeing runs the game engine and the gameplay mods, and a Node vm context
+# is not a security boundary. So this runs as a throwaway user (DynamicUser),
+# with no network at all, without sight of /etc/hatdash (the secret),
+# /var/lib/hatdash (the data, the deploy key) or anybody's home, on a
+# read-only file system. If code ever escaped the vm in here, it could lie
+# about a run's result, and nothing else.
+#
+#   sudo systemctl status hatdash-verifier
+#   sudo journalctl -u hatdash-verifier -f
+
+[Unit]
+Description=Hat Dash referee
+Requires=hatdash-verifier.socket
+After=hatdash-verifier.socket
+
+[Service]
+Type=simple
+DynamicUser=yes
+WorkingDirectory=/opt/hatdash/hat-dash
+# workers: keep in step with "verify": { "workers" } in /etc/hatdash/config.json
+ExecStart=/usr/bin/node /opt/hatdash/hat-dash/tools/hosted/verifier.js --workers 2 --timeout-ms 15000 --memory-mb 160
+Restart=always
+RestartSec=2
+
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+InaccessiblePaths=-/etc/hatdash -/var/lib/hatdash -/var/backups/hatdash -/root
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateUsers=yes
+NoNewPrivileges=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+CapabilityBoundingSet=
+AmbientCapabilities=
+UMask=0077
+# Node's JIT needs writable+executable memory: MemoryDenyWriteExecute stays off.
+
+# about 110 MB per referee process plus the parent; 2 workers on the 1 GB bundle
+MemoryMax=400M
+TasksMax=64
+CPUWeight=60
+
+[Install]
+WantedBy=multi-user.target

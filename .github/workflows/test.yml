@@ -1,0 +1,60 @@
+name: Tests
+on:
+  push:
+    # the referee's leaderboard commits change only scores.json: no need to test those
+    paths-ignore:
+      - 'leaderboard/**'
+  pull_request:
+
+# Pull requests run contributed code (check-mods loads every mod): read-only
+# token, no secrets (and never pull_request_target, which would hand both out).
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+
+      # leaderboard/ (scores.json, banned.json) is written by the referee and by
+      # maintainers pushing to main, never by a pull request.
+      - name: Pull requests leave leaderboard/ alone
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          changed=$(git diff --name-only "$BASE_SHA...$HEAD_SHA" -- leaderboard/)
+          if [ -n "$changed" ]; then
+            echo "::error::This pull request changes leaderboard/, which only the referee and maintainers write:"
+            echo "$changed"
+            exit 1
+          fi
+
+      # syntax, mods/index.json, golden replays, unit tests, the referee's
+      # selftest, the mod check and the preview Worker test (docs/TESTING.md)
+      - run: node tools/test.js --full
+
+  # The real pages in headless Chrome (preinstalled on ubuntu-latest), in a
+  # job of its own so it runs beside the one above and CI is no slower.
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      # only the smoke test (the job above runs everything else). Here "no
+      # browser found" (exit code 2) fails the job, as it should.
+      - run: node tools/smoke.js

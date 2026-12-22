@@ -1,0 +1,23 @@
+# Cloudflare (wrangler) does not upload these as part of the site.
+# Same idea as the allowlist in tools/server.js: the site is the pages and
+# what they load; the rest is the repository. (.gitignore syntax.)
+# GitHub Pages and tools/server.js ignore this file.
+.git
+.github
+.claude
+.wrangler
+node_modules
+private
+.assetsignore
+.gitignore
+.gitattributes
+.nojekyll
+wrangler.jsonc
+deploy
+docs
+tools
+*.md
+tests
+types
+package.json
+tsconfig.json

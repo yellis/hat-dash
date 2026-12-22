@@ -1,0 +1,23 @@
+# Response headers for Cloudflare (Workers static assets; Cloudflare Pages
+# reads the same format). GitHub Pages and tools/server.js ignore this file.
+# docs/GO-LIVE.md explains each line.
+#
+# The full Content-Security-Policy stays in each page's <meta> tag, the one
+# place it is maintained (play/index.html's connect-src changes with hosted
+# mode). A header CSP adds to a meta CSP rather than replacing it, so this
+# one says only what a meta tag cannot: nobody may frame these pages.
+# Cache-Control is Cloudflare's default for assets (revalidate every time with
+# an ETag, so a deploy reaches everybody at once and HTML and scripts never
+# disagree) plus no-transform: with it Cloudflare injects nothing into the
+# pages (Web Analytics beacon, email obfuscation, Rocket Loader), which the
+# strict CSP would block. This line replaces the default; checked 17 Dec 2026.
+# Do not add a second rule that sets the same header: Cloudflare joins
+# repeated headers with a comma.
+/*
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=15552000
+  Cache-Control: public, max-age=0, must-revalidate, no-transform

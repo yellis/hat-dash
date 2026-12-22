@@ -1,0 +1,10 @@
+{
+  "name": "hat-dash",
+  "private": true,
+  "scripts": {
+    "test": "node tools/test.js",
+    "test:full": "node tools/test.js --full",
+    "test:browser": "node tools/test.js --browser",
+    "typecheck": "npx --yes -p typescript tsc --noEmit -p tsconfig.json"
+  }
+}

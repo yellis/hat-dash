@@ -1,0 +1,97 @@
+/* Winter Bash, year by year. Prose styles follow the story page (history/history.css). */
+:root { --prose: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+main.years { max-width: 840px; }
+.years p, .years li { font-family: var(--prose); line-height: 1.6; max-width: 70ch; }
+.years li { margin: 0 0 8px; }
+.yb-intro { padding: 20px 0 4px; }
+.yb-intro h1 { font-size: clamp(28px, 7vw, 44px); line-height: 1.05; letter-spacing: -.5px; margin: 0; }
+.kicker { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; margin: 0 0 6px; }
+.lede { font-size: 18px; margin: 14px 0 0; }
+.opener { color: var(--muted); }
+code { font-family: var(--font); font-size: .92em; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; overflow-wrap: anywhere; }
+a { overflow-wrap: anywhere; }
+
+/* the year links: one row of chips, wrapping on a phone */
+.jump { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 6px; }
+.jump a { font-family: var(--font); font-weight: bold; font-size: 14px; text-decoration: none; min-height: 32px; line-height: 30px;
+    padding: 0 10px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+.jump a:hover, .jump a:focus-visible { border-color: var(--orange); }
+@media (pointer: coarse) { .jump a { min-height: 44px; line-height: 42px; } }
+
+details.how { margin: 12px 0; font-size: 15px; }
+details.how > summary { cursor: pointer; color: var(--link); min-height: 32px; }
+details.how p { font-size: 15px; color: var(--muted); }
+
+.year { margin: 34px 0 0; scroll-margin-top: 12px; }
+.year h2 { font-size: 22px; margin: 0 0 8px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.year h2::before {
+    content: ""; flex: none; width: 17px; height: 35px; transform: scale(.7);
+    background: url(../play/img/200-hat-dash-sprite.png) -245px -14px / 1304px 65px no-repeat;
+    image-rendering: pixelated;
+}
+.year .yr { color: var(--orange); }
+.year ul { padding-left: 20px; }
+
+/* the year's colours, as a strip under its heading */
+.swatches { display: flex; max-width: 320px; height: 14px; margin: 0 0 10px; border-radius: 4px; overflow: hidden;
+    border: 1px solid var(--line); }
+.swatches i { flex: 1; }
+
+/* the colours of each year, from docs/winter-bash-years.json */
+#y2011 .swatches i:nth-child(1) { background: #062636; }
+#y2011 .swatches i:nth-child(2) { background: #2299cc; }
+#y2011 .swatches i:nth-child(3) { background: #ffffff; }
+#y2011 .swatches i:nth-child(4) { background: #770000; }
+#y2011 .swatches i:nth-child(5) { background: #a07a55; }
+#y2012 .swatches i:nth-child(1) { background: #1d5ea8; }
+#y2012 .swatches i:nth-child(2) { background: #6aa6dc; }
+#y2012 .swatches i:nth-child(3) { background: #ffffff; }
+#y2012 .swatches i:nth-child(4) { background: #ff4a7e; }
+#y2013 .swatches i:nth-child(1) { background: #2bbfba; }
+#y2013 .swatches i:nth-child(2) { background: #ff4a7e; }
+#y2013 .swatches i:nth-child(3) { background: #2262a0; }
+#y2013 .swatches i:nth-child(4) { background: #ffffff; }
+#y2014 .swatches i:nth-child(1) { background: #02192d; }
+#y2014 .swatches i:nth-child(2) { background: #123d60; }
+#y2014 .swatches i:nth-child(3) { background: #8fd8f6; }
+#y2014 .swatches i:nth-child(4) { background: #d69555; }
+#y2014 .swatches i:nth-child(5) { background: #889daf; }
+#y2015 .swatches i:nth-child(1) { background: #a8e1ee; }
+#y2015 .swatches i:nth-child(2) { background: #7ac7d8; }
+#y2015 .swatches i:nth-child(3) { background: #436169; }
+#y2015 .swatches i:nth-child(4) { background: #baba45; }
+#y2015 .swatches i:nth-child(5) { background: #8fd8f6; }
+#y2016 .swatches i:nth-child(1) { background: #32344c; }
+#y2016 .swatches i:nth-child(2) { background: #daccc3; }
+#y2016 .swatches i:nth-child(3) { background: #f05355; }
+#y2016 .swatches i:nth-child(4) { background: #fece05; }
+#y2017 .swatches i:nth-child(1) { background: #2d2d51; }
+#y2017 .swatches i:nth-child(2) { background: #6b6b8f; }
+#y2017 .swatches i:nth-child(3) { background: #8f8fad; }
+#y2017 .swatches i:nth-child(4) { background: #f7f7f7; }
+#y2017 .swatches i:nth-child(5) { background: #fece05; }
+#y2018 .swatches i:nth-child(1) { background: #0b1141; }
+#y2018 .swatches i:nth-child(2) { background: #18459e; }
+#y2018 .swatches i:nth-child(3) { background: #90d7f4; }
+#y2018 .swatches i:nth-child(4) { background: #ddddee; }
+#y2018 .swatches i:nth-child(5) { background: #fece05; }
+#y2019 .swatches i:nth-child(1) { background: #0b1141; }
+#y2019 .swatches i:nth-child(2) { background: #18459e; }
+#y2019 .swatches i:nth-child(3) { background: #90d7f4; }
+#y2019 .swatches i:nth-child(4) { background: #ddddee; }
+#y2019 .swatches i:nth-child(5) { background: #fece05; }
+#y2020 .swatches i:nth-child(1) { background: #ff6a54; }
+#y2020 .swatches i:nth-child(2) { background: #961a58; }
+#y2020 .swatches i:nth-child(3) { background: #8a2857; }
+#y2020 .swatches i:nth-child(4) { background: #ffb75f; }
+#y2020 .swatches i:nth-child(5) { background: #ffe0ca; }
+#y2021 .swatches i:nth-child(1) { background: #1d1239; }
+#y2021 .swatches i:nth-child(2) { background: #3d3899; }
+#y2021 .swatches i:nth-child(3) { background: #7bd1b3; }
+#y2021 .swatches i:nth-child(4) { background: #9fd4fe; }
+#y2021 .swatches i:nth-child(5) { background: #f0d067; }
+#y2022 .swatches i:nth-child(1) { background: #98bce4; }
+#y2022 .swatches i:nth-child(2) { background: #c5d6f2; }
+#y2022 .swatches i:nth-child(3) { background: #6cb9ff; }
+#y2022 .swatches i:nth-child(4) { background: #ffdc3d; }
+#y2022 .swatches i:nth-child(5) { background: #499d95; }

@@ -1,0 +1,345 @@
+[
+  {
+    "year": 2011,
+    "title": "Hat Dash (Arqade / Gaming Stack Exchange)",
+    "dates": "2011-12-16 to 2012-01-06",
+    "site": "http://hatdash.com/",
+    "theme": "a deep teal sky over snowy mountains and an icy peak spelling HAT DASH, dark red ribbon headings with gold lettering, a purple unicorn with a rainbow mane; the Hat Rack: hats on wooden shelves between snow-roofed cabins",
+    "themeConfidence": "high (seen in the contests.stackoverflow.com screenshots of hatdash.com and the Arqade blog images; the hatdash.com stylesheet itself was not archived)",
+    "colors": ["#062636", "#2299cc", "#ffffff", "#770000", "#a07a55"],
+    "tagline": "Hear ye, hear ye! Thy Hat Dash quest is now complete! (closing banner)",
+    "hats": [
+      { "name": "Unicorn Hug", "how": "10 chat messages, at least one starred" },
+      { "name": "Dragon-slayer Helm", "how": "3 upvoted posts tagged skyrim" },
+      { "name": "Santa Hat", "how": "an upvoted post on December 25" },
+      { "name": "Dreidel Hat", "how": "an upvoted post on December 20" },
+      { "name": "Gotta Catch 'Em All", "how": "unlock 15 different hats" },
+      { "name": "User of the day crown", "how": "a gold jewelled crown for the day's top user (per the blog post)" }
+    ],
+    "notes": "Gaming-only precursor. Many hats were tied to that year's game tags (Skyrim, Assassin's Creed: Revelations, Modern Warfare 3, SWTOR). There was already a unicorn hat. balpha says the idea nodded to Team Fortress 2 hats. The announcement on the Arqade blog (16 Dec 2011) promised over 20 hats over three weeks ending 6 January, a crown for the user of the day, and showed the hats (a gold crown, a Santa hat, a beanie, a cowboy hat, a Skyrim-style iron helmet and more) on a snowy drift and on a wooden Hat Rack.",
+    "sources": [
+      "https://web.archive.org/web/20120108015416/http://hatdash.com/",
+      "https://web.archive.org/web/2012/https://gaming.blogoverflow.com/2011/12/holiday-2011-hat-dash-the-hattening/",
+      "https://gaming.blogoverflow.com/2011/12/holiday-2011-hat-dash-the-hattening/",
+      "https://stackoverflow.blog/2012/12/19/welcome-to-winter-bash-2012/",
+      "https://meta.stackexchange.com/a/270983",
+      "https://contests.stackoverflow.com/promos/2/hat-dash"
+    ],
+    "contestsPage": "https://contests.stackoverflow.com/promos/2/hat-dash",
+    "contestsPageNote": "Viewed. Three screenshots: the hatdash.com front page (a deep teal sky over snowy mountains, an icy peak spelling HAT DASH, dark red ribbon headings with gold lettering, and a purple unicorn with a rainbow mane), the Hat Rack (hats on wooden shelves between snow-roofed cabins), and a hat card (the grey Editor Hat fedora).",
+    "colorsNote": "sampled from the contests screenshots: night teal, sky cyan, snow, ribbon red, wood"
+  },
+  {
+    "year": 2012,
+    "title": "Winter Bash 2012",
+    "dates": "2012-12-19 to 2013-01-04",
+    "site": "http://winterba.sh/",
+    "theme": "blue winter sky over soft white snow hills with a lone pine; a block of snowflakes; hats shown in frosted white boxes; a secret pink unicorn traced in snowflakes",
+    "themeConfidence": "high (seen in archive capture)",
+    "colors": ["#1d5ea8", "#6aa6dc", "#ffffff", "#ff4a7e"],
+    "colorsNote": "blues and white estimated by eye from the capture; pink is the year-number colour, which reappears as #ff4a7e in the 2013 stylesheet",
+    "tagline": "Stack Exchange invites you to celebrate the end of a great year ...with HATS!",
+    "hats": [
+      { "name": "Gangnam Style", "how": "question score 5+" },
+      { "name": "Le Magritte", "how": "5 reviews" },
+      { "name": "Yer a Wizard", "how": "15 upvoted answers" },
+      { "name": "Just Jesting!", "how": "hit the rep cap" },
+      { "name": "Epic Punyon Beard", "how": "secret, and famously hard; its trigger was never made public in the thread" },
+      { "name": "Howdy Pardner", "how": "a cowboy hat (shown in the announcement)" },
+      { "name": "And I Feel Fine", "how": "the most-earned hat of the year (Boxing Day post)" }
+    ],
+    "notes": "First network-wide event, with an 'I hate hats' opt-out. Players hunted a rumoured unicorn easter egg in the site's snow. A 'Winterbash is hackable' thread appeared within days. The Boxing Day post (8 Jan 2013) counted 46,710 users wearing 108,924 hats, And I Feel Fine the most common, and showed the secret: catching the falling snowflakes while holding Ctrl drew a sparkly pink unicorn in snow.",
+    "sources": [
+      "https://web.archive.org/web/20121226143452/http://winterba.sh/",
+      "https://stackoverflow.blog/2012/12/19/welcome-to-winter-bash-2012/",
+      "https://stackoverflow.blog/2013/01/08/boxing-day/",
+      "https://meta.stackexchange.com/q/159782",
+      "https://meta.stackexchange.com/q/161331",
+      "https://meta.stackexchange.com/q/159949",
+      "https://contests.stackoverflow.com/promos/12/winter-bash-2012"
+    ],
+    "contestsPage": "https://contests.stackoverflow.com/promos/12/winter-bash-2012",
+    "contestsPageNote": "Viewed. Three screenshots: the winterba.sh header (blue sky, falling snow, white \"Winter Bash\" with a pink \"2012\", a block of snowflakes, a lone pine on white hills), hats in pale frosted boxes, and the And I Feel Fine hat card."
+  },
+  {
+    "year": 2013,
+    "title": "Winter Bash 2013",
+    "dates": "2013-12-16 to 2014-01-04",
+    "site": "http://winterbash2013.stackexchange.com/",
+    "theme": "bright turquoise winter sky with drifting snowflakes; hats sit in gift boxes",
+    "themeConfidence": "medium (the capture's sky image did not load; the turquoise, snow and boxes are visible)",
+    "colors": ["#2bbfba", "#ff4a7e", "#2262a0", "#ffffff"],
+    "colorsNote": "turquoise estimated by eye; the others are from all.css",
+    "tagline": "Stack Exchange invites you to celebrate the end of a great year ...with HATS!",
+    "hats": [
+      { "name": "Sock Puppet", "how": "answer your own question" },
+      { "name": "Make It Rain", "how": "award a bounty" },
+      { "name": "Frosty the Snowman", "how": "every vote you cast in a day is an upvote" },
+      { "name": "Johnny Three-hats", "how": "secret" },
+      { "name": "I See Your Point", "how": "secret and rare, a unicorn hat" }
+    ],
+    "notes": "The site's script started a snow effect. Secret hats became a sport, with puzzle-style hints posted on Meta.",
+    "sources": [
+      "https://web.archive.org/web/20131219222947/http://winterbash2013.stackexchange.com/",
+      "https://meta.stackexchange.com/q/211707",
+      "https://meta.stackexchange.com/q/211710",
+      "https://meta.stackexchange.com/q/211979",
+      "https://contests.stackoverflow.com/promos/14"
+    ],
+    "contestsPage": "https://contests.stackoverflow.com/promos/14",
+    "contestsPageNote": "Viewed. Four screenshots: a turquoise header with a white snowy hill topped by a village, a church and pines, white title with a pink year, hats in turquoise gift boxes, the secret I See Your Point unicorn horn, and the leaderboard."
+  },
+  {
+    "year": 2014,
+    "title": "Winter Bash 2014",
+    "dates": "2014-12-15 to 2015-01-05",
+    "site": "http://winterbash2014.stackexchange.com/",
+    "theme": "night: a snowy village on a hill under a glowing blue sky",
+    "themeConfidence": "high",
+    "colors": ["#02192d", "#123d60", "#8fd8f6", "#d69555", "#889daf"],
+    "tagline": "Stack Exchange invites you to celebrate the end of a great year ...with HATS!",
+    "hats": [
+      { "name": "Red Baron", "how": "answer a -3 question that later reaches +3" },
+      { "name": "Selfie", "how": "answer your own question" },
+      { "name": "Mistletoe", "how": "chat within 5 minutes of midnight UTC, New Year 2015" },
+      { "name": "Hairboat", "how": "secret: comment on one of abby hairboat's posts" },
+      { "name": "Waffles", "how": "secret: downvote, edit, then upvote a question" }
+    ],
+    "notes": "Someone proposed making Red Baron a permanent badge. Users asked to wear hats upside down.",
+    "sources": [
+      "https://web.archive.org/web/20141218092652/http://winterbash2014.stackexchange.com/",
+      "https://meta.stackexchange.com/a/245397",
+      "https://meta.stackexchange.com/q/247415",
+      "https://contests.stackoverflow.com/promos/15"
+    ],
+    "contestsPage": "https://contests.stackoverflow.com/promos/15",
+    "contestsPageNote": "Viewed. Four screenshots: a deep navy night with a bright blue glow, a dark village silhouette on snow, numbers drawn in snowflakes, hats in pale blue boxes, and the leaderboard."
+  },
+  {
+    "year": 2015,
+    "title": "Winter Bash 2015",
+    "dates": "2015-12-14 to 2016-01-04",
+    "site": "http://winterbash2015.stackexchange.com/",
+    "theme": "a row of colourful snow-roofed houses below mountains (town and train art)",
+    "themeConfidence": "high",
+    "colors": ["#a8e1ee", "#7ac7d8", "#436169", "#baba45", "#8fd8f6"],
+    "tagline": "Stack Exchange invites you to celebrate the end of a great year ...with HATS!",
+    "hats": [
+      { "name": "O Tannenbaum", "how": "post or vote on December 25" },
+      { "name": "Timey Wimey", "how": "edit 5 old questions" },
+      { "name": "Hat Trick", "how": "hit the rep cap 3 times" },
+      { "name": "Hairboat's Revenge", "how": "secret: comment on one of Jon Ericson's posts" },
+      { "name": "Sun Wukong", "how": "secret: a meta post with 5+ upvotes and 5+ downvotes" }
+    ],
+    "notes": "The community kept a list of what each hat was named after. Hats briefly vanished during the event ('Where did the hats go?').",
+    "sources": [
+      "https://web.archive.org/web/20151218021404/http://winterbash2015.stackexchange.com/",
+      "https://meta.stackexchange.com/a/271127",
+      "https://meta.stackexchange.com/q/270788",
+      "https://meta.stackexchange.com/q/271670",
+      "https://contests.stackoverflow.com/promos/16"
+    ],
+    "contestsPage": "https://contests.stackoverflow.com/promos/16",
+    "contestsPageNote": "Viewed. Three screenshots: pale sky, round snowy hills with a row of colourful houses and a barn, a dark slate-teal page, hats in icy boxes (A New Hope, a dark helmet, on top)."
+  },
+  {
+    "year": 2016,
+    "title": "Winter Bash 2016",
+    "dates": "2016-12-19 to 2017-01-09",
+    "site": "http://winterbash2016.stackexchange.com/",
+    "theme": "snow globe: white line-art village and pines in a glass globe on deep indigo",
+    "themeConfidence": "high",
+    "colors": ["#32344c", "#daccc3", "#f05355", "#fece05"],
+    "tagline": "Stack Exchange invites you to celebrate the end of a great year ...with HATS!",
+    "hats": [
+      { "name": "I Am Your Father", "how": "post or vote on meta" },
+      { "name": "Bûche de Noël", "how": "post or vote on December 25" },
+      { "name": "Search You Must", "how": "search on 3 days in a row" },
+      { "name": "This Is Fine", "how": "secret: answer a bountied question and get upvoted, but not the bounty" },
+      { "name": "Where in the World", "how": "secret: take part on December 21, the solstice (two forms)" }
+    ],
+    "notes": "The 'All Hats' list is the most upvoted Winter Bash post (600+). Meta also argued about discouraging 'soul-selling' for hats.",
+    "sources": [
+      "https://web.archive.org/web/20161220203042/http://winterbash2016.stackexchange.com/",
+      "https://meta.stackexchange.com/q/288271",
+      "https://meta.stackexchange.com/a/288284",
+      "https://meta.stackexchange.com/q/288493",
+      "https://contests.stackoverflow.com/promos/17"
+    ],
+    "contestsPage": "https://contests.stackoverflow.com/promos/17",
+    "contestsPageNote": "Viewed. Three screenshots: deep indigo with white line art (a snow globe holding a cabin, a script \"Winter Bash\" title), teal-green line pines, small red pins and yellow sparkles."
+  },
+  {
+    "year": 2017,
+    "title": "Winter Bash 2017",
+    "dates": "2017-12-13 to 2018-01-03",
+    "site": "https://winterbash2017.stackexchange.com/",
+    "theme": "papercut: layered white paper hills, houses and birch trees under a violet sky",
+    "themeConfidence": "high",
+    "colors": ["#2d2d51", "#6b6b8f", "#8f8fad", "#f7f7f7", "#fece05"],
+    "tagline": "Stack Exchange invites you to celebrate the end of a great year ...with HATS!",
+    "hats": [
+      { "name": "Hero Of Time", "how": "ask at 7pm anywhere" },
+      { "name": "Like Clockwork", "how": "visit on 10 days in a row" },
+      { "name": "Taco Tuesday Any Day", "how": "five +3 answers" },
+      { "name": "Galaxy Brain", "how": "secret: earn the Good Answer badge" },
+      { "name": "Mother of Dragons", "how": "secret: get a first post upvoted on a site new to you" }
+    ],
+    "notes": "The Winter Chicken: a poultry system user turned up in the Tavern chat room. In 'A Moose, Some Silly Putty' the community drew hats with crayon-style art.",
+    "sources": [
+      "https://web.archive.org/web/20171213223010/https://winterbash2017.stackexchange.com/",
+      "https://meta.stackexchange.com/a/304345",
+      "https://meta.stackexchange.com/q/304285",
+      "https://meta.stackexchange.com/q/304500",
+      "https://contests.stackoverflow.com/promos/18"
+    ],
+    "contestsPage": "https://contests.stackoverflow.com/promos/18",
+    "contestsPageNote": "Viewed. Two screenshots: a violet night over a white papercut town with a church spire, birch trees at the sides, a small yellow square badge, and a light grey page."
+  },
+  {
+    "year": 2018,
+    "title": "Winter Bash 2018",
+    "dates": "2018-12-12 to 2019-01-02",
+    "site": "https://winterbash2018.stackexchange.com/",
+    "theme": "knitted sweater: stitched snowman, reindeer, pines and snowflakes; a 'Start Knitting' loom",
+    "themeConfidence": "high",
+    "colors": ["#0b1141", "#18459e", "#90d7f4", "#ddddee", "#fece05"],
+    "tagline": "Stack Exchange invites you to celebrate the end of a great year ...with HATS!",
+    "hats": [
+      { "name": "Scarf Ace", "how": "earn the Guru badge" },
+      { "name": "Rep Hunter", "how": "5 accepted answers in a day" },
+      { "name": "Top(bar) Hat", "how": "earn rep for an answer or get an answer" },
+      { "name": "Rubber Ducky", "how": "secret: discard a draft question" },
+      { "name": "Propel Thyself", "how": "secret: three other secret hats on one site" }
+    ],
+    "notes": "The site had a knitting tool, and Meta shared knitted pictures. The chicken came back ('The Return of the Chicken').",
+    "sources": [
+      "https://web.archive.org/web/20181213140213/https://winterbash2018.stackexchange.com/",
+      "https://meta.stackexchange.com/q/319846",
+      "https://meta.stackexchange.com/a/319840",
+      "https://meta.stackexchange.com/q/319928",
+      "https://contests.stackoverflow.com/promos/19"
+    ],
+    "contestsPage": "https://contests.stackoverflow.com/promos/19",
+    "contestsPageNote": "Viewed. Two screenshots: the knitted sweater (navy stitches, \"WINTER BASH 2018\" in white yarn, a snowman in a red hat, a reindeer, green pines, white swirls) and the leaderboard."
+  },
+  {
+    "year": 2019,
+    "title": "Winter Bash 2019",
+    "dates": "2019-12-09 to 2020-01-02",
+    "site": "https://winterbash2019.stackexchange.com/",
+    "theme": "the knitted sweater again (same art and loom as 2018)",
+    "themeConfidence": "high",
+    "colors": ["#0b1141", "#18459e", "#90d7f4", "#ddddee", "#fece05"],
+    "tagline": "Stack Exchange invites you to celebrate the end of a great year ...with HATS!",
+    "hats": [
+      { "name": "Where in the World?", "how": "post or vote on December 21" },
+      { "name": "Cosmic Brain", "how": "earn the Nice Answer badge" },
+      { "name": "Amazing Grace", "how": "earn a silver badge on any site" },
+      { "name": "Warm Welcome", "how": "secret: upvote a user's first post (its star was redrawn mid-event)" }
+    ],
+    "notes": "The stylesheet is 2018's with new hats. There was also a request to retire Werewolf Hunter.",
+    "sources": [
+      "https://web.archive.org/web/20200101102359/https://winterbash2019.stackexchange.com/",
+      "https://meta.stackexchange.com/q/339896",
+      "https://meta.stackexchange.com/q/340512",
+      "https://meta.stackexchange.com/a/339894",
+      "https://contests.stackoverflow.com/promos/20"
+    ],
+    "contestsPage": "https://contests.stackoverflow.com/promos/20",
+    "contestsPageNote": "Viewed. Three screenshots: the same knitted sweater as 2018 with \"2019\", hats in white boxes with blue borders, and the hat-count list. The page says the 2018 theme was reused."
+  },
+  {
+    "year": 2020,
+    "title": "Winter Bash 2020",
+    "dates": "2020-12-16 to 2021-01-04",
+    "site": "https://winterbash2020.stackexchange.com/",
+    "theme": "playful coral illustration: floating hats, a padlock, a big question mark, plum accents",
+    "themeConfidence": "high",
+    "colors": ["#ff6a54", "#961a58", "#8a2857", "#ffb75f", "#ffe0ca"],
+    "tagline": "This holiday season may be different for many of us (opening line)",
+    "hats": [
+      { "name": "Social Distancing", "how": "visit a question page; wearing it unlocked Hat Dash" },
+      { "name": "Quarantine Hair", "how": "secret: wear a hat on a site" },
+      { "name": "Defender of the Unicorn", "how": "secret: White Hat Hall of Fame, or Sparkles's quiz" },
+      { "name": "TikTop", "how": "ask a question that gets answered fast" }
+    ],
+    "notes": "Hat Dash, the unicorn runner this repo re-releases, plus its Konami code and leaderboard. Then came the cheating bounty, the White Hat Hall of Fame and the first Sparkles quiz. See docs/HISTORY.md.",
+    "sources": [
+      "https://web.archive.org/web/20201220125314/https://winterbash2020.stackexchange.com/",
+      "https://meta.stackexchange.com/a/357917",
+      "https://meta.stackexchange.com/q/358104",
+      "https://meta.stackexchange.com/q/358638",
+      "https://contests.stackoverflow.com/promos/21"
+    ],
+    "contestsPage": "https://contests.stackoverflow.com/promos/21",
+    "contestsPageNote": "Viewed. Five screenshots: the coral header (a mint question mark, a padlock, yellow and blue top hats, a blue tower, a white crescent moon with a face), the Hat Dash game itself, its leaderboard on plum, and hat lists."
+  },
+  {
+    "year": 2021,
+    "title": "Winter (or Summer) Bash 2021",
+    "dates": "2021-12-15 to 2022-01-05 12:00 UTC",
+    "site": "https://winterbash2021.stackexchange.com/",
+    "theme": "night skating: people on a frozen pool under a crescent moon (with a Summer toggle)",
+    "themeConfidence": "high (winter art seen; the summer art was not viewed)",
+    "colors": ["#1d1239", "#3d3899", "#7bd1b3", "#9fd4fe", "#f0d067"],
+    "tagline": "Whether you like it hot or you like it cold",
+    "hats": [
+      { "name": "Clockwork", "how": "cast votes at regular times" },
+      { "name": "Tenacious", "how": "a good self-answer to an old question" },
+      { "name": "E-pic", "how": "secret: ask a question with no letter E in the title" },
+      { "name": "Defender of the Unicorn", "how": "secret: rescue the kidnapped Sparkles" }
+    ],
+    "notes": "First year with a Winter/Summer theme switch, for the southern hemisphere. Sponsored by xMatters. 'Hats off to Yaakov!' thanked the developer.",
+    "sources": [
+      "https://web.archive.org/web/20211219082810/https://winterbash2021.stackexchange.com/",
+      "https://meta.stackexchange.com/a/373001",
+      "https://meta.stackexchange.com/q/374461",
+      "https://meta.stackexchange.com/q/374831",
+      "https://contests.stackoverflow.com/promos/22"
+    ],
+    "contestsPage": "https://contests.stackoverflow.com/promos/22",
+    "contestsPageNote": "Viewed. Five screenshots: Winter (an indigo sky, a yellow crescent, mint bushes, a big bright-blue frozen pool with a beige deck and skaters) and Summer (the same pool in green-teal with swimmers), plus leaderboards."
+  },
+  {
+    "year": 2022,
+    "title": "Winter / Summer Bash 2022",
+    "dates": "2022-12-14 to 2023-01-04 21:00 UTC",
+    "site": "https://winterbash2022.stackexchange.com/",
+    "theme": "the Hat Cafe: an A-frame cafe by a frozen lake, people with hot drinks, snowman, mountains",
+    "themeConfidence": "high",
+    "colors": ["#98bce4", "#c5d6f2", "#6cb9ff", "#ffdc3d", "#499d95"],
+    "tagline": "Whether you like your beverages hot or cold",
+    "hats": [
+      { "name": "Mmm, Cookies!", "how": "open the cookie settings" },
+      { "name": "Miranda", "how": "have a suggested edit approved" },
+      { "name": "Not Found", "how": "secret: visit a site's 404 page" },
+      { "name": "Yes, a Robot", "how": "secret: fail to guide Sparkles home" }
+    ],
+    "notes": "Sponsored by Splunk. A Meta post argued that the Lifesaver hat's red cross broke the Geneva Conventions. Sparkles had a quiet year at home. This was the last Winter Bash.",
+    "sources": [
+      "https://web.archive.org/web/20221216054743/https://winterbash2022.stackexchange.com/",
+      "https://meta.stackexchange.com/a/384709",
+      "https://meta.stackexchange.com/q/384765",
+      "https://meta.stackexchange.com/q/385137",
+      "https://contests.stackoverflow.com/promos/23"
+    ],
+    "contestsPage": "https://contests.stackoverflow.com/promos/23",
+    "contestsPageNote": "Viewed. Three screenshots: Winter (periwinkle sky, a low orange sun, a dark slate-teal A-frame Hat Cafe, snowy trees, a frozen lake, a royal-blue band at the bottom) and Summer (the same cafe in green), plus the leaderboard."
+  },
+  {
+    "year": 2023,
+    "title": "Retired",
+    "dates": "announced 2023-09-06",
+    "site": null,
+    "theme": "no event: Winter/Summer Bash was sunset",
+    "themeConfidence": "n/a",
+    "colors": [],
+    "tagline": null,
+    "hats": [],
+    "notes": "Stated reasons: few people wore hats, and the event had become stale and costly to run.",
+    "sources": [
+      "https://meta.stackexchange.com/q/392846"
+    ]
+  }
+]

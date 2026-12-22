@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# Robots, look away.
+# Humans: the front page's source
+# keeps a small poem.

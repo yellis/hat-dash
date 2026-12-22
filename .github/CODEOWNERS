@@ -1,0 +1,18 @@
+# Code that runs on the site's origin, inside the referee, or in the
+# workflows needs the owner's review. (GitHub only enforces this when branch
+# protection on main has "Require review from Code Owners" switched on.)
+/mods/       @yellis
+/play/js/    @yellis
+/tools/      @yellis
+/.github/    @yellis
+/leaderboard/ @yellis
+# the tests decide what "passing" means, golden replays included
+/tests/       @yellis
+/types/       @yellis
+/package.json @yellis
+/tsconfig.json @yellis
+# what Cloudflare serves, and the headers and password gate it serves them with
+/deploy/       @yellis
+/_headers      @yellis
+/.assetsignore @yellis
+/wrangler.jsonc @yellis

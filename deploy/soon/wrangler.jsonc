@@ -1,0 +1,27 @@
+// Hat Dash - the PRODUCTION Worker until launch: a countdown for everybody,
+// the real site behind the password (worker.js says how). docs/GO-LIVE.md.
+//
+//   npx wrangler deploy -c deploy/soon/wrangler.jsonc
+//   npx wrangler secret put PREVIEW_PASSWORD -c deploy/soon/wrangler.jsonc
+//
+// At launch, put the assets-only production config back:
+//   npx wrangler deploy            (wrangler.jsonc at the repository root)
+// Same Worker name and route, so that replaces this one.
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "hat-dash",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-30",
+  "assets": {
+    "directory": "../..",
+    "binding": "ASSETS",
+    // every request goes through worker.js first: nothing is served past it
+    "run_worker_first": true,
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [ { "pattern": "hat-dash.com", "custom_domain": true } ],
+  "observability": { "enabled": false }
+}

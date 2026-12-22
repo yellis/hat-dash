@@ -1,0 +1,30 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Made a mod, or thinking about one? Tell us. When it is ready, a pull request is how it gets into the list under the game (see CONTRIBUTING.md).
+  - type: textarea
+    id: what
+    attributes:
+      label: What does the mod do?
+      description: A sentence or two, and a screenshot if you have one.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Cosmetic or gameplay?
+      description: A gameplay mod changes the rules, so its runs get their own leaderboard category.
+      options:
+        - Cosmetic (draws, plays sounds, adds panels)
+        - Gameplay (changes the rules)
+        - Not sure yet
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link to the branch or pull request
+      placeholder: "https://github.com/..."
+    validations:
+      required: false

@@ -1,0 +1,35 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Show us your run. Submit it to the leaderboard first if you want it to count (a replay code only counts once, and a shared challenge link contains it), then post it here.
+  - type: input
+    id: score
+    attributes:
+      label: Score
+      description: What did you get?
+      placeholder: "e.g. 1234"
+    validations:
+      required: true
+  - type: input
+    id: mode
+    attributes:
+      label: Mode and rules
+      description: Arcade or Classic, the daily course or a seed, touch or keyboard, and any mods that were on.
+      placeholder: "e.g. Classic, daily course, keyboard"
+    validations:
+      required: true
+  - type: textarea
+    id: replay
+    attributes:
+      label: Replay code or challenge link
+      description: The code starts with `HD1:`. Anybody can play it back with `node tools/verify.js`.
+    validations:
+      required: true
+  - type: textarea
+    id: card
+    attributes:
+      label: Share card (optional)
+      description: Drag the picture from the Share button into this box, or tell us the story of the run.
+    validations:
+      required: false

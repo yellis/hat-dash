@@ -1,0 +1,104 @@
+/* Hat Dash - sharing (js/share.js): the moments strip on the result card and the share dialog. */
+
+/* ---- on the result card ---- */
+.share-strip { display: flex; flex-direction: column; gap: 8px; margin: 4px 0 10px; }
+.share-label { color: var(--muted); font-size: 13px; }
+.share-hats { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+.share-hat-icon { font-size: 16px; }
+.share-moments-row { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+.share-thumbs { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.share-thumb {
+    display: flex; flex-direction: column; align-items: stretch; gap: 2px;
+    padding: 3px; width: 132px; font-size: 11px; line-height: 1.2; text-align: left;
+}
+.share-thumb canvas, .share-moment canvas {
+    display: block; width: 100%; height: auto; aspect-ratio: 4 / 1;
+    border-radius: 3px; background: #f7f7f7;
+}
+.share-thumb-label { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+.share-trophy-btn { margin: 0 0 8px; }
+
+/* ---- the dialog ---- */
+body.share-open { overflow: hidden; }
+.share-dialog {
+    width: min(720px, calc(100vw - 24px)); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px);
+    overflow: auto; overscroll-behavior: contain;
+    padding: 14px 16px 16px; border: 2px solid var(--orange); border-radius: 12px;
+    background: var(--bg); color: var(--fg); font-family: var(--font);
+}
+.share-dialog::backdrop { background: rgba(23, 24, 26, 0.6); }
+@media (prefers-reduced-motion: no-preference) {
+    .share-dialog[open] { animation: share-in .18s ease-out; }
+    @keyframes share-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+}
+.share-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.share-head h2 { margin: 0; }
+.share-close { min-width: 36px; min-height: 36px; font-size: 18px; line-height: 1; }
+
+.share-opts { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.share-select { display: inline-flex; gap: 8px; align-items: center; font-size: 14px; max-width: 100%; }
+.share-select select { font: inherit; font-size: 14px; max-width: 100%; min-width: 0; padding: 4px 6px;
+    border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--fg); }
+
+.share-dialog fieldset { border: 0; margin: 8px 0 0; padding: 0; min-width: 0; }
+.share-dialog legend { float: left; margin-right: 8px; padding: 0; font-size: 14px; }
+.share-fmt { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 !important; }
+.share-moments { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-start; }
+.share-moments legend { width: 100%; float: none; margin-bottom: 4px; color: var(--muted); font-size: 13px; }
+
+/* radios that look like buttons: the input stays (keyboard, screen readers), drawn invisibly over the label */
+.share-radio { position: relative; display: inline-block; cursor: pointer; }
+.share-radio input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.share-radio > span {
+    display: inline-block; border: 1px solid var(--line); border-radius: 6px; padding: 3px 10px;
+    background: var(--panel); font-size: 14px;
+}
+.share-radio input:checked + span { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: bold; }
+.share-radio input:focus-visible + span { outline: 2px solid var(--orange); outline-offset: 2px; }
+.share-radio:hover > span { border-color: var(--orange); }
+.share-moment { width: 124px; padding: 3px !important; font-size: 11px !important; line-height: 1.2; }
+.share-moment .share-thumb-label { margin-top: 2px; }
+
+.share-preview { margin: 10px 0 8px; text-align: center; }
+.share-preview img {
+    display: block; width: 100%; height: auto; margin: 0 auto;
+    border: 1px solid var(--line); border-radius: 6px; background: #fdf1e7;
+}
+.share-preview.share-tall img { width: auto; max-width: 100%; max-height: 52vh; max-height: 52dvh; }
+.share-busy img { opacity: .55; }
+@media (prefers-reduced-motion: no-preference) { .share-preview img { transition: opacity .15s; } }
+
+.share-main, .share-net-links, .share-badge { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+.share-main { margin: 6px 0; }
+.share-dialog button[disabled] { opacity: .5; cursor: progress; }
+.share-hint { margin: 4px 0 8px; }
+.share-text { display: block; margin: 8px 0; font-size: 14px; }
+.share-text span { display: block; margin-bottom: 2px; }
+.share-text textarea {
+    width: 100%; font: inherit; font-size: 16px; /* 16px: no zoom on iOS */
+    border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px;
+    background: var(--panel); color: var(--fg); resize: vertical;
+}
+.share-nets { margin-top: 6px; }
+.share-nets .share-label { display: block; margin-bottom: 4px; }
+.share-net { font-size: 13px; }
+.share-badge { border-top: 1px dashed var(--line); margin-top: 10px; padding-top: 10px; }
+.share-badge:empty { display: none; }
+.share-offscreen { position: fixed; top: 0; left: 0; opacity: 0; font-size: 16px; }
+
+/* phones: the dialog is the whole screen */
+@media (max-width: 560px) {
+    .share-dialog {
+        width: 100vw; max-width: 100vw; height: 100vh; height: 100dvh; max-height: none;
+        margin: 0; border: 0; border-radius: 0; padding: 10px 12px calc(16px + env(safe-area-inset-bottom));
+    }
+    .share-thumb { width: calc(50% - 3px); }
+    .share-thumbs li { width: calc(50% - 3px); }
+    .share-thumbs li .share-thumb { width: 100%; }
+    .share-moment { width: calc((100vw - 48px) / 3); }
+}
+@media (pointer: coarse) {
+    .share-radio > span { min-height: 40px; padding: 8px 12px; }
+    .share-moment { min-height: 0 !important; padding: 3px !important; }
+    .share-select select { min-height: 40px; }
+}

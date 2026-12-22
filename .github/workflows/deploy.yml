@@ -1,0 +1,63 @@
+name: Deploy
+# The preview follows main: every push to main whose Tests pass is deployed to
+# the private preview. hat-dash.com is deployed only by hand: Actions -> Deploy
+# -> Run workflow -> prod (or `node tools/deploy.js prod` on the owner's PC).
+# Both run tools/deploy.js, which deploys, then checks the live site.
+#
+# Secrets (repository -> Settings -> Secrets and variables -> Actions):
+#   CLOUDFLARE_API_TOKEN   a token from the "Edit Cloudflare Workers" template,
+#                          for this one account and the zone hat-dash.com
+#   CLOUDFLARE_ACCOUNT_ID  the account's id
+# Without them the job fails at wrangler and nothing changes.
+# Turn automatic preview deploys off: Actions -> Deploy -> ... -> Disable workflow.
+
+on:
+  workflow_run:
+    workflows: [Tests]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Where to'
+        type: choice
+        options: [preview, prod]
+        default: preview
+
+permissions:
+  contents: read
+
+# one deploy per place at a time, in order; none is cancelled halfway
+concurrency:
+  group: deploy-${{ github.event_name == 'workflow_dispatch' && inputs.target || 'preview' }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # automatic: only a push to main (never a pull request) whose tests passed
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_run' &&
+       github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          # automatic: exactly the commit the tests passed on
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+
+      - name: Deploy and check
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TARGET: ${{ github.event_name == 'workflow_dispatch' && inputs.target || 'preview' }}
+          # the Tests workflow already passed on this commit; a run by hand tests again
+          TEST: ${{ github.event_name == 'workflow_run' && '--no-test' || '' }}
+        run: node tools/deploy.js "$TARGET" --here $TEST

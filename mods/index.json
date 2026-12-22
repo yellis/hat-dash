@@ -1,0 +1,189 @@
+[
+  {
+    "id": "hitboxes",
+    "name": "Hitboxes",
+    "description": "Shows the collision boxes of the unicorn and every obstacle.",
+    "author": "Hat Dash, after Kyle Pollard's 2020 request",
+    "gameplay": false
+  },
+  {
+    "id": "rainbow",
+    "name": "Rainbow",
+    "description": "A rainbow trail behind the unicorn.",
+    "author": "Hat Dash",
+    "gameplay": false
+  },
+  {
+    "id": "confetti",
+    "name": "Confetti",
+    "description": "Confetti every 100 points, and lots more for a new personal best.",
+    "author": "Hat Dash",
+    "gameplay": false
+  },
+  {
+    "id": "commentary",
+    "name": "Commentary",
+    "description": "Captions that react to the run, Stack Exchange style.",
+    "author": "Hat Dash",
+    "gameplay": false
+  },
+  {
+    "id": "reputation",
+    "name": "Reputation",
+    "description": "Cleared hats are upvotes, with a 200 rep daily cap.",
+    "author": "Hat Dash",
+    "gameplay": false
+  },
+  {
+    "id": "stopwatch",
+    "name": "Stopwatch",
+    "description": "Run clock, jump count and speed in the corner.",
+    "author": "Hat Dash",
+    "gameplay": false
+  },
+  {
+    "id": "cheat-museum",
+    "name": "Cheat museum",
+    "description": "Famous 2020 exploits behind glass: press one and see who catches you.",
+    "author": "Hat Dash, after the 2020 White Hats",
+    "gameplay": false
+  },
+  {
+    "id": "moon",
+    "name": "Moon unicorn",
+    "description": "Low gravity: long, floaty jumps.",
+    "author": "Hat Dash",
+    "gameplay": true,
+    "ranked": true
+  },
+  {
+    "id": "nine-lives",
+    "name": "Nine lives",
+    "description": "Survive 8 collisions; the 9th one counts.",
+    "author": "Hat Dash, after WBT's 2021 extra lives answer",
+    "gameplay": true,
+    "ranked": true
+  },
+  {
+    "id": "hard-hat",
+    "name": "Hard hat",
+    "description": "Hard mode: starts fast, tighter gaps, pennants from the first second.",
+    "author": "Hat Dash",
+    "gameplay": true,
+    "ranked": true
+  },
+  {
+    "id": "autopilot",
+    "name": "Autopilot",
+    "description": "A bot plays for you; its scores go in the bot league.",
+    "author": "Hat Dash",
+    "gameplay": true,
+    "ranked": true
+  },
+  {
+    "id": "chaos",
+    "name": "Chaos",
+    "description": "Every time you land, something random changes: speed, gravity, jump, gaps, hats.",
+    "author": "Hat Dash",
+    "gameplay": true,
+    "ranked": true
+  },
+  {
+    "id": "crescendo",
+    "name": "Crescendo",
+    "description": "Super hard: every 10 seconds a new stage with faster, tighter, pennant-ier courses.",
+    "author": "Hat Dash",
+    "gameplay": true,
+    "ranked": true
+  },
+  {
+    "id": "relaxed",
+    "name": "Arcade",
+    "description": "The default rules, as fun as possible: the speed climbs gently and never past a pace you can play, only the unicorn's body counts in a crash, so you can see every year; gold coins high over some stacks give a shield, slow motion or a double jump, every run starts with a spare life (a heart), and every 3 coins make another (the next takes just one). At 1050 points a boss, the Hat Tyrant, throws hats and pennants for 15 seconds, and it comes back every lap of the years, as the speed goes up. Right and Left (« » on a phone) change gear: faster scores 1.5× the points. A board of its own.",
+    "author": "Hat Dash",
+    "gameplay": true,
+    "ranked": true
+  },
+  {
+    "id": "practice",
+    "name": "Continue (practice)",
+    "description": "Carry on from the start of the year where your last run ended. Practice: never counts, never ranked.",
+    "author": "Hat Dash",
+    "gameplay": true,
+    "ranked": false
+  },
+  {
+    "id": "workshop",
+    "name": "Workshop",
+    "description": "Sandbox: sliders for unicorn and hat size, speed, gravity, gaps and pennants (unranked).",
+    "author": "Hat Dash",
+    "gameplay": true,
+    "ranked": false
+  },
+  {
+    "id": "first-person",
+    "name": "First person",
+    "description": "Ride the unicorn: a pseudo-3D view from the saddle. Same game, same scores.",
+    "author": "Hat Dash",
+    "gameplay": false
+  },
+  {
+    "id": "time-machine",
+    "name": "Through the years",
+    "description": "The default look: every Winter Bash from 2011 to 2022 in turn, a new year every 150 points. Switch it off (the Look button) for the plain 2020 look.",
+    "author": "Hat Dash",
+    "gameplay": false,
+    "default": true
+  },
+  {
+    "id": "secret-doors",
+    "name": "Secret doors",
+    "description": "Some things are only found by looking closely. Some are found by ducking.",
+    "author": "Hat Dash",
+    "gameplay": false,
+    "default": true,
+    "hidden": true
+  },
+  {
+    "id": "stairway",
+    "name": "Stairway",
+    "description": "Some steps lead up. Some lead somewhere else.",
+    "author": "Hat Dash",
+    "gameplay": false,
+    "default": true,
+    "hidden": true
+  },
+  {
+    "id": "hat-defense",
+    "name": "Hat Defense",
+    "description": "Behind one door the hats stop running at you and start marching.",
+    "author": "Hat Dash",
+    "gameplay": false,
+    "default": true,
+    "hidden": true
+  },
+  {
+    "id": "treats",
+    "name": "Treats",
+    "description": "Not everything on the course wants to hurt you. A tally of its own, never part of the score.",
+    "author": "Hat Dash",
+    "gameplay": false,
+    "default": true
+  },
+  {
+    "id": "rifts",
+    "name": "Rifts",
+    "description": "Rarely, mid-run in Arcade, the sky cracks and for 20 seconds the game turns into a different game. Only the picture: same game, same score.",
+    "author": "Hat Dash",
+    "gameplay": false,
+    "default": true
+  },
+  {
+    "id": "flair",
+    "name": "Flair",
+    "description": "Arcade only, just for show: style combos for close ones, a glowing mane for a quest streak, and a few things to find.",
+    "author": "Hat Dash",
+    "gameplay": false,
+    "default": true
+  }
+]

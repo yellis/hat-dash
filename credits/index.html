@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <!-- CSP (a meta tag: GitHub Pages cannot send headers). The only script is site/analytics.js: the cookie banner, and Google Analytics if allowed. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com; style-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credits and licences - Hat Dash</title>
+    <meta name="description" content="Who made which part of Hat Dash, who owns it, and the licences: a fan tribute to Stack Exchange's Winter Bash, not an official Stack Exchange product.">
+    <link rel="icon" href="../play/img/hat-error-offline.png">
+    <link rel="apple-touch-icon" href="../play/img/apple-touch-icon.png">
+    <link rel="manifest" href="../manifest.webmanifest">
+    <meta name="theme-color" content="#f48024" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#17181a" media="(prefers-color-scheme: dark)">
+    <link href="../play/css/play.css" rel="stylesheet">
+    <script src="../site/nav.js" defer></script>
+    <script src="../site/analytics.js" defer></script>
+</head>
+<body>
+<header class="site">
+    <a class="brand" href="../">Hat Dash <span aria-hidden="true">🦄🎩</span></a>
+    <!-- a phone: Leaderboard and Menu sit next to the name, and the other links fold behind Menu (site/nav.js; without script they simply show) -->
+    <a class="nav-board" href="../play/#board"><span aria-hidden="true">🏆 </span>Leaderboard</a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+    <nav id="site-nav" aria-label="Site">
+        <a href="../play/">Play</a>
+        <a class="nav-lb" href="../play/#board">Leaderboard</a>
+        <a href="../wardrobe/">Wardrobe</a>
+        <div class="nav-group">
+            <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-history" hidden>History <span class="caret" aria-hidden="true">▼</span></button>
+            <span class="nav-group-label" aria-hidden="true">History</span>
+            <ul id="nav-history" aria-label="History">
+                <li><a href="../history/">The story</a></li>
+                <li><a href="../years/">Year by year</a></li>
+                <li><a href="../museum/">Cheat museum</a></li>
+                <li><a href="../original/Game.html">2020 original</a></li>
+            </ul>
+        </div>
+        <a href="https://github.com/yellis/hat-dash">GitHub</a>
+    </nav>
+</header>
+<main>
+    <h1>Credits and licences</h1>
+
+    <section class="panel">
+        <h2>A fan site</h2>
+        <p>Hat Dash is a fan tribute to Winter Bash, the festival of hats Stack Exchange held every December from
+            2011 to 2022. It is built around the game from Winter Bash 2020.</p>
+        <p>It is <strong>not an official Stack Exchange or Stack Overflow product</strong>. Stack Exchange, Inc. has not
+            endorsed or sponsored it. Jody Bailey and Philippe Beaudette of Stack Overflow gave Yaakov Ellis permission to
+            present the 2020 game and open-source it, and that is all the permission there is. "Stack Exchange", "Stack
+            Overflow" and "Winter Bash" are names of Stack Exchange, Inc.</p>
+    </section>
+
+    <section class="panel">
+        <h2>Where it came from, and the licences</h2>
+        <p>Hat Dash was built in layers, one on top of the other. Each layer has its own owner and its own licence.</p>
+        <ol>
+            <li><strong>First, Chrome's offline dinosaur game.</strong> The 2020 game began as the game Chrome shows when
+                there is no network connection. It was taken in 2020 from
+                <a href="https://github.com/wayou/t-rex-runner">wayou/t-rex-runner</a>, a standalone copy that
+                @liuwayong extracted from the Chromium source. Hat Dash is not endorsed by Google or the Chromium project.
+                <ul>
+                    <li>Owner: © The Chromium Authors.</li>
+                    <li>Licence: <strong>BSD 3-Clause</strong>. The extraction is BSD 3-Clause too.</li>
+                    <li>What: the engine code underneath <code>original/js/hatdash.js</code> and
+                        <code>play/js/engine.js</code>, the page structure around it, and the three sound effects.</li>
+                </ul>
+            </li>
+            <li><strong>Then, Stack Overflow's Winter Bash 2020 version.</strong> The dinosaur became a unicorn, and the
+                cacti and pterodactyls became hats and pennants. Yaakov Ellis wrote the code changes while working at
+                Stack Overflow. <a href="../original/Game.html">The 2020 original</a> is on this site.
+                <ul>
+                    <li>Owner: © Stack Exchange, Inc., for both the code changes and the artwork.</li>
+                    <li>Licence: <strong>BSD 3-Clause</strong> for both, released here, in this open-source project, with
+                        the permission above. The licence does not cover the names "Stack Exchange", "Stack Overflow" and
+                        "Winter Bash".</li>
+                    <li>The code changes: in <code>original/js/hatdash.js</code> and <code>original/Game.html</code>, and
+                        carried into <code>play/js/engine.js</code>.</li>
+                    <li>The artwork: the unicorn, hat and pennant sprites, in <code>original/img</code> and
+                        <code>play/img</code>, and the app icons and link preview picture cut from them. The play page
+                        still uses these sprites. The Wardrobe's smooth unicorn is redrawn from the 2020 sprite.</li>
+                </ul>
+            </li>
+            <li><strong>Everything since: Yaakov Ellis.</strong> The play page and everything on it since 2020 (the
+                fixed-timestep engine changes, the referee, ghosts, daily course, modes, mods and hats), the Winter Bash
+                scenery for every year, the unicorn's outfits, the Wardrobe and its hat drawings, the tools, and all of
+                the writing.
+                <ul>
+                    <li>Owner: © Yaakov Ellis.</li>
+                    <li>Licence for the code: <strong>BSD 3-Clause</strong>, the same terms as the engine it grew
+                        from.</li>
+                    <li>Licence for the artwork and writing: <strong>CC BY-SA 4.0</strong>. Credit "Hat Dash by Yaakov
+                        Ellis" with a link.</li>
+                    <li>What: every file, and every later change, that is not listed in another step.</li>
+                </ul>
+            </li>
+            <li><strong>And some smaller pieces.</strong>
+                <ul>
+                    <li><strong>Stacks</strong>, the Stack Overflow design system's stylesheet, is used only by the 2020
+                        original page. © Stack Exchange, Inc., MIT licence.</li>
+                    <li><strong>Meta Stack Exchange posts</strong> quoted or paraphrased in the story and on the
+                        year-by-year page are CC BY-SA (3.0 or 4.0, by the post's date) by their authors, who are named
+                        and linked where they appear. The Wardrobe's hat names, and how each hat was earned, are
+                        paraphrased from the community hat lists on
+                        <a href="https://meta.stackexchange.com/questions/tagged/winter-bash">Meta Stack Exchange</a>
+                        (CC BY-SA 4.0, by their many authors).</li>
+                    <li>The year-by-year page links to Internet Archive captures of the Winter Bash sites (© Stack
+                        Exchange, Inc.) and copies nothing from them.</li>
+                </ul>
+            </li>
+        </ol>
+        <p class="muted small">Full texts and a file-by-file list:
+            <a href="https://github.com/yellis/hat-dash/blob/main/LICENSE">LICENSE</a> and
+            <a href="https://github.com/yellis/hat-dash/blob/main/THIRD-PARTY-NOTICES.md">third-party notices</a>.</p>
+    </section>
+
+    <section class="panel">
+        <h2>Thanks</h2>
+        <p>To <a href="https://meta.stackexchange.com/users/jody-bailey">Jody Bailey</a> and
+            <a href="https://meta.stackexchange.com/users/philippe">Philippe Beaudette</a>, who gave Yaakov permission
+            to open-source the game while he was still at the company. It was a generous yes, and Hat Dash is here because
+            of it.</p>
+        <p>To everyone who played in 2020, everyone who cheated and then told us how, and everyone who has worn a hat
+            since 2011.</p>
+    </section>
+</main>
+<footer class="site">
+    Hat Dash by Yaakov Ellis
+    · <a href="https://www.linkedin.com/in/yaakovellis/" rel="me">LinkedIn</a>
+    · <a href="https://github.com/yellis" rel="me">GitHub</a>.
+    A fan site, not affiliated with or endorsed by Stack Overflow or Stack Exchange.
+    <a href="../credits/">Credits and licences</a>
+    · <a href="../privacy/">Privacy</a>
+    · <a href="https://github.com/yellis/hat-dash/discussions" rel="noopener">Talk about it</a>
+</footer>
+</body>
+</html>

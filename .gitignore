@@ -2,3 +2,10 @@
 node_modules/
 *.log
 .DS_Store
+comment.md
+
+# the hosted server's private judge and anything else that must never be pushed
+private/
+
+# Wrangler (Cloudflare) local state
+.wrangler/

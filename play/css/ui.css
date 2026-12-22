@@ -1,0 +1,174 @@
+/* Hat Dash - the controls around the game (js/ui.js): size, shortcuts, tooltips, the hats popout. */
+
+/* ---- the message above the game (a paragraph now: the page's <h1> is "Hat Dash") ---- */
+#messageBox .message { font-size: 24px; line-height: 1.1; font-weight: bold; margin: 0; }
+@media (orientation: landscape) and (max-height: 500px) {
+    #messageBox .message { font-size: 18px; }
+}
+
+/* ---- size: Normal / Large / Full screen ----
+   ui.js sets --hd-w, the width the game is drawn at, in CSS pixels. Only the
+   canvas element grows: its pixels and the engine's 600x150 world do not. */
+.ui-size { display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.ui-size-label { color: var(--muted); font-size: 13px; margin-right: 2px; }
+.ui-size-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.ui-keys-btn kbd { margin-left: 4px; }
+body.touch .ui-keys-btn { display: none; }
+
+/* (html.hd-pre-big: js/boot.js's same choice, made before the page has a body) */
+body.hd-big .interstitial-wrapper, html.hd-pre-big .interstitial-wrapper {
+    max-width: none;
+    width: var(--hd-w);
+    margin-left: calc(50% - var(--hd-w) / 2);
+    margin-right: 0;
+}
+body.hd-big .runner-container { height: calc(var(--hd-w) / 4); max-width: none; width: auto; }
+body.hd-big.hd-fp-on .runner-container { height: calc(var(--hd-w) / 2); width: auto; margin: 0; }
+body.hd-big .runner-canvas { width: var(--hd-w) !important; height: calc(var(--hd-w) / 4) !important; }
+/* ui.js (fitBacking): the backing store is one whole size above what is shown; scale it down smoothly */
+.runner-canvas.hd-soft { image-rendering: auto; }
+body.hd-big .scores, html.hd-pre-big .scores { font-size: clamp(16px, calc(var(--hd-w) / 50), 26px); }
+
+/* full screen: #hd is the full-screen element */
+body.hd-full #hd {
+    background: var(--bg); color: var(--fg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 12px 16px; overflow: auto;
+}
+#hd::backdrop { background: var(--bg); }
+body.hd-full #hd > * { flex: 0 0 auto; }
+body.hd-full .interstitial-wrapper { margin: 0 auto; }
+body.hd-full #messageBox { width: 100%; }
+body.hd-full .jump-pad { width: var(--hd-w); max-width: 100%; }
+.ui-fsbar { display: none; }
+body.hd-full .ui-fsbar { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 10px; }
+.ui-fsbar-info { margin: 0; font-weight: bold; }
+.ui-fsbar-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.ui-fsbar-btn kbd { margin-left: 4px; font-size: 12px; }
+
+/* ---- the shortcut list (and the look of the page's small dialogs) ---- */
+.ui-dialog {
+    width: min(560px, calc(100vw - 24px)); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px);
+    overflow: auto; overscroll-behavior: contain;
+    padding: 14px 16px 16px; border: 2px solid var(--orange); border-radius: 12px;
+    background: var(--bg); color: var(--fg); font-family: var(--font);
+}
+.ui-dialog::backdrop { background: rgba(23, 24, 26, 0.6); }
+.ui-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.ui-dialog-head h2 { margin: 0; }
+.ui-dialog-close { min-width: 36px; min-height: 36px; font-size: 18px; line-height: 1; padding: 0 8px; }
+.ui-keys-table { font-size: 14px; }
+.ui-keys-table th, .ui-keys-table td { white-space: normal; vertical-align: top; padding: 5px 10px 5px 0; border-top: 1px solid var(--line); }
+.ui-keys-table th { color: var(--fg); white-space: nowrap; }
+.ui-keys-table kbd { display: inline-block; min-width: 1.6em; text-align: center; font-size: 13px; line-height: 1.5; }
+
+/* ---- tooltips ---- */
+.ui-tip {
+    position: fixed; z-index: 30; left: 0; top: 0;
+    max-width: min(320px, calc(100vw - 16px));
+    padding: 6px 10px; border-radius: 6px;
+    background: var(--fg); color: var(--bg);
+    font-family: var(--font); font-size: 13px; line-height: 1.4; text-align: left; font-weight: normal;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .25);
+    pointer-events: none;
+}
+.ui-tip[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+    .ui-tip { animation: ui-tip-in .12s ease-out; }
+    @keyframes ui-tip-in { from { opacity: 0; } to { opacity: 1; } }
+}
+/* touch: "What do these do?" */
+.ui-info { display: none; text-align: left; }
+body.touch .ui-info { display: block; }
+.ui-info-btn { background: none; border: none; color: var(--link); padding: 4px 0; text-decoration: underline; font-size: 13px; }
+.bar + .ui-info { text-align: center; margin-top: 4px; }
+.ui-explain { margin: 4px 0 8px; font-size: 13px; text-align: left; }
+.ui-explain dt { font-weight: bold; margin-top: 6px; }
+.ui-explain dd { margin: 0 0 0 12px; color: var(--muted); }
+
+/* ---- hats ---- */
+.ui-hats-about { margin: 0 0 8px; }
+.ui-hat-acts { display: flex; flex-wrap: wrap; gap: 4px 8px; justify-content: center; align-items: center; margin-top: 6px; font-size: 12px; }
+.ui-hat-acts button { font-size: 12px; padding: 2px 8px; }
+/* phones: a list, the icon beside the words, instead of narrow cards */
+@media (max-width: 520px) {
+    #hats { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .hat { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 10px; align-items: start; text-align: left; padding: 6px 10px; }
+    .hat .hat-icon { grid-row: 1 / span 3; font-size: 26px; text-align: center; }
+    .hat > :not(.hat-icon) { grid-column: 2; }
+    .ui-hat-acts { justify-content: flex-start; }
+}
+
+/* the one-time popout */
+.ui-pop {
+    position: fixed; z-index: 9; left: 16px; bottom: 16px;
+    width: min(400px, calc(100vw - 32px)); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow: auto;
+    padding: 12px 14px; border: 2px solid var(--plum); border-radius: 12px;
+    background: var(--bg); color: var(--fg); font-size: 14px; text-align: left;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .25);
+}
+.ui-pop:focus { outline: none; }
+.ui-pop:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.ui-pop p { margin: 6px 0; }
+.ui-pop-head { display: flex; align-items: center; gap: 8px; }
+.ui-pop-head h2 { flex: 1; font-size: 16px; margin: 0; }
+.ui-pop-icon { font-size: 28px; line-height: 1; }
+.ui-pop-list { margin: 6px 0; padding-left: 20px; }
+.ui-pop-list li { margin: 4px 0; }
+.ui-pop-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.ui-linkbtn { background: none; border: none; padding: 0; color: var(--link); text-decoration: underline; font-size: inherit; min-height: 0; }
+@media (max-width: 520px) {
+    .ui-pop { left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 70vh; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .ui-pop { animation: ui-pop-in .2s ease-out; }
+    @keyframes ui-pop-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+}
+body.hd-full-preview #hd { position: fixed; inset: 0; z-index: 20; }
+
+/* ---- a quieter page around the game (js/hatdash.js) */
+/* the first game-over: the score, Play again, Challenge a friend (and the Ranked offer, if any) */
+.result-first #btn-share, .result-first #share-strip, .result-first #result-detail, .result-first #result-quests,
+.result-first #result-treats, .result-first .result-proof, .result-first #result-tip, .result-first #result-board,
+.result-first .ui-info { display: none !important; }
+/* why a ranked run is not on the board (js/hosted.js whyNot): said plainly, first run included */
+#result-board.board-why { color: inherit; }
+.result-first #result-board.board-why { display: block !important; }
+.result-first .ranked-offer, .result-first .board-step { margin: 6px 0; padding: 6px 10px; font-size: 14px; }
+.result-first .board-step .result-congrats { font-size: 15px; }
+.result-first .board-step .name-hint { margin: 2px 0 4px; }
+.result-first .board-step .name-hint:not(.name-bad) { display: none; } /* the help lines wait for run 2; refusals still show */
+.result-bot { margin: 6px 0 !important; }
+/* behind "Challenge a friend": the name on the link, and the bare replay code */
+.challenge-more { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: -4px 0 8px; }
+.challenge-more[hidden] { display: none; }
+.challenge-more #race-name-row { margin: 0; }
+/* once a run has been played, the intro above the game has said its piece */
+body.played .intro { display: none; }
+/* the game's words, said once each, right under it (HatDash.introduce) */
+.hud-note { max-width: 600px; margin: 6px auto 0; min-height: 0; text-align: center; color: var(--fg);
+    font-size: 13px; line-height: 1.35; opacity: 0; transition: opacity .3s; }
+.hud-note:empty { margin: 0; }
+.hud-note.on { opacity: 1; }
+.jump-pad .pad-sideways { display: none; }
+/* a phone held upright: the game goes edge to edge and sits higher; sideways makes it bigger still */
+@media (max-width: 520px) {
+    main > #hd { margin: 0 -16px; padding-top: 4px; }
+    #messageBox { min-height: 24px; }
+    .scores { padding: 0 8px; }
+    .hud-note { padding: 0 4px; }
+}
+@media (max-width: 520px) and (orientation: portrait) {
+    .jump-pad { flex-direction: column; gap: 4px; text-align: center; }
+    .jump-pad .pad-sideways { display: block; }
+}
+
+/* the hats a run earned, on the result card (js/ui.js paintRunHats) */
+.result-hats { margin: 0 0 8px; }
+
+/* Share a picture: next to Play again and easy to spot (the quiet first card still hides it) */
+.btn-share { border-color: var(--accent); color: var(--accent); font-weight: bold; }
+.btn-share::before { content: "\1F4F7\FE0E  "; }
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .btn-share { color: #ff9a4d; border-color: #ff9a4d; }
+}

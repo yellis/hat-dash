@@ -1,0 +1,18 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas are welcome, big or small. Have a look at IDEAS.md first: something there may already be waiting for somebody to pick it up.
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What would you like to see, or do?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it be fun?
+    validations:
+      required: false

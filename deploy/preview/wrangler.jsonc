@@ -1,0 +1,27 @@
+// Hat Dash - the PRIVATE PREVIEW Worker (password-protected copy of the site).
+// The plan and every owner step: docs/GO-LIVE.md, "The private preview".
+//
+//   npx wrangler deploy -c deploy/preview/wrangler.jsonc
+//   npx wrangler secret put PREVIEW_PASSWORD -c deploy/preview/wrangler.jsonc
+//
+// Paths here are relative to this file. The static files are the repository
+// root (minus what /.assetsignore leaves out), exactly what production serves.
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "hat-dash-preview",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "../..",
+    "binding": "ASSETS",
+    // every request goes through worker.js first, so nothing is served without the password
+    "run_worker_first": true,
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // served at https://hat-dash-preview.<your-account-subdomain>.workers.dev only
+  "workers_dev": true,
+  // no per-version URLs: one address to share, one to switch off
+  "preview_urls": false,
+  "observability": { "enabled": false }
+}
