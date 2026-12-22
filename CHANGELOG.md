@@ -41,6 +41,8 @@ in the engine.
   `tools/verify.js` plays it back to check it.
 - **Leaderboards** that trust nobody, three ways: GitHub issues refereed by an
   Action (no server), a one-file room server, and an optional hosted server.
+- **Games and jumps.** The home and play pages show how many games were finished
+  and how many jumps made, all time and today (UTC): a rough count, for fun.
 - **Verified hats on the leaderboard.** Every row shows a small unicorn wearing
   the hat its run earned, as proven by the referee from the replay (Four-Oh-Four
   Fez, Stratosphere Tiara, Thrifty Hopper's Beret, Roll-the-Dice Cap,

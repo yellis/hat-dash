@@ -47,7 +47,7 @@
         <h2>Google Analytics, only if you allow it</h2>
         <p>Hat Dash uses Google Analytics to count visits and to see which modes people play, so I know what to
             work on. It is <strong>off until you press Allow</strong> on the banner. Until then, or if you say no,
-            this site loads nothing from Google, sets no cookies and sends nothing. If your browser sends Global
+            this site loads nothing from Google, sets no cookies and sends Google nothing. If your browser sends Global
             Privacy Control, that counts as a no.</p>
         <div class="panel" data-analytics-choice>
             <p>Your choice appears here when the page has loaded.</p>
@@ -74,7 +74,7 @@
         <h2>What stays on your device</h2>
         <p>Your best scores, hats, quests, settings and recent runs are kept in your browser's local storage, on
             this device only. Clearing the site's data removes them. They are not sent anywhere unless you send a
-            run to the leaderboard.</p>
+            run to the leaderboard (apart from the plain count of games and jumps, below).</p>
     </section>
 
     <section class="panel">
@@ -93,6 +93,18 @@
             random device number is what lets that browser make those changes (the leaderboard only keeps it as a
             scrambled code, so another browser can't). If you clear the site's data, the browser gets a new number and can't change your old rows any
             more. Ask in Discussions then.</p>
+    </section>
+
+    <section class="panel">
+        <h2>Counting games and jumps</h2>
+        <p>The site shows how many games and jumps everybody has made together. For that, the game page tells the
+            leaderboard's server how many games were just finished, how many jumps were in them and how long they
+            took. That is the whole message: no name, no device number, no cookie, no score and no mode. It is sent
+            whatever you chose about Google Analytics, and with Ranked off too, at most every 20 seconds while you
+            play and when you leave the page.</p>
+        <p>The server sees your IP address, as with any request. It keeps it in memory, for a day at most, only to
+            stop one address from flooding the count, and never writes it down with the numbers. What it stores is
+            the totals and one line per day.</p>
     </section>
 
     <section class="panel">

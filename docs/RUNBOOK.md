@@ -264,8 +264,9 @@ qualify) and 1 in 4 qualifying runs handed in.
 1. Only runs that would make a board can be handed in (already so), and the
    gate can be raised under load.
 2. Ranked is on by default (courses are cheap: an HMAC, nothing stored), but a
-   player who switches it off never touches a server, and `"rankedDefault":
-   false` turns it off for everyone who never chose.
+   player who switches it off asks for none, and `"rankedDefault":
+   false` turns it off for everyone who never chose. The count of games and
+   jumps (at most 3 tiny requests a minute per player) stops with `"counts": false`.
 3. Hosted: accept now, referee within a minute, from a persistent queue; a
    pool of verifiers sized to cores and memory.
 4. Cheapest checks first (shape, token, freshness, ban, would it qualify,

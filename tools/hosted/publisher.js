@@ -5,6 +5,8 @@
  *
  * Every publish.intervalSec (default 10 minutes), and only if the public file
  * would change: write <repoPath>/<file>, commit with one fixed message, push.
+ * Small extra files (counts.json) go out in the same commit; the same rule
+ * holds: a round in which no file changed makes no commit.
  * git is run with execFile and fixed argument lists; no data ever reaches a
  * shell or a command line (the board goes into the file, nothing else).
  * The deploy key path (checked to be plain characters by config.js) goes into
@@ -28,9 +30,11 @@ const { execFile } = require('child_process');
 const { atomicWrite } = require('./store.js');
 
 class Publisher {
-    constructor(cfg, render, log) {
+    constructor(cfg, render, log, extra) {
         this.cfg = cfg.publish;
-        this.render = render; // () -> the public object
+        this.render = render; // () -> the public board
+        // file name -> () -> the public object; the board first
+        this.files = Object.assign({ [this.cfg.file]: render }, extra);
         this.log = log || (() => { });
         this.lastHash = null;
         this.pendingPush = false;
@@ -91,13 +95,27 @@ class Publisher {
         return now - last > this.cfg.squashDays * 86400000;
     }
 
-    async squash(file, text) {
+    /** Every file as it should be now: [{ file, text }]. */
+    renderAll() {
+        return Object.keys(this.files).map((name) => ({ file: path.join(this.cfg.repoPath, name), text: JSON.stringify(this.files[name](), null, 1) + '\n' }));
+    }
+
+    /** Write what differs, and stage it all. */
+    async stage(out) {
+        for (const f of out) {
+            let onDisk = null;
+            try { onDisk = fs.readFileSync(f.file, 'utf8'); } catch (e) { }
+            if (onDisk !== f.text) atomicWrite(f.file, f.text, false);
+        }
+        await this.mustGit(['add', '--'].concat(Object.keys(this.files)));
+    }
+
+    async squash(out) {
         const b = this.cfg.branch;
         await this.git(['branch', '-D', 'hatdash-squash']); // left over from a failed attempt, if any
         await this.mustGit(['checkout', '--quiet', '--orphan', 'hatdash-squash']);
         await this.mustGit(['rm', '-r', '--cached', '--quiet', '--ignore-unmatch', '.']);
-        atomicWrite(file, text, false);
-        await this.mustGit(['add', '--', this.cfg.file]);
+        await this.stage(out);
         await this.commit('Leaderboard (history squashed)');
         const r = await this.git(['push', '--quiet', '--force', 'origin', 'HEAD:refs/heads/' + b]);
         if (r.code) throw new Error('squash push: ' + (r.stderr.split('\n').pop() || 'exit ' + r.code));
@@ -118,21 +136,17 @@ class Publisher {
         if (this.skip > 0 && !force) { this.skip--; return 'waiting'; }
         this.running = true;
         try {
-            const text = JSON.stringify(this.render(), null, 1) + '\n';
-            const hash = crypto.createHash('sha256').update(text).digest('hex');
-            const file = path.join(this.cfg.repoPath, this.cfg.file);
+            const out = this.renderAll();
+            const hash = crypto.createHash('sha256').update(out.map((f) => f.text).join('\0')).digest('hex');
             if (this.squashDue(Date.now())) {
-                await this.squash(file, text);
+                await this.squash(out);
                 this.lastHash = hash;
                 this.failures = 0;
                 this.lastOk = new Date().toISOString();
                 return 'squashed';
             }
             if (hash === this.lastHash && !this.pendingPush) return 'unchanged';
-            let onDisk = null;
-            try { onDisk = fs.readFileSync(file, 'utf8'); } catch (e) { }
-            if (onDisk !== text) atomicWrite(file, text, false);
-            await this.mustGit(['add', '--', this.cfg.file]);
+            await this.stage(out);
             if ((await this.git(['diff', '--cached', '--quiet'])).code) {
                 await this.commit('Leaderboard update');
                 this.commits++;
@@ -140,7 +154,7 @@ class Publisher {
             }
             this.lastHash = hash;
             if (!this.pendingPush) return 'unchanged';
-            await this.push(text, file);
+            await this.push(out);
             this.lastOk = new Date().toISOString();
             this.lastError = null;
             this.failures = 0;
@@ -156,7 +170,7 @@ class Publisher {
         }
     }
 
-    async push(text, file) {
+    async push(out) {
         const b = this.cfg.branch;
         let r = await this.git(['push', '--quiet', 'origin', 'HEAD:refs/heads/' + b]);
         if (r.code && /rejected|non-fast-forward|fetch first/i.test(r.stderr)) {
@@ -164,8 +178,7 @@ class Publisher {
             this.log('scores repository moved under us: resetting to it and committing the board on top');
             await this.mustGit(['fetch', '--quiet', 'origin', b]);
             await this.mustGit(['reset', '--quiet', '--hard', 'FETCH_HEAD', '--']);
-            atomicWrite(file, text, false);
-            await this.mustGit(['add', '--', this.cfg.file]);
+            await this.stage(out);
             if ((await this.git(['diff', '--cached', '--quiet'])).code) {
                 await this.commit('Leaderboard update');
                 this.commits++;

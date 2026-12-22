@@ -184,6 +184,23 @@ async function run(ctx, cmd, args) {
             Object.assign(s, ctx.extra && ctx.extra.stats ? ctx.extra.stats() : { server: 'not running (read from files)' });
             return { ok: true, data: s, text: Object.entries(s).map(([k, v]) => k.padEnd(14) + ' ' + (typeof v == 'object' ? JSON.stringify(v) : v)).join('\n') };
         }
+        case 'counts': {
+            // the public games and jumps (counts.js): a look, or a correction after somebody made numbers up
+            if (!ctx.counts) return { ok: false, text: 'The server is not running; it keeps the counts.' };
+            const use = 'usage: counts | counts set total <games> <jumps> | counts set today <games> <jumps>';
+            if (args.length) {
+                const n = args.slice(2).map((x) => (/^\d{1,12}$/.test(x) ? Number(x) : NaN));
+                if (args[0] !== 'set' || !['total', 'today'].includes(args[1]) || n.length !== 2 || n.some(isNaN)) return { ok: false, text: use };
+                ctx.counts.set(args[1], n[0], n[1], now);
+            }
+            const d = ctx.counts.data;
+            const line = (name, x) => name.padEnd(12) + String(x.games).padStart(10) + ' games ' + String(x.jumps).padStart(12) + ' jumps';
+            return {
+                ok: true, data: d,
+                text: [line('all time', d)].concat(Object.keys(d.days).sort().slice(-14).reverse().map((day) => line(day, d.days[day])),
+                    'since ' + d.since + (args.length ? '. Changed; published with the next round.' : '')).join('\n')
+            };
+        }
         case 'publish': {
             if (!ctx.extra || !ctx.extra.publish) return { ok: false, text: 'The server is not running; it publishes when it starts.' };
             const r = await ctx.extra.publish();

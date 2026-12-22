@@ -42,7 +42,8 @@
     "minScore": 0,
     "notice": null,
     "links": true,
-    "rankedDefault": true
+    "rankedDefault": true,
+    "counts": true
   },
 
   "_limits": "Token buckets per address (IPv4, or IPv6 per /64), per device and overall. Generous per address: schools, offices and mobile carriers share addresses. Also changeable without a restart.",
@@ -54,8 +55,13 @@
     "submitGlobal": { "burst": 60, "perMin": 1200 },
     "resultPerIp": { "burst": 120, "perMin": 120 },
     "scoresPerIp": { "burst": 10, "perMin": 30 },
+    "countPerIp": { "burst": 120, "perMin": 120 },
+    "countGlobal": { "burst": 600, "perMin": 12000 },
     "maxKeys": 50000
   },
+
+  "_counts": "The public games and jumps (counts.json next to scores.json) are the pages' own word, for fun. The most one address can add in a UTC day; the rest is dropped.",
+  "counts": { "gamesPerAddressDay": 2000, "jumpsPerAddressDay": 60000 },
 
   "_verify": "Replays are refereed by hatdash-verifier.service over this socket (another user, no network, no access to the secret or the data). workers = jobs in flight at once: keep it equal to --workers in hatdash-verifier.service (2 on the 2 vCPU / 1 GB bundle, 1 on 512 MB). socket: null = child processes of the server itself, as the same user (testing only).",
   "verify": { "workers": 2, "timeoutMs": 15000, "workerMemoryMb": 160, "socket": "/run/hatdash-verify.sock" },

@@ -193,7 +193,7 @@ Commit and push. Once Pages has rebuilt, open the game: the leaderboard box
 reads from the scores repository (empty until the first run is published, so
 "not reachable" for up to 10 minutes is normal). Next to the mode there is a
 **Ranked** switch above the game: on by default (a player who switches it
-off plays casually and never touches your server; `"rankedDefault": false`
+off plays casually: no courses and no runs, only the count of games and jumps; `"rankedDefault": false`
 sends everyone who never chose back to casual on a busy day). After a
 qualifying run, **Put it on the board** (one click once a name is saved)
 answers "received" at once and the verdict a few seconds later. The board on
@@ -227,7 +227,7 @@ to watch, the thresholds and the switches in order are in one place:
 **[docs/RUNBOOK.md](../docs/RUNBOOK.md)**. In short: courses are cheap,
 refereeing is what fills up; watch `sudo hatdash-admin stats` (`queue`,
 `oldestWaitSec`); the switches are lines in `/etc/hatdash/config.json`
-(`"strikes"`, `"minScore"`, `"shadow"`, `"submits"`/`"notice"`, `"rankedDefault"`, `"tokens"`),
+(`"strikes"`, `"minScore"`, `"shadow"`, `"submits"`/`"notice"`, `"rankedDefault"`, `"counts"`, `"tokens"`),
 picked up within seconds without a restart.
 
 ### Logs
@@ -258,6 +258,8 @@ keeps 5 files, and rotated files older than 30 days are deleted.
     sudo hatdash-admin unlink id 3fa2c1d0                # ... found by one of their run ids
     sudo hatdash-admin ban link github.com/someone spam  # off every row, and refused from now on (submit and /api/me)
     sudo hatdash-admin whitehat "Name"       # White Hat Hall of Fame
+    sudo hatdash-admin counts                # games and jumps, all time and by day
+    sudo hatdash-admin counts set today 120 2400         # correct them (or: set total), after made-up numbers
     sudo hatdash-admin publish               # do not wait for the next round
 
 Run ids are the `id` in `scores.json` and in the audit log; the first 6+
@@ -281,7 +283,7 @@ ban lasts until midnight UTC: it is for floods, not people.
 
 ### Changing settings without a restart
 
-`switches`, `limits`, `freshness`, `strikes`, `strikeByIp`, `allowedOrigins`
+`switches`, `limits`, `counts`, `freshness`, `strikes`, `strikeByIp`, `allowedOrigins`
 and `responseJitterMs` are re-read when `/etc/hatdash/config.json` is saved (or
 on `sudo hatdash-admin reload` or `sudo systemctl reload hatdash`). A
 config with errors is refused and the running one kept (the log says why).

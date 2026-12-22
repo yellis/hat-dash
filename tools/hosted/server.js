@@ -18,6 +18,8 @@
  *   POST /api/me       { deviceId, hat?, link? }   read, or change, what this browser's rows wear and link to
  *        -> 200 { ok, rows, name, hats, hat, link, message }
  *        -> 4xx/503 { ok: false, code, message }
+ *   POST /api/count    { games, jumps, seconds }   finished games since the page's last report (counts.js)
+ *        -> 204 (text/plain, so a browser needs no preflight) | 4xx/503 { ok: false, code, message }
  *   GET  /api/scores   the public board (rarely used: the game reads the copy on Pages)
  *   GET  /health       { ok, engineVersion }
  *
@@ -30,7 +32,7 @@
  * public board changed, it is pushed to a GitHub Pages repository
  * (publisher.js), and the game reads it from there.
  *
- * Switches (submits, tokens, shadow, minScore, notice, links, rankedDefault), rate limits and the
+ * Switches (submits, tokens, shadow, minScore, notice, links, rankedDefault, counts), rate limits and the
  * freshness rule are re-read from the config file without a restart (file
  * change or SIGHUP). Design, failure modes and privacy: docs/LEADERBOARD.md
  * ("Hosted mode"). Deploying: deploy/README.md. No dependencies.
@@ -50,6 +52,7 @@ const { JobQueue } = require('./queue.js');
 const { makePool } = require('./pool.js');
 const { Judge, inputStats } = require('./judge.js');
 const { Publisher } = require('./publisher.js');
+const { Counts, clean: cleanCount } = require('./counts.js');
 const board = require('./board.js');
 const ops = require('./ops.js');
 const lb = require('../leaderboard.js');
@@ -93,6 +96,7 @@ function createApp(cfg, opts) {
     const store = new Store(cfg, log).open();            // throws on a damaged file: fail closed
     const queue = new JobQueue(cfg.dataDir, cfg.queue.max, log).open();
     const audit = new Audit(cfg, log).open();
+    const counts = new Counts(cfg.dataDir, log).open(Date.now()); // games and jumps, for fun: apart from the board
     const names = new Names(cfg.blocklistFile);
     names.reload();
     const judge = new Judge(cfg, log);
@@ -104,7 +108,8 @@ function createApp(cfg, opts) {
             submitIp: new Limiter(L.submitPerIp, L.maxKeys), submitDev: new Limiter(L.submitPerDevice, L.maxKeys),
             submitAll: new Limiter(L.submitGlobal, 1), resultIp: new Limiter(L.resultPerIp, L.maxKeys),
             scoresIp: new Limiter(L.scoresPerIp, L.maxKeys),
-            meIp: new Limiter(L.mePerIp, L.maxKeys), meDev: new Limiter(L.mePerDevice, L.maxKeys)
+            meIp: new Limiter(L.mePerIp, L.maxKeys), meDev: new Limiter(L.mePerDevice, L.maxKeys),
+            countIp: new Limiter(L.countPerIp, L.maxKeys), countAll: new Limiter(L.countGlobal, 1)
         };
     };
     buildLimits(cfg.limits);
@@ -119,7 +124,7 @@ function createApp(cfg, opts) {
         if (typeof job.sig == 'string' && !store.tokenUsed(job.sig)) store.spendToken(job.sig, Number(job.sigExpires) || Date.now() + tokenLifeMs, Date.now());
     }
     const renderPublic = () => board.publicView(store.board, k, tokens, ENGINE_VERSION, Date.now(), cfg.switches);
-    const publisher = new Publisher(cfg, renderPublic, log);
+    const publisher = new Publisher(cfg, renderPublic, log, { 'counts.json': () => counts.view(Date.now(), cfg.switches.counts) });
     if (cfg.testRelaxLowerBound) log('WARNING: testRelaxLowerBound is on. Runs may arrive sooner than they could be played. TEST ONLY.');
     if (judge.present) log('private judge: on');
     log('verification: ' + cfg.verify.workers + (cfg.verify.socket ? ' at a time, by the verifier service on ' + cfg.verify.socket : ' process(es) (children of this server, same user: fine for testing; see deploy/hatdash-verifier.service)'));
@@ -203,8 +208,9 @@ function createApp(cfg, opts) {
         return score >= cfg.switches.minScore && board.wouldChange(store.board, t, key, score, inputs);
     }
 
-    /** Read the body, at most cfg.bodyMaxBytes. Resolves the text, or null after answering 413. */
-    function readBody(req, res) {
+    /** Read the body, at most max (cfg.bodyMaxBytes) bytes. Resolves the text, or null after answering 413. */
+    function readBody(req, res, max) {
+        max = max || cfg.bodyMaxBytes;
         return new Promise((resolve) => {
             const declared = Number(req.headers['content-length']);
             const tooBig = () => {
@@ -213,13 +219,13 @@ function createApp(cfg, opts) {
                 res.on('finish', () => req.destroy());
                 resolve(null);
             };
-            if (declared > cfg.bodyMaxBytes) return tooBig();
+            if (declared > max) return tooBig();
             const chunks = [];
             let size = 0, done = false;
             req.on('data', (c) => {
                 if (done) return;
                 size += c.length;
-                if (size > cfg.bodyMaxBytes) { done = true; return tooBig(); }
+                if (size > max) { done = true; return tooBig(); }
                 chunks.push(c);
             });
             req.on('end', () => { if (!done) { done = true; resolve(Buffer.concat(chunks).toString('utf8')); } });
@@ -548,6 +554,28 @@ function createApp(cfg, opts) {
         return { status: 200, body: { ok: true, rows: n, name, hats, hat: wear, link: linkNow, message } };
     }
 
+    /* ----------------------------------------------------------- /api/count */
+
+    /**
+     * Finished games and their jumps, from any page that is open. Kept as cheap as a request can be: no
+     * disk, no log line, no body in the answer. Nothing about the sender is kept but the day's ceiling for
+     * the address, in memory. A page that gets a 4xx or 503 other than "rate" stops sending.
+     */
+    async function count(req, res, ip) {
+        if (!cfg.switches.counts) return fail(res, 503, 'paused', { 'retry-after': '600' }, 'Not counting right now.');
+        const ipKey = addressKey(ip);
+        const wait = limit.countAll.take('all') || limit.countIp.take(ipKey);
+        if (wait) return fail(res, 429, 'rate', { 'retry-after': String(wait) });
+        const text = await readBody(req, res, 200);
+        if (text == null) return;
+        let report = null;
+        try { report = cleanCount(JSON.parse(text)); } catch (e) { }
+        if (!report) return fail(res, 400, 'bad-request');
+        counts.add(report, ipKey, cfg.counts, cfg.limits.maxKeys, Date.now());
+        res.writeHead(204, { 'cache-control': 'no-store' });
+        res.end();
+    }
+
     /* ------------------------------------------------------------ the queue */
 
     function pump() {
@@ -701,7 +729,7 @@ function createApp(cfg, opts) {
 
     /* ----------------------------------------------------------- the server */
 
-    const API = /^\/api\/(course|submit|me|scores|result\/[^/]*)$/;
+    const API = /^\/api\/(course|submit|me|count|scores|result\/[^/]*)$/;
     const server = http.createServer((req, res) => {
         headers(res);
         // this server serves no files: only these few exact paths, and nothing
@@ -724,7 +752,7 @@ function createApp(cfg, opts) {
             if (req.method === 'OPTIONS' && api) {
                 if (!allowed) return fail(res, 403, 'origin');
                 res.writeHead(204, {
-                    'access-control-allow-methods': p === '/api/submit' || p === '/api/me' ? 'POST' : 'GET',
+                    'access-control-allow-methods': p === '/api/submit' || p === '/api/me' || p === '/api/count' ? 'POST' : 'GET',
                     'access-control-allow-headers': 'content-type',
                     'access-control-max-age': '600', 'cache-control': 'no-store'
                 });
@@ -743,6 +771,10 @@ function createApp(cfg, opts) {
             if (p === '/api/me') {
                 if (req.method !== 'POST') return fail(res, 405, 'bad-request');
                 return me(req, res, ip).catch((e) => { log('me failed: ' + (e && e.stack || e)); fail(res, 500, 'error'); });
+            }
+            if (p === '/api/count') {
+                if (req.method !== 'POST') return fail(res, 405, 'bad-request');
+                return count(req, res, ip).catch((e) => { log('count failed: ' + (e && e.stack || e)); fail(res, 500, 'error'); });
             }
             if (p.startsWith('/api/result/')) return req.method === 'GET' ? result(res, url, ip) : fail(res, 405, 'bad-request');
             if (p === '/api/scores' && req.method === 'GET') {
@@ -774,7 +806,7 @@ function createApp(cfg, opts) {
             return { ok: false, text: 'config has errors, nothing changed:\n' + errors.join('\n') };
         }
         const before = JSON.stringify(cfg.switches);
-        for (const key of ['switches', 'freshness', 'strikes', 'strikeByIp', 'allowedOrigins', 'responseJitterMs', 'requireOrigin']) cfg[key] = next[key];
+        for (const key of ['switches', 'counts', 'freshness', 'strikes', 'strikeByIp', 'allowedOrigins', 'responseJitterMs', 'requireOrigin']) cfg[key] = next[key];
         if (JSON.stringify(cfg.limits) !== JSON.stringify(next.limits)) { cfg.limits = next.limits; buildLimits(cfg.limits); }
         const changed = before !== JSON.stringify(cfg.switches);
         log('config reloaded (' + why + ')' + (changed ? ': switches now ' + JSON.stringify(cfg.switches) : ''));
@@ -790,7 +822,7 @@ function createApp(cfg, opts) {
 
     const adminToken = crypto.createHmac('sha256', k.admin).update('admin-v1').digest('hex');
     const opsCtx = {
-        store, now: () => Date.now(),
+        store, counts, now: () => Date.now(),
         extra: {
             stats: () => Object.assign({}, counters, {
                 queue: queue.length, oldestWaitSec: Math.round(queue.oldestAgeMs(Date.now()) / 1000), verifying: pool.busy, workers: cfg.verify.workers,
@@ -817,7 +849,7 @@ function createApp(cfg, opts) {
             try {
                 const { cmd, args } = JSON.parse(body);
                 const r = await ops.run(opsCtx, String(cmd), Array.isArray(args) ? args.map(String) : []);
-                if (r.ok && ['promote', 'demote', 'remove', 'ban', 'unban', 'unlink', 'whitehat', 'reload'].includes(cmd)) audit.write({ t: new Date().toISOString(), ev: 'admin', cmd, args });
+                if (r.ok && ['promote', 'demote', 'remove', 'ban', 'unban', 'unlink', 'whitehat', 'reload'].includes(cmd) || (r.ok && cmd === 'counts' && args && args.length)) audit.write({ t: new Date().toISOString(), ev: 'admin', cmd, args });
                 send(res, 200, r);
             } catch (e) {
                 send(res, 400, { ok: false, text: 'bad admin request' });
@@ -833,6 +865,9 @@ function createApp(cfg, opts) {
         lb.pruneModeration(store.board, new Date(now));
         board.prunePlayers(store.board, store.shadow); // players with no rows left anywhere
         store.mark('board');
+        counts.save();
+        // the privacy page's promise: addresses seen by the count are kept in memory for a day at most
+        if (counts.newDay(now)) limit.countIp.map.clear();
         for (const [sig] of answered) if (!store.tokenUsed(sig)) answered.delete(sig);
         const waitSec = queue.oldestAgeMs(now) / 1000;
         if (waitSec > 60) log('queue: ' + queue.length + ' waiting, oldest ' + Math.round(waitSec) + ' s (see the runbook in deploy/README.md)');
@@ -870,12 +905,13 @@ function createApp(cfg, opts) {
             if (admin) admin.close();
             await pool.close();       // runs being refereed stay in the queue for next time
             store.flush();
+            counts.save();
             queue.close();
         })();
         return stopping;
     }
 
-    return { server, admin, store, queue, audit, publisher, pool, listen, stop, reload, start: () => { publisher.start(); }, adminToken, keys: k, ENGINE_VERSION };
+    return { server, admin, store, counts, queue, audit, publisher, pool, listen, stop, reload, start: () => { publisher.start(); }, adminToken, keys: k, ENGINE_VERSION };
 }
 
 /* ------------------------------------------------------------------ main */
@@ -928,7 +964,7 @@ function main() {
     if (process.platform !== 'win32') process.on('SIGHUP', () => app.reload('SIGHUP'));
     process.on('uncaughtException', (e) => {
         console.error('uncaught: ' + (e && e.stack || e));
-        try { app.store.flush(); } catch (x) { }
+        try { app.store.flush(); app.counts.save(); } catch (x) { }
         process.exit(1); // systemd starts it again
     });
     process.on('unhandledRejection', (e) => console.error('unhandled rejection: ' + (e && e.stack || e)));

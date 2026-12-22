@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <!-- CSP (a meta tag: GitHub Pages cannot send headers). The scripts: play/js/home.js (Space starts a run, and the top five from the leaderboard), play/js/config.js (where the leaderboard is published) and site/nav.js (the header's menu); the page works without them. site/analytics.js is the cookie banner, and Google Analytics if allowed. connect-src names the one other host the page reads: the published leaderboard file (leaderboardUrl in play/js/config.js; change both together). -->
+    <!-- CSP (a meta tag: GitHub Pages cannot send headers). The scripts: play/js/home.js (Space starts a run, and the top five from the leaderboard), play/js/config.js (where the leaderboard is published), site/counts.js (everybody's games and jumps, from the same place) and site/nav.js (the header's menu); the page works without them. site/analytics.js is the cookie banner, and Google Analytics if allowed. connect-src names the one other host the page reads: the published leaderboard file (leaderboardUrl in play/js/config.js; change both together). -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com; style-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://board.hat-dash.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hat Dash</title>
@@ -35,6 +35,7 @@
     <script src="site/nav.js" defer></script>
     <script src="play/js/config.js" defer></script>
     <script src="play/js/home.js" defer></script>
+    <script src="site/counts.js" defer></script>
     <script src="site/analytics.js" defer></script>
 </head>
 <body>
@@ -104,6 +105,8 @@
             <a class="more" href="play/#board">The full leaderboard ›</a>
         </section>
     </div>
+    <!-- everybody's games and jumps (site/counts.js); empty until they are read, and if they cannot be -->
+    <p class="counts" data-counts></p>
 
     <h2 class="section-h">History</h2>
     <div class="cards cards-4">

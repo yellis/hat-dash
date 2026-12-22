@@ -19,6 +19,8 @@
  *   unlink name <name>            take the profile link off every row with that display name
  *   bans                          the ban list, penalty box and strikes
  *   whitehat <name>               add a name to the White Hat Hall of Fame
+ *   counts                        games and jumps: all time and the last 14 days (tools/hosted/counts.js)
+ *   counts set total|today <games> <jumps>   correct them, after somebody made numbers up
  *   publish                       publish now instead of waiting for the next round
  *   reload                        re-read the config file now (switches, limits, freshness)
  *   audit [n]                     the last n lines of the audit log (default 20)
@@ -42,7 +44,7 @@ const { Store } = require('./hosted/store.js');
 const ops = require('./hosted/ops.js');
 
 function usage() {
-    console.error(fs.readFileSync(__filename, 'utf8').split('\n').slice(2, 31).map((l) => l.replace(/^ \* ?/, '')).join('\n'));
+    console.error(fs.readFileSync(__filename, 'utf8').split('\n').slice(2, 33).map((l) => l.replace(/^ \* ?/, '')).join('\n'));
     process.exit(2);
 }
 

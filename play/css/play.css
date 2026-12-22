@@ -43,6 +43,9 @@ h3 { font-size: 15px; margin: 14px 0 4px; }
 .fw-bold { font-weight: bold; }
 .muted { color: var(--muted); }
 .small { font-size: 13px; }
+/* everybody's games and jumps (site/counts.js): the line keeps its room, so nothing moves when it fills */
+.counts { margin: 14px 0 0; font-size: 13px; line-height: 20px; min-height: 40px; color: var(--muted); }
+.counts strong { color: var(--fg); font-variant-numeric: tabular-nums; }
 .ta-center { text-align: center; }
 [hidden] { display: none !important; }
 kbd {

@@ -564,6 +564,7 @@ and who keeps the board differ. Details and trade-offs:
     game ──GET /api/course──> server: signed course token (the seed)
     game ──POST /api/submit──> 202 + receipt ──> queue ──> referee processes
     game ──GET /api/result/<receipt>──> verdict
+    game ──POST /api/count──> finished games and jumps, added up (counts.json)
                                      server ──git push──> scores repository ──> Pages
     game <──fetch scores.json── Pages (the board never touches the server)
 

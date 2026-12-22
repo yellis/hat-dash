@@ -58,6 +58,8 @@ const DEFAULTS = {
         scoresPerIp: { burst: 10, perMin: 30 },
         mePerIp: { burst: 30, perMin: 30 },        // POST /api/me (a player's hat and link)
         mePerDevice: { burst: 10, perMin: 10 },
+        countPerIp: { burst: 120, perMin: 120 },   // POST /api/count (games and jumps): a page sends at most 3 a minute
+        countGlobal: { burst: 600, perMin: 12000 },
         maxKeys: 50000          // buckets remembered per limiter (oldest forgotten first)
     },
     // verification runs in separate child processes with an empty environment
@@ -77,8 +79,12 @@ const DEFAULTS = {
         minScore: 0,            // runs below this are not taken (the page hides Submit for them too)
         notice: null,           // a short text shown on the page, e.g. "Submissions paused for maintenance"
         links: true,            // false: scores.json publishes no profile links (runs are still taken)
-        rankedDefault: true     // false: players who never chose start unranked (fewer course requests on a busy day)
+        rankedDefault: true,    // false: players who never chose start unranked (fewer course requests on a busy day)
+        counts: true            // false: games and jumps are not counted; pages stop sending and show no numbers
     },
+    // The public games and jumps (counts.js) are the pages' own word. The most one address can add
+    // in a UTC day; more is dropped without saying so. A school or office shares one address.
+    counts: { gamesPerAddressDay: 2000, jumpsPerAddressDay: 60000 },
     strikes: true,              // false: failed replays are rejected but nobody collects strikes
     bodyMaxBytes: 72000,        // a replay code is at most 60,000 characters
     usedTokensMax: 100000,      // spent course tokens remembered (for their validity window); full = 503
@@ -231,6 +237,8 @@ function load(argv, env) {
     if (sw.notice != null && (typeof sw.notice != 'string' || sw.notice.length > 300)) errors.push('switches.notice must be null or text of at most 300 characters');
     if (typeof sw.links != 'boolean') errors.push('switches.links must be true or false');
     if (typeof sw.rankedDefault != 'boolean') errors.push('switches.rankedDefault must be true or false');
+    if (typeof sw.counts != 'boolean') errors.push('switches.counts must be true or false');
+    for (const k of ['gamesPerAddressDay', 'jumpsPerAddressDay']) if (!isMap(cfg.counts) || !(Number.isInteger(cfg.counts[k]) && cfg.counts[k] >= 0)) errors.push('counts.' + k + ' must be an integer >= 0');
     if (typeof cfg.strikes != 'boolean' || typeof cfg.strikeByIp != 'boolean') errors.push('strikes and strikeByIp must be true or false');
     if (!(cfg.bodyMaxBytes >= 1000 && cfg.bodyMaxBytes <= 1000000)) errors.push('bodyMaxBytes must be 1000..1000000');
     if (!Array.isArray(cfg.responseJitterMs) || cfg.responseJitterMs.length !== 2 || !(cfg.responseJitterMs[0] >= 0) || !(cfg.responseJitterMs[1] >= cfg.responseJitterMs[0])) {

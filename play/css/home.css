@@ -71,4 +71,6 @@
 .home-board li.open-seat .who { color: var(--muted); }
 .home-board .board-note { color: var(--muted); font-size: 14px; margin: 0; min-height: 165px; }
 .home-board .more { display: inline-flex; align-items: center; min-height: 44px; font-weight: bold; margin-top: 2px; }
+.counts { text-align: center; }
+@media (max-width: 640px) { .counts { min-height: 60px; } }
 pre { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px; overflow-x: auto; font-size: 13px; }

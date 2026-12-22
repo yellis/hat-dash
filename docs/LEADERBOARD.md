@@ -474,6 +474,7 @@ dependencies), moderation: `tools/server-admin.js`.
         │ POST /api/submit         -> 202 received + receipt  │ only if the board changed
         │ GET  /api/result/<receipt> -> the verdict           │ (deploy key: that repo only)
         │ POST /api/me             -> a player's hat and link │
+        │ POST /api/count          -> games and jumps, 204    │ (counts.json goes with it)
         ▼                                                     │
     [Cloudflare free proxy] ──> Lightsail box ───────────────┘
                                  ufw: 443 from Cloudflare only
@@ -493,7 +494,8 @@ on: only the same-origin `?api=/path` of Option B exists as a query parameter.
 game shows "Ranked: on" and the player's name ("Playing as Ann · change"),
 or "Pick your leaderboard name". Ranked starts on, so the very first good run
 can go on the board. A player who switches it off is remembered and plays
-casually (the page then asks the server for nothing); after such a run on a
+casually (the page then asks for no course and sends no run; finished games are
+still counted, *Games and jumps* below); after such a run on a
 Random or Daily course the card offers **Play ranked**, with the place that
 run would have had. "Not now" hides the offer for the rest of the visit.
 
@@ -524,6 +526,31 @@ use; a refused or failed request is not repeated before the server's
 false` stops courses altogether. A flood from attackers does not depend on
 any of this: that is the per-address limits and whatever sits in front of the
 server.
+
+### Games and jumps
+
+The home page and the play page show how many games were finished and how many
+jumps made, all time and today (`site/counts.js`, `tools/hosted/counts.js`).
+**They are for fun and not audited**: pages report their own numbers.
+
+- **The report**: `POST /api/count { games, jumps, seconds }`, for games a
+  person finished, in any mode, Ranked or not (the bot's do not count). At most
+  one every 20 seconds per page, and one when the page is hidden or closed. No
+  name, device id, cookie, score or mode. A failed one is dropped.
+- **The numbers**: `counts.json`, published next to `scores.json` in the same
+  round. A file of its own, so `scores.json` does not change every ten minutes
+  just because somebody played. Pages never ask the server for them. "Today" is
+  the UTC day. Counting starts (`since`) when the server first runs this code.
+- **Load**: a few additions in memory. No log line, no disk per report (the
+  file is written once a minute; a crash loses at most that).
+- **Made-up numbers**: jumps are capped by the seconds played (15 a second, the
+  engine's own limit), an address can add at most `counts.gamesPerAddressDay`
+  and `counts.jumpsPerAddressDay` in a day, and `limits.countPerIp` and
+  `limits.countGlobal` bound the requests. Many addresses can still inflate
+  them: `server-admin.js counts set` corrects them. The board, the referee and
+  the judge never read any of it.
+- **Off**: `switches.counts: false`. Pages send only after `counts.json` said
+  `"on": true`, and stop at the first refusal.
 
 ### Courses come from the server
 
@@ -767,6 +794,7 @@ kept), together with the rate limits and the freshness rule:
 | `notice` | a short text | next to the Ranked switch |
 | `rankedDefault: false` | nothing on the server; `scores.json` says `"rankedDefault": false` | players who never chose start unranked and ask for no courses (a player's own choice is kept) |
 | `links: false` | runs are still taken, with their links; `scores.json` publishes none (`"links": false` in it) | no profile links |
+| `counts: false` | `/api/count` answers 503; `counts.json` says `"on": false` | no games and jumps line; pages stop sending |
 | `strikes: false` | failed replays are still refused, nobody collects strikes | nothing |
 
 The runbook for when to use which is in [deploy/README.md](../deploy/README.md)
@@ -853,6 +881,9 @@ What the server stores, and for how long (defaults):
   the secret and the backups (they contain it). Caddy keeps no access log in
   the shipped configuration. Cloudflare, if used, sees the traffic like any
   CDN, under its own policy.
+- **Games and jumps** (`counts.json`): totals and one line per UTC day, nothing
+  about who. The address is used for the limits, in memory, and forgotten when
+  the UTC day ends.
 - **Hats and pick**: per player key (the device id's keyed hash), the hats the
   referee proved in that player's runs and the hat they picked. Kept while the
   player has a row on a board or in the shadow list. Only the worn hat shows,
