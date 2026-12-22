@@ -147,8 +147,10 @@ async function check(target, dir) {
         }]);
     } else {
         for (const p of ['play/js/config.js', 'play/index.html', 'index.html']) {
-            checks.push(['/' + p + ' is this commit\'s file', async () => {
-                const r = await get(target.url + '/' + p);
+            // Cloudflare redirects /x/index.html to /x/, so ask for the folder.
+            const at = '/' + p.replace(/index\.html$/, '');
+            checks.push([at + ' is this commit\'s ' + p, async () => {
+                const r = await get(target.url + at);
                 return r.status === 200 && r.body.equals(local(p));
             }]);
         }
