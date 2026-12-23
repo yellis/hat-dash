@@ -30,8 +30,16 @@ async function test(name, fn) {
 }
 
 await test('the launch moment is Tuesday 22 December 2026, 12:00 UTC', async () => {
-    const r = await get('/', {}, { ASSETS });
-    assert.match(await r.text(), /data-at="2026-12-22T12:00:00Z"/);
+    // the clock is set by the test: the real one is past the launch
+    const now = Date.now;
+    try {
+        Date.now = () => Date.parse('2026-12-22T11:59:59Z');
+        assert.match(await (await get('/', {}, { ASSETS })).text(), /data-at="2026-12-22T12:00:00Z"/);
+        Date.now = () => Date.parse('2026-12-22T12:00:00Z');
+        assert.equal(await (await get('/', {}, { ASSETS })).text(), '<!DOCTYPE html>asset');
+    } finally {
+        Date.now = now;
+    }
 });
 
 await test('the Worker module exports only its handler (workerd refuses other exports)', async () => {
